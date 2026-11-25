@@ -1,6 +1,6 @@
 # Orange Hex Machine
 
-A one-page toy that mixes hex stickers of Orange, a ginger cat.
+A one-page toy that mixes stickers and figures of Orange, a ginger cat.
 
 **Try it: https://jwildfire.github.io/ohm/**
 
@@ -12,8 +12,14 @@ build step, no library and no network call.
 - **Surprise me** mixes a new sticker: a background, something on his head, something on
   his eyes, a prop, something round his neck, a border and a pose. Click the picture for
   another.
-- **Two styles.** *Sticker* uses the cutout photo. *Pixel art* draws Orange from scratch on
-  a small grid, in six poses, and can dance.
+- **Three styles.** *Sticker* uses the cutout photo. *Pixel art* draws Orange from scratch on
+  a small grid, in six poses. *Cartoon* draws a whole-body Orange from shapes, in eight poses.
+  The pixel and cartoon ones can dance.
+- **Characters** (pixel and cartoon): astronaut, chef, point guard, wizard, hacker, pirate,
+  detective, caped hero, doctor, king and disc golfer.
+- **Faces** (pixel and cartoon): normal, happy, wink, sleepy, surprised, grumpy, tongue out.
+- **The frame is optional**: hex, circle, rounded square, or no frame at all. "No frame"
+  saves the figure alone on a clear background, ready for a slide.
 - **Every sticker gets a name**, such as "Orange the Fearless Fisherman".
 - **Words on the sticker**: up to 14 characters of your own.
 - **Save PNG** saves the 600 × 680 sticker. If the button does nothing, right-click (or
@@ -63,7 +69,7 @@ Messages the parent may send in:
 ```js
 // show which days are already starred
 frame.contentWindow.postMessage({ type: "orange-hex-starred", days: ["2026-11-24"] }, "*");
-// make a pixel-art Orange dance for 1 to 8 seconds
+// make a pixel-art or cartoon Orange dance for 1 to 8 seconds
 frame.contentWindow.postMessage({ type: "orange-hex-dance", seconds: 4 }, "*");
 ```
 

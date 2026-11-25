@@ -12,7 +12,12 @@
 
   // ---------- options ----------
   var OPTS = {
-    style: [["sticker", "Sticker"], ["pixel", "Pixel art"]],
+    style: [["sticker", "Sticker"], ["pixel", "Pixel art"], ["toon", "Cartoon"]],
+    cpose: [["stand", "Standing"], ["wave", "Waving"], ["cheer", "Cheering"], ["sit", "Sitting"], ["run", "Running"], ["jump", "Jumping"], ["loaf", "Loaf"], ["sleep", "Asleep"]],
+    frame: [["hex", "Hex"], ["circle", "Circle"], ["square", "Square"], ["none", "No frame"]],
+    outfit: [["none", "Just Orange"], ["astronaut", "Astronaut"], ["chef", "Chef"], ["hooper", "Point guard"], ["wizard", "Wizard"], ["hacker", "Hacker"],
+             ["pirate", "Pirate"], ["detective", "Detective"], ["hero", "Caped hero"], ["doc", "Doctor"], ["king", "King"], ["golfer", "Disc golfer"]],
+    face: [["normal", "Normal"], ["happy", "Happy"], ["wink", "Wink"], ["sleepy", "Sleepy"], ["wow", "Surprised"], ["grumpy", "Grumpy"], ["tongue", "Tongue out"]],
     ppose: [["stand", "Standing"], ["wave", "Waving"], ["cheer", "Cheering"], ["loaf", "Loaf"], ["sleep", "Asleep"], ["peek", "Peeking"]],
     bg: [["kraft", "Kraft orange"], ["matrix", "Code rain"], ["burst", "Sunburst"], ["disco", "Disco hexes"],
          ["space", "Deep space"], ["sky", "Carolina sky"], ["blueprint", "Blueprint"], ["rainbow", "Rainbow"],
@@ -26,10 +31,10 @@
     border: [["ink", "Ink"], ["orange", "Orange"], ["blue", "Carolina blue"], ["white", "White"], ["rainbow", "Rainbow"], ["gold", "Gold"]],
     pose: [["normal", "Normal"], ["flip", "Flipped"], ["big", "Close up"], ["peek", "Peeking"], ["tilt", "Tilted"]]
   };
-  var LABELS = { style: "Style", ppose: "Pose", bg: "Background", hat: "On his head", eyes: "On his eyes", prop: "Prop", neck: "Round his neck", border: "Border", pose: "Pose" };
+  var LABELS = { cpose: "Pose", frame: "Frame", outfit: "Character", face: "Face", style: "Style", ppose: "Pose", bg: "Background", hat: "On his head", eyes: "On his eyes", prop: "Prop", neck: "Round his neck", border: "Border", pose: "Pose" };
   var ORDER = ["bg", "hat", "eyes", "prop", "neck", "border", "pose"];
-  var SHOWN = ["style", "bg", "hat", "eyes", "prop", "neck", "border", "pose", "ppose"];   // the order of the controls
-  var ONLY = { pose: "sticker", ppose: "pixel" };                                           // controls that belong to one style
+  var SHOWN = ["style", "frame", "outfit", "ppose", "cpose", "pose", "face", "bg", "hat", "eyes", "prop", "neck", "border"];   // the order of the controls
+  var ONLY = { pose: "sticker", ppose: "pixel", cpose: "toon", outfit: "pixel,toon", face: "pixel,toon" };                                           // controls that belong to one style
   var CAPTIONS = ["", "", "", "v6", "v7", "ship it", "nope", "meow", "LGTM", "404", "beta", "sudo", "nap", "boss", "WIP", "hi", "ok fine"];
   var ADJ = ["Fearless", "Sleepy", "Suspicious", "Glorious", "Caffeinated", "Sneaky", "Majestic", "Unbothered", "Chaotic", "Diligent", "Radical", "Cosmic", "Certified", "Reluctant", "Turbo"];
   var NOUN = {
@@ -46,6 +51,13 @@
     c.beginPath();
     for (var i = 0; i < 6; i++) { var a = Math.PI / 180 * (60 * i - 90); c[i ? "lineTo" : "moveTo"](CX + rad * Math.cos(a), CY + rad * Math.sin(a)); }
     c.closePath();
+  }
+  // The frame: a hex, a circle, a rounded square, or nothing at all (a bare figure on a clear background).
+  var CAPY = { hex: 596, circle: 572, square: 580, none: 628 };
+  function framePath(c, kind, inset) {
+    if (kind === "circle") { c.beginPath(); c.arc(CX, CY, 292 - inset, 0, Math.PI * 2); c.closePath(); }
+    else if (kind === "square") { c.beginPath(); c.roundRect(16 + inset, 56 + inset, 568 - inset * 2, 568 - inset * 2, Math.max(4, 40 - inset)); c.closePath(); }
+    else hexPath(c, R - inset);
   }
   function ink(c, w) { c.strokeStyle = INK; c.lineWidth = w || 5; c.lineJoin = "round"; c.lineCap = "round"; }
   function star(c, x, y, r1, r2, n) {
@@ -392,33 +404,212 @@
     lg.setTransform(1, 0, 0, 1, 0, 0); lg.clearRect(0, 0, 150, 170); lg.save(); lg.scale(.25, .25); fn(lg); lg.restore();
     g.imageSmoothingEnabled = false; g.drawImage(lo, 0, 0, W, H); g.imageSmoothingEnabled = true;
   }
-  function drawPixel(st, r, anim) {
+  // Characters: clothes painted over his body, with a hat and something to hold.
+  // top / chest / legs / boots are palette letters; rows of "top" may alternate (stripes).
+  PPAL.M = "#8a5a2b"; PPAL.N = "#3cdc5a"; PPAL.h = "rgba(200,235,255,.38)"; PPAL.I = "#2f7d4f"; PPAL.J = "#c0283a";
+  var OUTFIT = {
+    astronaut: { top: "W", chest: "T", legs: "W", boots: "T", helmet: 1, extra: [[8, 13, ["RB", "..", "YY"]]] },
+    chef: { top: "W", chest: "W", legs: "C", hat: "chef", extra: [[9, 13, ["K", ".", "K"]], [3, 11, ["KJJJJJJJJJJJJK"]]], held: [17, 12, ["TT.", "TT.", ".K.", ".K.", ".K."]] },
+    hooper: { top: "B", chest: "W", legs: "B", shorts: 1, hat: "headband", held: [16, 15, [".KKK.", "KAKAK", "KKKKK", "KAKAK", ".KKK."]] },
+    wizard: { top: "V", chest: "V", legs: "V", robe: 1, hat: "wizard", extra: [[9, 13, ["YY", "YY"]]], held: [-3, 5, [".Y.", "YYY", ".Y.", ".M.", ".M.", ".M.", ".M.", ".M.", ".M.", ".M.", ".M.", ".M.", ".M.", ".M.", ".M.", ".M.", ".M."]] },
+    hacker: { top: "S", chest: "S", legs: "X", extra: [[8, 13, ["N.N.", ".N.N"]], [2, 3, ["KSSSSSSSSSSSSSSK"]], [1, 4, ["KS", "KS", "KS", "KS", "KS", "KS"]], [17, 4, ["SK", "SK", "SK", "SK", "SK", "SK"]]], held: [4, 16, ["KKKKKKKKKKKK", "KCCCCCCCCCCK", "KCCCCAACCCCK", "KCCCCCCCCCCK", "KKKKKKKKKKKK"]] },
+    pirate: { top: "J", stripe: "W", chest: "", legs: "X", extra: [[3, 5, ["KKKKKKKKKKKKKK"]], [3, 6, ["SSSS", "SSSS", "SSSS"]]], hatGrid: [2, -3, ["......KKKK......", "....KKSSSSKK....", "..KKSSSWWSSSKK..", "KKSSSSSWWSSSSSKK", "KKKKKKKKKKKKKKKK"]], held: [17, 9, ["..T", "..T", ".T.", ".T.", "T..", "YYY", ".M."]] },
+    detective: { top: "M", chest: "L", legs: "X", extra: [[9, 12, ["JJ", "JJ", "JJ", ".J"]]], hatGrid: [2, -1, ["....KKKKKKKK....", "...KMMMMMMMMK...", "...KXXXXXXXXK...", "KKKKMMMMMMMMKKKK", "KMMMMMMMMMMMMMMK", ".KKKKKKKKKKKKKK."]], held: [16, 12, [".KKK.", "KhhhK", "KhhhK", ".KKK.", "..K..", "..M..", "..M.."]] },
+    hero: { top: "J", chest: "Y", legs: "B", boots: "J", cape: 1, extra: [[2, 6, ["KSSSSSSSSSSSSSSK"]], [2, 7, ["SS", "SS"]], [7, 7, ["SSSSSS"]], [16, 7, ["SS", "SS"]], [7, 8, ["SS"]], [11, 8, ["SS"]]] },
+    doc: { top: "W", chest: "B", legs: "B", extra: [[6, 12, ["K......K", "K......K", ".K....K.", "..KKKK..", "...YY..."]]], hatGrid: [7, 1, ["KKKKKK", "KWJJWK", "KKKKKK"]] },
+    king: { top: "H", chest: "H", legs: "H", robe: 1, hat: "crown", extra: [[4, 12, ["WKWWKWWKWWKW"]], [3, 20, ["KWWKWWKWWKWWKK"]]], held: [-2, 8, [".YY.", "YJJY", ".YY.", ".YY.", ".YY.", ".YY.", ".YY.", ".YY."]] },
+    golfer: { top: "I", chest: "W", legs: "X", shorts: 1, hatGrid: [3, 1, ["...KKKKKKKK...", "..KIIIIIIIIK..", "KKKIIIIIIIIKKK", "KKKKKKKKKKKKKK"]], held: [15, 15, [".KKKKKK.", "KJJRRJJK", ".KKKKKK."]] }
+  };
+  function clothe(rows, o, air) {       // rows: the bare body (or the legs in the air); returns it dressed
+    return rows.map(function (row, j) {
+      var y = air ? j + 6 : j, out = "";
+      for (var x = 0; x < row.length; x++) {
+        var ch = row[x], c = ch;
+        if (ch !== "." && ch !== "K") {
+          var torso = y <= 5, foot = ch === "L" && y >= 8;
+          if (torso) c = (o.chest && x >= 8 && x <= 11 && y >= 1 && y <= 4) ? o.chest : (o.stripe && y % 2 ? o.stripe : o.top);
+          else if (foot) c = o.boots || ch;
+          else if (o.shorts && y > 6) c = ch;
+          else c = o.legs || ch;
+        }
+        out += c;
+      }
+      return out;
+    });
+  }
+  var FACE = {       // each: what to paint over one eye (3 x 3 at the eye), and anything for the mouth
+    happy: { eye: [".K.", "K.K", "..."] }, sleepy: { eye: ["...", "KKK", "GEE"], keep: 1 }, wow: { eye: ["WWW", "WEW", "WWW"], mouth: [[9, 10, ["EE", "EE"]]] },
+    grumpy: { eye: ["KKK", "GEW", "GEE"], keep: 1 }, tongue: { mouth: [[9, 11, ["PP", "PP"]]] }, wink: { eye: ["...", "KKK", "..."], one: 1 }
+  };
+  function drawPixel(st, r, anim, bare) {
     var a = anim || {}, pose = anim ? "stand" : (st.ppose || "stand");
     var lying = pose === "loaf" || pose === "sleep", hop = a.hop || 0;
     var armL = a.armL || pose === "cheer", armR = a.armR || pose === "cheer" || pose === "wave";
     var happy = a.happy || pose === "cheer", shut = pose === "sleep";
     var behind = { plane: 1, fish: 1, bolt: 1, stars: 1, disc: 1 };
-    lowres(function (c) { (BG[st.bg] || BG.kraft)(c, r); if (behind[st.prop]) PROP[st.prop](c, rng(st.seed + 7)); });
+    var fit = OUTFIT[st.outfit], face = FACE[st.face];
+    lowres(function (c) { if (!bare) (BG[st.bg] || BG.kraft)(c, r); if (behind[st.prop]) PROP[st.prop](c, rng(st.seed + 7)); });
     // the cat, on its own little canvas
     sg.clearRect(0, 0, 40, 40);
     if (!lying) {
       paint(hop > 0 ? P_TAIL_OUT : P_TAIL, 16, hop > 0 ? 14 : 12);
-      if (armL) paint(P_ARM, -2, 9); if (armR) paint(P_ARM, 17, 9, true);
-      paint(P_BODY, 0, 12); if (hop > 0) { sg.clearRect(SOX, SOY + 18, 20, 4); paint(P_AIR, 0, 18); }
+      if (fit && fit.cape) paint(["..JJJJJJJJJJJJJJ..", ".JJJJJJJJJJJJJJJJ.", ".JJJJJJJJJJJJJJJJ.", "JJJJJJJJJJJJJJJJJJ", "JJJJJJJJJJJJJJJJJJ", "JJJJJJJJJJJJJJJJJJ", "KJJJJJJJJJJJJJJJJK", ".KKJJJKKKKKKJJJKK."], 1, 12);
+      var arm = fit ? P_ARM.map(function (row) { return row.replace(/O/g, fit.top); }) : P_ARM;
+      if (armL) paint(arm, -2, 9); if (armR) paint(arm, 17, 9, true);
+      paint(fit ? clothe(P_BODY, fit) : P_BODY, 0, 12);
+      if (hop > 0) { sg.clearRect(SOX, SOY + 18, 20, 4); paint(fit ? clothe(P_AIR, fit, true) : P_AIR, 0, 18); }
+      if (fit && fit.robe && hop <= 0) paint(["KKKKKKKK"], 6, 18), paint(["...." + fit.top + fit.top + fit.top + fit.top], 4, 18), paint([fit.top + fit.top + fit.top + fit.top + fit.top + fit.top + fit.top + fit.top + fit.top + fit.top + fit.top + fit.top], 4, 19);
     } else { paint(P_TAIL, 17, 11); paint(P_LOAF, 0, 12); }
     paint(P_HEAD, 0, 0);
     if (shut || happy) {
       [4, 13].forEach(function (x) { paint(["OOO", "OOO", "OOO"], x, 6); paint(shut ? ["...", "KKK", "..."] : [".K.", "K.K", "..."], x, 6); });
+    } else if (face) {
+      if (face.eye) (face.one ? [13] : [4, 13]).forEach(function (x) { if (!face.keep) paint(["OOO", "OOO", "OOO"], x, 6); else paint(["OOO"], x, 6); paint(face.eye, x, 6); });
+      (face.mouth || []).forEach(function (m) { paint(m[2], m[0], m[1]); });
     }
+    if (fit && !lying) (fit.extra || []).forEach(function (e) { if (e[1] >= 11) paint(e[2], e[0], e[1]); });
+    if (fit) (fit.extra || []).forEach(function (e) { if (e[1] < 11) paint(e[2], e[0], e[1]); });
     if (P_NECK[st.neck]) paint(P_NECK[st.neck][2], P_NECK[st.neck][0], P_NECK[st.neck][1]);
     if (P_EYES[st.eyes] && !(shut && st.eyes === "hearts")) P_EYES[st.eyes].forEach(function (p) { paint(p[2], p[0], p[1]); });
-    if (P_HAT[st.hat]) paint(P_HAT[st.hat][2], P_HAT[st.hat][0], P_HAT[st.hat][1]);
+    var hat = st.hat !== "none" ? P_HAT[st.hat] : fit && (fit.hatGrid || P_HAT[fit.hat]);
+    if (hat) paint(hat[2], hat[0], hat[1]);
+    if (fit && fit.helmet) { for (var hy = -4; hy <= 12; hy++) for (var hx = -2; hx <= 21; hx++) { var ex = hx === -2 || hx === 21, ey = hy === -4 || hy === 12; if (ex && ey) continue; sg.fillStyle = PPAL[ex || ey ? "W" : "h"]; sg.fillRect(SOX + hx, SOY + hy, 1, 1); } paint(["TTTTTTTTTTTTTTTTTTTTTT"], -1, 12); }
+    if (fit && fit.held && !lying && !(armR && fit.held[0] > 10) && !(armL && fit.held[0] < 4)) paint(fit.held[2], fit.held[0], fit.held[1]);
     var U = 16, feet = pose === "peek" ? 726 : 548, rowsTall = lying ? 18 : 22;
     var dx = CX - (SOX + 10) * U + (a.sway || 0) * U, dy = feet - (SOY + rowsTall) * U - hop * U;
-    g.save(); g.fillStyle = "rgba(0,0,0,.22)"; g.beginPath(); g.ellipse(CX + (a.sway || 0) * U, feet + 2, 150 - hop * 14, 20 - hop * 3, 0, 0, 7); g.fill(); g.restore();
+    g.save(); g.fillStyle = bare ? "rgba(0,0,0,0)" : "rgba(0,0,0,.22)"; g.beginPath(); g.ellipse(CX + (a.sway || 0) * U, feet + 2, 150 - hop * 14, 20 - hop * 3, 0, 0, 7); g.fill(); g.restore();
     g.imageSmoothingEnabled = false; g.drawImage(sp, dx, dy, 40 * U, 40 * U); g.imageSmoothingEnabled = true;
     if (shut) { g.fillStyle = "#fff"; g.strokeStyle = INK; g.lineWidth = 6; g.lineJoin = "round"; [[430, 250, 30], [468, 206, 40], [514, 150, 52]].forEach(function (z) { g.font = "900 " + z[2] + "px Menlo,monospace"; g.strokeText("z", z[0], z[1]); g.fillText("z", z[0], z[1]); }); }
     if (PROP[st.prop] && !behind[st.prop]) lowres(function (c) { PROP[st.prop](c, rng(st.seed + 7)); });
+  }
+
+  // ---------- cartoon Orange: a whole figure drawn from shapes ----------
+  // Drawn in "head units": the origin is midway between his eyes, the eyes are 50 either side,
+  // so the sticker's hats, glasses and neck things fit him without change.
+  var FUR = "#f0902f", STRIPE = "#c9661b", CREAM = "#fde6c2", PINK = "#f4a0a8";
+  var TOON_FIT = {
+    astronaut: { top: "#ffffff", legs: "#ffffff", paws: "#d9d9de", helmet: 1, badge: "#7bafd4" },
+    chef: { top: "#ffffff", legs: "#6b6f7a", hat: "chef", badge: null, kerchief: "#c0283a" },
+    hooper: { top: "#7bafd4", legs: null, shorts: "#7bafd4", hat: "headband", badge: "#ffffff" },
+    wizard: { top: "#4b3aa8", legs: "#4b3aa8", hat: "wizard", badge: "#f6c531", robe: 1 },
+    hacker: { top: "#16161c", legs: "#4b4f59", hood: "#16161c", badge: "#3cdc5a" },
+    pirate: { top: "#c0283a", stripes: "#ffffff", legs: "#4b4f59", bandana: "#c0283a", patch: 1 },
+    detective: { top: "#8a5a2b", legs: "#4b4f59", hat: "cap", tie: "#c0283a" },
+    hero: { top: "#c0283a", legs: "#7bafd4", cape: "#c0283a", mask: 1, badge: "#f6c531" },
+    doc: { top: "#ffffff", legs: "#7bafd4", badge: "#7bafd4", scope: 1 },
+    king: { top: "#8a63d2", legs: "#8a63d2", cape: "#8a63d2", hat: "crown", robe: 1, badge: "#f6c531" },
+    golfer: { top: "#2f7d4f", legs: null, shorts: "#4b4f59", hat: "cap", badge: "#ffffff" }
+  };
+  function limb(c, x1, y1, x2, y2, w, col, paw) {
+    c.lineCap = "round"; c.strokeStyle = INK; c.lineWidth = w + 10; c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2, y2); c.stroke();
+    c.strokeStyle = col; c.lineWidth = w; c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2, y2); c.stroke();
+    if (paw) { c.fillStyle = paw; c.beginPath(); c.arc(x2, y2, w / 2 + 3, 0, 7); c.fill(); ink(c, 5); c.stroke(); }
+  }
+  var eyeInk = INK;      // white when he wears a dark mask, so closed and smiling eyes still show
+  function toonEye(c, x, kind) {
+    ink(c, 6); c.strokeStyle = eyeInk;
+    if (kind === "happy") { c.beginPath(); c.arc(x, 10, 22, Math.PI * 1.15, Math.PI * 1.85); c.stroke(); return; }
+    if (kind === "shut") { c.beginPath(); c.arc(x, -8, 22, Math.PI * .15, Math.PI * .85); c.stroke(); return; }
+    var big = kind === "wow";
+    c.fillStyle = "#fff"; c.beginPath(); c.ellipse(x, 0, big ? 30 : 25, big ? 33 : 29, 0, 0, 7); c.fill(); ink(c, 5); c.stroke();
+    if (!big) { c.fillStyle = "#b6c94a"; c.beginPath(); c.arc(x + 2, 3, 18, 0, 7); c.fill(); }
+    c.fillStyle = "#1c110b"; c.beginPath(); c.ellipse(x + 2, 3, big ? 9 : 10, big ? 10 : 15, 0, 0, 7); c.fill();
+    c.fillStyle = "#fff"; c.beginPath(); c.arc(x - 5, -7, 5.5, 0, 7); c.fill();
+    if (kind === "sleepy" || kind === "grumpy") {
+      c.fillStyle = FUR; c.beginPath(); c.rect(x - 34, -40, 68, kind === "sleepy" ? 40 : 30); c.fill();
+      ink(c, 6); c.beginPath(); if (kind === "sleepy") { c.moveTo(x - 26, 0); c.lineTo(x + 26, 0); } else { var sgn = x < 0 ? 1 : -1; c.moveTo(x - 28, -10 - sgn * 8); c.lineTo(x + 28, -10 + sgn * 8); } c.stroke();
+    }
+  }
+  function drawToon(st, r, anim, bare) {
+    var a = anim || {}, pose = anim ? "stand" : (st.cpose || "stand"), fit = TOON_FIT[st.outfit] || null, c = g;
+    var behind = { plane: 1, fish: 1, bolt: 1, stars: 1, disc: 1 };
+    if (!bare) (BG[st.bg] || BG.kraft)(c, r);
+    if (behind[st.prop]) { c.save(); PROP[st.prop](c, rng(st.seed + 7)); c.restore(); }
+    var lying = pose === "loaf" || pose === "sleep", hop = (a.hop || 0) * 14 + (pose === "jump" ? 46 : 0);
+    var up = 2.55, down = .32;
+    var aL = a.armL || pose === "cheer" || pose === "jump" ? up : pose === "run" ? -.9 : down;
+    var aR = a.armR || pose === "cheer" || pose === "jump" || pose === "wave" ? up : pose === "run" ? 1.1 : down;
+    var face = a.happy || pose === "cheer" || pose === "jump" ? "happy" : pose === "sleep" ? "shut" : (st.face || "normal");
+    var S = lying ? .92 : .86, eyeY = lying ? 372 : pose === "sit" ? 300 : 262, feet = eyeY + 300 * S;
+    var top = fit ? fit.top : FUR, legCol = fit && fit.legs ? fit.legs : FUR, paw = fit && fit.paws ? fit.paws : CREAM;
+    if (!bare) { c.fillStyle = "rgba(0,0,0,.2)"; c.beginPath(); c.ellipse(CX, (lying ? eyeY + 262 * S : feet) + 12, (lying ? 190 : 130) - hop * .5, 18, 0, 0, 7); c.fill(); }
+    c.save(); c.translate(CX + (a.sway || 0) * 14, eyeY - hop); c.scale(S, S); c.lineJoin = "round";
+    if (pose === "run") c.rotate(.1);
+    // tail
+    var tx = lying ? 120 : 55, ty = lying ? 240 : 262;
+    c.lineCap = "round"; c.beginPath(); c.moveTo(tx, ty); c.bezierCurveTo(tx + 105, ty + 30, tx + 150, ty - 70, tx + 100, ty - 140);
+    c.strokeStyle = INK; c.lineWidth = 42; c.stroke(); c.strokeStyle = FUR; c.lineWidth = 32; c.stroke();
+    c.setLineDash([12, 30]); c.lineCap = "butt"; c.strokeStyle = STRIPE; c.lineWidth = 32; c.stroke(); c.setLineDash([]); c.lineCap = "round";
+    if (lying) {
+      c.fillStyle = FUR; c.beginPath(); c.ellipse(0, 205, 165, 78, 0, 0, 7); c.fill(); ink(c, 6); c.stroke();
+      ink(c, 6); c.strokeStyle = STRIPE; [-110, -70, 70, 110].forEach(function (x) { c.beginPath(); c.moveTo(x, 138 + Math.abs(x) * .12); c.lineTo(x, 168 + Math.abs(x) * .1); c.stroke(); });
+      [-62, 62].forEach(function (x) { c.fillStyle = CREAM; c.beginPath(); c.ellipse(x, 268, 34, 16, 0, 0, 7); c.fill(); ink(c, 5); c.stroke(); });
+    } else {
+      if (fit && fit.cape) { c.fillStyle = fit.cape; c.beginPath(); c.moveTo(-70, 110); c.lineTo(70, 110); c.lineTo(125, 300); c.quadraticCurveTo(0, 270, -125, 300); c.closePath(); c.fill(); ink(c, 6); c.stroke(); }
+      // legs
+      if (pose === "sit") {
+        [-1, 1].forEach(function (k) { c.fillStyle = legCol; c.beginPath(); c.arc(k * 68, 262, 40, 0, 7); c.fill(); ink(c, 6); c.stroke(); });
+      } else if (pose === "run") { limb(c, -30, 262, -100, 296, 34, legCol, paw); limb(c, 30, 262, 104, 276, 34, legCol, paw); }
+      else if (pose === "jump" || hop > 20) { limb(c, -36, 262, -66, 300, 34, legCol, paw); limb(c, 36, 262, 66, 300, 34, legCol, paw); }
+      else { limb(c, -40, 262, -42, 296, 36, legCol, null); limb(c, 40, 262, 42, 296, 36, legCol, null);
+        [-1, 1].forEach(function (k) { c.fillStyle = paw; c.beginPath(); c.ellipse(k * 48, 302, 32, 16, 0, 0, 7); c.fill(); ink(c, 5); c.stroke(); }); }
+      // body
+      c.beginPath(); c.ellipse(0, 196, 82, 106, 0, 0, 7); c.fillStyle = FUR; c.fill();
+      c.save(); c.clip();
+      if (fit) {
+        c.fillStyle = top; c.fillRect(-100, 80, 200, fit.robe ? 240 : 168);
+        if (fit.stripes) { c.fillStyle = fit.stripes; for (var y = 110; y < 250; y += 36) c.fillRect(-100, y, 200, 16); }
+        if (fit.shorts) { c.fillStyle = fit.shorts; c.fillRect(-100, 236, 200, 80); }
+        else if (fit.legs && !fit.robe) { c.fillStyle = fit.legs; c.fillRect(-100, 248, 200, 80); }
+        if (fit.badge) { c.fillStyle = fit.badge; c.beginPath(); c.arc(0, 178, 22, 0, 7); c.fill(); ink(c, 4); c.stroke(); }
+        if (fit.tie) { c.fillStyle = CREAM; c.beginPath(); c.moveTo(-26, 96); c.lineTo(26, 96); c.lineTo(0, 150); c.closePath(); c.fill(); c.fillStyle = fit.tie; c.beginPath(); c.moveTo(-9, 104); c.lineTo(9, 104); c.lineTo(13, 190); c.lineTo(0, 208); c.lineTo(-13, 190); c.closePath(); c.fill(); ink(c, 4); c.stroke(); }
+      } else {
+        c.fillStyle = CREAM; c.beginPath(); c.ellipse(0, 214, 50, 78, 0, 0, 7); c.fill();
+        c.strokeStyle = STRIPE; c.lineWidth = 9; [150, 186, 222].forEach(function (y) { c.beginPath(); c.moveTo(-84, y); c.lineTo(-58, y + 4); c.moveTo(84, y); c.lineTo(58, y + 4); c.stroke(); });
+      }
+      c.restore(); c.beginPath(); c.ellipse(0, 196, 82, 106, 0, 0, 7); ink(c, 6); c.stroke();
+      if (pose === "sit") [-1, 1].forEach(function (k) { c.fillStyle = paw; c.beginPath(); c.ellipse(k * 52, 300, 36, 18, 0, 0, 7); c.fill(); ink(c, 5); c.stroke(); });
+      // arms
+      [[-1, aL], [1, aR]].forEach(function (p) { var sx = p[0] * 66, sy = 150, L = 92; limb(c, sx, sy, sx + p[0] * Math.sin(p[1]) * L, sy + Math.cos(p[1]) * L, 30, top, paw); });
+      if (fit && fit.scope) { c.strokeStyle = "#4b4f59"; c.lineWidth = 6; c.beginPath(); c.moveTo(-40, 104); c.quadraticCurveTo(0, 190, 40, 104); c.stroke(); c.fillStyle = "#d9d9de"; c.beginPath(); c.arc(0, 150, 11, 0, 7); c.fill(); ink(c, 3); c.stroke(); }
+      if (fit && fit.kerchief) { c.fillStyle = fit.kerchief; c.beginPath(); c.moveTo(-60, 96); c.lineTo(60, 96); c.lineTo(0, 142); c.closePath(); c.fill(); ink(c, 5); c.stroke(); }
+    }
+    // head
+    if (fit && fit.hood) { c.fillStyle = fit.hood; c.beginPath(); c.ellipse(0, 4, 128, 112, 0, 0, 7); c.fill(); ink(c, 6); c.stroke(); }
+    [-1, 1].forEach(function (k) {
+      c.fillStyle = FUR; c.beginPath(); c.moveTo(k * 104, -36); c.lineTo(k * 100, -152); c.lineTo(k * 30, -84); c.closePath(); c.fill(); ink(c, 6); c.stroke();
+      c.fillStyle = PINK; c.beginPath(); c.moveTo(k * 92, -62); c.lineTo(k * 90, -124); c.lineTo(k * 54, -84); c.closePath(); c.fill();
+    });
+    [-1, 1].forEach(function (k) { c.fillStyle = FUR; c.beginPath(); c.moveTo(k * 100, 10); c.lineTo(k * 132, 30); c.lineTo(k * 104, 40); c.lineTo(k * 126, 58); c.lineTo(k * 92, 60); c.closePath(); c.fill(); ink(c, 6); c.stroke(); });
+    c.fillStyle = FUR; c.beginPath(); c.ellipse(0, 6, 112, 93, 0, 0, 7); c.fill(); ink(c, 6); c.stroke();
+    c.strokeStyle = STRIPE; c.lineWidth = 10; c.lineCap = "round";
+    [[0, -80, 0, -52], [-28, -76, -24, -52], [28, -76, 24, -52], [-106, -8, -84, -4], [106, -8, 84, -4], [-104, 14, -86, 16], [104, 14, 86, 16]].forEach(function (l) { c.beginPath(); c.moveTo(l[0], l[1]); c.lineTo(l[2], l[3]); c.stroke(); });
+    c.fillStyle = CREAM; c.beginPath(); c.ellipse(0, 46, 50, 34, 0, 0, 7); c.fill();
+    if (fit && fit.mask) { c.fillStyle = "#16161c"; c.beginPath(); c.roundRect(-98, -34, 196, 66, 30); c.fill(); }
+    if (fit && fit.patch) { c.strokeStyle = "#16161c"; c.lineWidth = 7; c.beginPath(); c.moveTo(-108, -40); c.lineTo(96, 6); c.stroke(); }
+    var wink = face === "wink"; eyeInk = fit && fit.mask ? "#ffffff" : INK;
+    if (!(fit && fit.patch)) toonEye(c, -50, face === "wink" ? "normal" : face === "tongue" ? "normal" : face);
+    if (fit && fit.patch) { c.fillStyle = "#16161c"; c.beginPath(); c.ellipse(-50, 0, 30, 32, 0, 0, 7); c.fill(); }
+    toonEye(c, 50, wink ? "happy" : face === "tongue" ? "normal" : face);
+    eyeInk = INK;
+    c.fillStyle = PINK; c.beginPath(); c.moveTo(-11, 24); c.lineTo(11, 24); c.lineTo(0, 36); c.closePath(); c.fill(); ink(c, 4); c.stroke();
+    ink(c, 5);
+    if (face === "wow") { c.fillStyle = "#1c110b"; c.beginPath(); c.ellipse(0, 54, 11, 14, 0, 0, 7); c.fill(); }
+    else { c.beginPath(); c.arc(-11, 38, 11, .1, Math.PI * .95); c.stroke(); c.beginPath(); c.arc(11, 38, 11, .05, Math.PI * .9); c.stroke(); }
+    if (face === "tongue") { c.fillStyle = PINK; c.beginPath(); c.roundRect(-9, 46, 18, 22, 9); c.fill(); ink(c, 4); c.stroke(); }
+    c.strokeStyle = "#fff"; c.lineWidth = 3.5; [-1, 1].forEach(function (k) { [[40, 20], [46, 44], [52, 66]].forEach(function (w) { c.beginPath(); c.moveTo(k * 44, w[0]); c.lineTo(k * 134, w[1]); c.stroke(); }); });
+    if (fit && fit.bandana) { c.fillStyle = fit.bandana; c.beginPath(); c.moveTo(-108, -30); c.quadraticCurveTo(0, -120, 108, -30); c.quadraticCurveTo(0, -62, -108, -30); c.closePath(); c.fill(); ink(c, 6); c.stroke(); c.fillStyle = "#fff"; [[-40, -62], [0, -72], [40, -62]].forEach(function (d) { c.beginPath(); c.arc(d[0], d[1], 6, 0, 7); c.fill(); }); }
+    // the sticker's own neck, eye and head things, lined up on this head
+    c.save(); c.rotate(-TILT); c.translate(-EYE[0], -EYE[1]);
+    if (NECK[st.neck] && !lying) NECK[st.neck](c, rng(st.seed + 3));
+    if (EYES[st.eyes]) EYES[st.eyes](c, rng(st.seed + 4));
+    var hat = st.hat !== "none" ? st.hat : fit && fit.hat;
+    if (HAT[hat]) HAT[hat](c, rng(st.seed + 5));
+    c.restore();
+    if (fit && fit.helmet) { c.fillStyle = "rgba(200,235,255,.3)"; c.beginPath(); c.arc(0, -14, 168, 0, 7); c.fill(); c.strokeStyle = INK; c.lineWidth = 16; c.stroke(); c.strokeStyle = "#fff"; c.lineWidth = 8; c.stroke(); c.strokeStyle = "rgba(255,255,255,.8)"; c.lineWidth = 9; c.beginPath(); c.arc(0, -14, 140, 3.5, 4.3); c.stroke(); }
+    if (pose === "sleep") { c.fillStyle = "#fff"; c.strokeStyle = INK; c.lineWidth = 7; [[150, -90, 34], [196, -140, 46], [250, -200, 60]].forEach(function (z) { c.font = "900 " + z[2] + "px 'Avenir Next',Arial,sans-serif"; c.strokeText("z", z[0], z[1]); c.fillText("z", z[0], z[1]); }); }
+    c.restore();
+    if (PROP[st.prop] && !behind[st.prop]) { c.save(); PROP[st.prop](c, rng(st.seed + 7)); c.restore(); }
   }
 
   var POSE = {
@@ -434,9 +625,10 @@
   function draw(st, anim, noUrl) {
     var r = rng(st.seed);
     g.clearRect(0, 0, W, H);
-    g.save(); hexPath(g, R); g.clip();
-    if (st.style === "pixel") drawPixel(st, r, anim); else {
-    (BG[st.bg] || BG.kraft)(g, r);
+    var frame = st.frame || "hex", bare = frame === "none";
+    g.save(); if (!bare) { framePath(g, frame, 0); g.clip(); }
+    if (st.style === "pixel") drawPixel(st, r, anim, bare); else if (st.style === "toon") drawToon(st, r, anim, bare); else {
+    if (!bare) (BG[st.bg] || BG.kraft)(g, r);
     var behind = { plane: 1, fish: 1, bolt: 1, stars: 1, disc: 1 };
     if (behind[st.prop]) { g.save(); PROP[st.prop](g, rng(st.seed + 7)); g.restore(); }
     var p = POSE[st.pose] || POSE.normal;
@@ -452,23 +644,26 @@
     }
     if (st.caption) {
       g.font = "800 " + (st.caption.length > 8 ? 44 : 58) + "px 'Avenir Next','Helvetica Neue',Arial,sans-serif"; g.textAlign = "center"; g.textBaseline = "middle";
-      g.lineJoin = "round"; g.strokeStyle = INK; g.lineWidth = 12; g.strokeText(st.caption, CX, 596); g.fillStyle = "#fff"; g.fillText(st.caption, CX, 596);
+      g.lineJoin = "round"; g.strokeStyle = INK; g.lineWidth = 12; g.strokeText(st.caption, CX, CAPY[frame]); g.fillStyle = "#fff"; g.fillText(st.caption, CX, CAPY[frame]);
     }
     g.restore();
+    if (bare) return noUrl ? "" : cv.toDataURL("image/png");
     // border ring
     g.save(); g.lineJoin = "round";
     if (st.border === "rainbow") {
       var gr = g.createConicGradient(-Math.PI / 2, CX, CY); RAINBOW.concat(RAINBOW[0]).forEach(function (col, i) { gr.addColorStop(i / 6, col); }); g.strokeStyle = gr;
     } else g.strokeStyle = BORDER[st.border] || INK;
-    g.lineWidth = 20; hexPath(g, R - 9); g.stroke();
-    if (st.border !== "ink") { g.strokeStyle = INK; g.lineWidth = 3; hexPath(g, R - 20); g.stroke(); hexPath(g, R + 1); g.stroke(); }
+    g.lineWidth = 20; framePath(g, frame, 9); g.stroke();
+    if (st.border !== "ink") { g.strokeStyle = INK; g.lineWidth = 3; framePath(g, frame, 20); g.stroke(); framePath(g, frame, -1); g.stroke(); }
     g.restore();
     return noUrl ? "" : cv.toDataURL("image/png");
   }
 
   // ---------- state and controls ----------
-  var st = { style: "sticker", ppose: "stand", bg: "kraft", hat: "antenna", eyes: "none", prop: "plane", neck: "none", border: "ink", pose: "normal", caption: "v6", seed: 6 };
+  var st = { style: "sticker", cpose: "stand", frame: "hex", outfit: "none", face: "normal", ppose: "stand", bg: "kraft", hat: "antenna", eyes: "none", prop: "plane", neck: "none", border: "ink", pose: "normal", caption: "v6", seed: 6 };
   function nameOf(s) {
+    var who = { astronaut: "Astronaut", chef: "Chef", hooper: "Point Guard", wizard: "Wizard", hacker: "Hacker", pirate: "Pirate", detective: "Detective", hero: "Hero", doc: "Doctor", king: "King", golfer: "Disc Golfer" };
+    if ((s.style === "pixel" || s.style === "toon") && who[s.outfit]) return "Orange the " + pick(rng(s.seed + 99), ADJ) + " " + who[s.outfit];
     var r = rng(s.seed + 99), key = s.hat !== "none" ? s.hat : s.prop !== "none" ? s.prop : s.eyes !== "none" ? s.eyes : s.neck;
     return "Orange the " + pick(r, ADJ) + " " + (NOUN[key] || "Cat");
   }
@@ -477,8 +672,8 @@
     out.src = url;
     document.getElementById("name").textContent = nameOf(st);
     document.querySelectorAll("#controls button").forEach(function (b) { b.classList.toggle("on", (st[b.dataset.k] || OPTS[b.dataset.k][0][0]) === b.dataset.v); });
-    document.querySelectorAll("#controls fieldset").forEach(function (f) { f.hidden = !!f.dataset.only && f.dataset.only !== (st.style || "sticker"); });
-    document.getElementById("dance").hidden = st.style !== "pixel" || CALM;
+    document.querySelectorAll("#controls fieldset").forEach(function (f) { f.hidden = !!f.dataset.only && f.dataset.only.split(",").indexOf(st.style || "sticker") < 0; });
+    document.getElementById("dance").hidden = !(st.style === "pixel" || st.style === "toon") || CALM;
     var cap = document.getElementById("caption"); if (cap.value !== st.caption) cap.value = st.caption;
     return url;
   }
@@ -492,6 +687,10 @@
     o.caption = pick(r, CAPTIONS);
     o.seed = Math.floor(r() * 1e9);
     o.style = r() < .4 ? "pixel" : "sticker"; o.ppose = pick(r, OPTS.ppose)[0];
+    o.frame = r() < .6 ? "hex" : pick(r, OPTS.frame)[0];
+    o.outfit = r() < .55 ? pick(r, OPTS.outfit)[0] : "none"; o.face = r() < .4 ? pick(r, OPTS.face)[0] : "normal";
+    if (o.outfit !== "none" && r() < .7) o.hat = "none";
+    if (o.style === "sticker" && r() < .4) o.style = "toon"; o.cpose = pick(r, OPTS.cpose)[0];
     return o;
   }
   function surprise() {
@@ -501,7 +700,7 @@
   }
   // Sticker of the day: the date (this device's own, YYYY-MM-DD) picks it, so it is the same all day everywhere.
   function today() { var d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
-  function dailyRecipe(day) { var h = 2166136261; for (var i = 0; i < day.length; i++) { h ^= day.charCodeAt(i); h = Math.imul(h, 16777619); } return recipeFrom(h >>> 0); }
+  function dailyRecipe(day) { var h = 2166136261; for (var i = 0; i < day.length; i++) { h ^= day.charCodeAt(i); h = Math.imul(h, 16777619); } var o = recipeFrom(h >>> 0); o.frame = "hex"; return o; }
   var box = document.getElementById("controls");
   SHOWN.forEach(function (k) {
     var fs = document.createElement("fieldset"), lg = document.createElement("legend"), ch = document.createElement("div");
@@ -528,13 +727,13 @@
   var BEAT = 60 / 124, danceEnd = 0, danceStart = 0, raf = 0;
   function stopDance() { if (!raf) return; cancelAnimationFrame(raf); raf = 0; cv.hidden = true; out.hidden = false; }
   function step(ms) {
-    if (ms >= danceEnd || st.style !== "pixel") { stopDance(); render(); return; }
+    if (ms >= danceEnd || !(st.style === "pixel" || st.style === "toon")) { stopDance(); render(); return; }
     var beat = (ms - danceStart) / 1000 / BEAT, n = Math.floor(beat), ph = beat - n, both = n % 4 === 3;
     draw(st, { hop: Math.round(Math.sin(Math.PI * ph) * 2.4), armL: both || n % 2 === 0, armR: both || n % 2 === 1, sway: [0, 1, 0, -1][n % 4], happy: true }, true);
     raf = requestAnimationFrame(step);
   }
   function dance(sec) {
-    if (CALM || st.style !== "pixel") return;
+    if (CALM || !(st.style === "pixel" || st.style === "toon")) return;
     var now = performance.now(); danceEnd = now + sec * 1000;
     if (!raf) { danceStart = now; out.hidden = true; cv.hidden = false; raf = requestAnimationFrame(step); }
   }
