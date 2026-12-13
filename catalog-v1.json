@@ -24,8 +24,8 @@
    "file": "sprites/pose-sit.png",
    "width": 300,
    "height": 330,
-   "bytes": 47906,
-   "sha256": "a4540ce467b32cce475a4bac3bed8d47497859ece7fcbd714c1bb379779ea483",
+   "bytes": 57100,
+   "sha256": "1cc452c7551068ff7811d7f25446e87b58ab783ed456a4cd2fd786236e1296d3",
    "added": "2026-12-13",
    "tags": [
     "pose"
@@ -47,8 +47,8 @@
    "file": "sprites/pose-stand.png",
    "width": 300,
    "height": 330,
-   "bytes": 47389,
-   "sha256": "62f1895ea8bb175185fe55ed600aa911276d9cd5ef696451b81be3c11664de69",
+   "bytes": 54825,
+   "sha256": "5ded6adf3879b570a41ab588de24ffc6bfb8e23f7e3fbb620f5e429df4d0c8e3",
    "added": "2026-12-13",
    "tags": [
     "pose"
@@ -70,8 +70,8 @@
    "file": "sprites/pose-wave.png",
    "width": 300,
    "height": 330,
-   "bytes": 50335,
-   "sha256": "81b3ff9ede91b24721f625fccb94bbf3700c54fcae8a6c926d5116193c59973f",
+   "bytes": 58692,
+   "sha256": "97a440ce7eedf16a20ab60d635b9959f899b4962eba17c3eea8bea03209b5195",
    "added": "2026-12-13",
    "tags": [
     "pose"
@@ -93,8 +93,8 @@
    "file": "sprites/pose-cheer.png",
    "width": 300,
    "height": 330,
-   "bytes": 53067,
-   "sha256": "4d96a9442425ae3344c453f1102066bfd497bab6d87ad30b8ab8f0dc648d0abc",
+   "bytes": 60302,
+   "sha256": "7d7f69e9b6b559829460ede09c19a8dc5e839da35749c75ebb50b40308a02b35",
    "added": "2026-12-13",
    "tags": [
     "pose"
@@ -116,8 +116,8 @@
    "file": "sprites/pose-loaf.png",
    "width": 300,
    "height": 330,
-   "bytes": 42284,
-   "sha256": "4c2b5cfd1b417deb03cc378c42301d719b122b946dc7e8fdeb64c485b4263c4f",
+   "bytes": 49459,
+   "sha256": "465732ae240b1181826fb6e836555bb262dcd7dd040f33a8ef388230647c04c5",
    "added": "2026-12-13",
    "tags": [
     "pose"
@@ -139,8 +139,8 @@
    "file": "sprites/pose-sleep.png",
    "width": 300,
    "height": 330,
-   "bytes": 41175,
-   "sha256": "f5a514c7ac2e87569000fdff5087d993f8be96831d95008a6b7549ac00691ce8",
+   "bytes": 47606,
+   "sha256": "ae39fb2b3466243de0ba57c9b70d41511e7565a6b461ebfa069ef932c6744ff8",
    "added": "2026-12-13",
    "tags": [
     "pose"
@@ -162,8 +162,8 @@
    "file": "sprites/pose-peek.png",
    "width": 300,
    "height": 330,
-   "bytes": 29349,
-   "sha256": "1abd8a70d8be1febf1ecbe1ac5f681993d81ef709dfd48ad4681be7223c49423",
+   "bytes": 34809,
+   "sha256": "3515bf19ab40390cff18cc98ed20b760a19518b60bcba72a0ba794764ae1cd78",
    "added": "2026-12-13",
    "tags": [
     "pose"
@@ -185,8 +185,8 @@
    "file": "sprites/pose-run.png",
    "width": 300,
    "height": 330,
-   "bytes": 46827,
-   "sha256": "ac922e5bd641c094a9f0dabfa13964d65f420da93998775d1d8e69d16170b31d",
+   "bytes": 52309,
+   "sha256": "fb565a805693c2c2007c231e07b936d0ded7b10ab8313e24fc1ff8476ca0c5ed",
    "added": "2026-12-13",
    "tags": [
     "pose"
@@ -208,8 +208,8 @@
    "file": "sprites/char-astronaut.png",
    "width": 300,
    "height": 330,
-   "bytes": 59448,
-   "sha256": "4dc30ec769e26b686fa9fa8eac708da9553ee9ea850c4d108cfcf4c116180076",
+   "bytes": 64971,
+   "sha256": "25360260d275bc75fbb9be0cec65e41041c9743279146d7830d7492adb19f376",
    "added": "2026-12-13",
    "tags": [
     "costume"
@@ -231,8 +231,8 @@
    "file": "sprites/char-chef.png",
    "width": 300,
    "height": 330,
-   "bytes": 57504,
-   "sha256": "7a924330539287d4f55d75fb51176242a0e469d5f939846695690b23ad4802ff",
+   "bytes": 63357,
+   "sha256": "7f1e495743e7fd15abe8d9549fd7bdd8b1fbe79650f9b02fc3b9677aa83a204e",
    "added": "2026-12-13",
    "tags": [
     "costume"
@@ -254,8 +254,8 @@
    "file": "sprites/char-pointguard.png",
    "width": 300,
    "height": 330,
-   "bytes": 51055,
-   "sha256": "ff96856b74ce5707d525121454c1e467618a382c199ef2415d8023cbf15b3b51",
+   "bytes": 60160,
+   "sha256": "e38b9aabcd9a97f89a40f0e1de2aeecd57f309c78f684e19a6a2b96ddf2a542a",
    "added": "2026-12-13",
    "tags": [
     "costume"
@@ -277,8 +277,8 @@
    "file": "sprites/char-wizard.png",
    "width": 300,
    "height": 330,
-   "bytes": 63522,
-   "sha256": "1173c4769b05b865767021f36f345661a2f1b04c781575b967044485c439399f",
+   "bytes": 73128,
+   "sha256": "cc0f458cced9c3e2da22b3d650cd03fddf7d60fcade9907296484fa31ede1510",
    "added": "2026-12-13",
    "tags": [
     "costume"
@@ -300,8 +300,8 @@
    "file": "sprites/char-hacker.png",
    "width": 300,
    "height": 330,
-   "bytes": 51809,
-   "sha256": "d3a257803d217af62797f03e4807b2bc674afca0cb71107109f1fe859bfa404e",
+   "bytes": 61202,
+   "sha256": "c1d97f403ad3476b05bfc666dfab499b10c305dce54df75f6461935d48a36c41",
    "added": "2026-12-13",
    "tags": [
     "costume"
@@ -323,8 +323,8 @@
    "file": "sprites/char-pirate.png",
    "width": 300,
    "height": 330,
-   "bytes": 65110,
-   "sha256": "41fc721828ed96168344c56e264961a2e091c10ea0967a420bce4a3c11c4f244",
+   "bytes": 72941,
+   "sha256": "198def36552d3b0d6a5bad234a9beacec6e644ff495e9befd61813b2d7189135",
    "added": "2026-12-13",
    "tags": [
     "costume"
@@ -346,8 +346,8 @@
    "file": "sprites/char-detective.png",
    "width": 300,
    "height": 330,
-   "bytes": 60356,
-   "sha256": "278e0e991a55929d297c22639469ebf64eae87d9e76557e0b18798f06b5c9add",
+   "bytes": 65653,
+   "sha256": "c174369d2284afeb77f9ca459e52c6d9d91e98f6090e433d84ebfd25442b9e74",
    "added": "2026-12-13",
    "tags": [
     "costume"
@@ -369,8 +369,8 @@
    "file": "sprites/char-hero.png",
    "width": 300,
    "height": 330,
-   "bytes": 59824,
-   "sha256": "1b2070e10bee2fde71d66dd7a58b06d7440980e196ffe0b518f5b004e096180a",
+   "bytes": 71025,
+   "sha256": "fce8f5d851972e7a17261638df7bc98a01878433376585105bae2126514ce289",
    "added": "2026-12-13",
    "tags": [
     "costume"
@@ -392,8 +392,8 @@
    "file": "sprites/char-doctor.png",
    "width": 300,
    "height": 330,
-   "bytes": 57867,
-   "sha256": "1f8ac78cf3f799e4036ea73250a601e8205f97299cbfa681139848be1d75b49c",
+   "bytes": 63977,
+   "sha256": "217837ae9448c03850037359e7529bb32d51129b2d60a2a8453a56a91f1101ee",
    "added": "2026-12-13",
    "tags": [
     "costume"
@@ -415,8 +415,8 @@
    "file": "sprites/char-king.png",
    "width": 300,
    "height": 330,
-   "bytes": 69941,
-   "sha256": "17bbb0c04c07d1a26935adf199fdda32d00a2bd8881483e0469c0933a702d3fe",
+   "bytes": 80561,
+   "sha256": "2989c08a674974677e39ef1f67ba84ce817699c8cece960486f550337547ad52",
    "added": "2026-12-13",
    "tags": [
     "costume"
@@ -438,8 +438,8 @@
    "file": "sprites/char-discgolfer.png",
    "width": 300,
    "height": 330,
-   "bytes": 58166,
-   "sha256": "2d2d89af9733a2bfabcdbc31881271892a72b83fff3b83846c536af3f0ba7d06",
+   "bytes": 66452,
+   "sha256": "2c7844869f1ce989457766040bff856a9beb0249d781d56a0852fb408d587236",
    "added": "2026-12-13",
    "tags": [
     "costume"
@@ -461,8 +461,8 @@
    "file": "sprites/char-santa.png",
    "width": 300,
    "height": 330,
-   "bytes": 57816,
-   "sha256": "be5fb2db938b4553d9d999a5b942ccbe5391e5aa7252348d937854acd2a3c9a6",
+   "bytes": 67142,
+   "sha256": "e7425a04a659cc3c7ac15ad856c161f02af5c95b214f24cb4e725bd9900ef83b",
    "added": "2026-12-13",
    "tags": [
     "costume",
@@ -485,8 +485,8 @@
    "file": "sprites/char-birthday.png",
    "width": 300,
    "height": 330,
-   "bytes": 55251,
-   "sha256": "34799094126f3dc2fece30a9c50c55b2fd2f0fa3acb0cab5fe1022e00955aca2",
+   "bytes": 65311,
+   "sha256": "f11f44cd1e2ad4e738861a2b26661a085f6f93da6bdc83d62ad4ad4ecbdac074",
    "added": "2026-12-13",
    "tags": [
     "costume"
@@ -508,8 +508,8 @@
    "file": "sprites/face-normal.png",
    "width": 300,
    "height": 330,
-   "bytes": 47930,
-   "sha256": "b77c104c59921cb905c2974244e1387811135677a2e867597443e0599b402645",
+   "bytes": 57171,
+   "sha256": "5cd55c2dcd8ba325712345c6b2b4f46b3727dc405f1d8da806972e2b4b3442e0",
    "added": "2026-12-13",
    "tags": [
     "face"
@@ -531,8 +531,8 @@
    "file": "sprites/face-happy.png",
    "width": 300,
    "height": 330,
-   "bytes": 47473,
-   "sha256": "451cd4b79a0e3d086f025cea92e197cbf77aa01364b0d5e69232b531bcc22443",
+   "bytes": 56526,
+   "sha256": "9db68adb44ceb879b3d16e29e7ec38cc25536569e9cbd4af824a59b303bacad8",
    "added": "2026-12-13",
    "tags": [
     "face"
@@ -554,8 +554,8 @@
    "file": "sprites/face-wink.png",
    "width": 300,
    "height": 330,
-   "bytes": 47590,
-   "sha256": "7042e15c1749991b41d2b5f1690d2cb012b9c42525085556d8769b9ba37f893f",
+   "bytes": 56866,
+   "sha256": "704485b5a296276ba751a2d623b96b515e946fa4d8d9fdf7c63a8a34c82fda3c",
    "added": "2026-12-13",
    "tags": [
     "face"
@@ -577,8 +577,8 @@
    "file": "sprites/face-sleepy.png",
    "width": 300,
    "height": 330,
-   "bytes": 47269,
-   "sha256": "d968f35377a447f5418835c05154aad2ae7fdc442bcde68181a6f3830ee01bb6",
+   "bytes": 56546,
+   "sha256": "eb59a3c0f5b5301b17f32834af2fe156a139dc434e3a5ab58f8672e964e50d62",
    "added": "2026-12-13",
    "tags": [
     "face"
@@ -600,8 +600,8 @@
    "file": "sprites/face-surprised.png",
    "width": 300,
    "height": 330,
-   "bytes": 47916,
-   "sha256": "019a680d441e906caea81e8b02987e3d75dec6de8648a405f60545216efafc1a",
+   "bytes": 57006,
+   "sha256": "0c3b4036668645e9c3e17f55f836b3fa69e1d4feaf060cbe03d530cb5c878a54",
    "added": "2026-12-13",
    "tags": [
     "face"
@@ -623,8 +623,8 @@
    "file": "sprites/face-grumpy.png",
    "width": 300,
    "height": 330,
-   "bytes": 47581,
-   "sha256": "665651402559b4990adc26fdbbe7e45847df512cbc171fa0a89ea06e3b4b5b13",
+   "bytes": 56693,
+   "sha256": "9d35b4f8cf3d0282ba52498acc95b4fe1b7f0273bee5f71101bcc1c4d7e58bfe",
    "added": "2026-12-13",
    "tags": [
     "face"
@@ -646,8 +646,8 @@
    "file": "sprites/face-tongue.png",
    "width": 300,
    "height": 330,
-   "bytes": 47940,
-   "sha256": "94188f6fdabb441d752a2ff07fae7bc5ca56a4b02b749be526103a34757da089",
+   "bytes": 57015,
+   "sha256": "9a79323b76f241c27118331d17a378fc4e134ada11de99dbf8c40875a9562338",
    "added": "2026-12-13",
    "tags": [
     "face"
@@ -669,8 +669,8 @@
    "file": "sprites/face-heart.png",
    "width": 300,
    "height": 330,
-   "bytes": 47894,
-   "sha256": "297b875e4f044dbac9af16f4304a860d7a7675bbac59fa5f8f1578ac502909da",
+   "bytes": 56785,
+   "sha256": "33581ea10cd92bd80f7986a8406711bf87ff4be10cd9d0d5d9eb1df48e6e4e64",
    "added": "2026-12-13",
    "tags": [
     "face"
@@ -692,8 +692,8 @@
    "file": "sprites/char-elf.png",
    "width": 300,
    "height": 330,
-   "bytes": 56755,
-   "sha256": "322b9ea5d796d9d7213e4dcc658473c4b5178f10bdc1e8cf8b2674894d6dd70c",
+   "bytes": 66412,
+   "sha256": "152de7acc40403c3f7dfd373112e5fcb9090f253ecd499875ec6a5a63e8c5570",
    "added": "2026-12-13",
    "tags": [
     "costume",
@@ -717,8 +717,8 @@
    "file": "sprites/char-reindeer.png",
    "width": 300,
    "height": 330,
-   "bytes": 57547,
-   "sha256": "57cd01ccbcf17790b04ea27c5011cd998c883f42f1ceb9aa01379c567fc1481e",
+   "bytes": 67449,
+   "sha256": "aa9a5f6d972ae21e35510f910f02e954bf6ca2a554a6ebcb3fb820b75fbbf9ca",
    "added": "2026-12-13",
    "tags": [
     "costume",
@@ -742,8 +742,8 @@
    "file": "sprites/char-winter.png",
    "width": 300,
    "height": 330,
-   "bytes": 54644,
-   "sha256": "2f3d5344e2ab748033fd507e45b3378bf3f54063c6da4c52c008925a10b6d9d7",
+   "bytes": 65887,
+   "sha256": "a226d71b265838cc96d63b6e7e002729df401131192d9a9aa48838385dfd5d04",
    "added": "2026-12-13",
    "tags": [
     "costume",
@@ -767,8 +767,8 @@
    "file": "sprites/char-newyear.png",
    "width": 300,
    "height": 330,
-   "bytes": 56661,
-   "sha256": "23e7e6b0a745612b3e0c77cd75e1749dd406ac4672628adef877c60fc5cf9c54",
+   "bytes": 63709,
+   "sha256": "cd77c009c88463151cabdfaa6bb496d8bb3b59a049af9fa5530a116144eb6f9e",
    "added": "2026-12-13",
    "tags": [
     "costume",
@@ -792,8 +792,8 @@
    "file": "stickers/sit-crown.png",
    "width": 256,
    "height": 290,
-   "bytes": 76654,
-   "sha256": "6b4e8db031f48fbd53da9b3a33fa5f55ae34753d689dff1b116013427c32d92c",
+   "bytes": 75985,
+   "sha256": "652863d393b95e380bebe8d3a43a5a0aa2c71a1e1e5002856a24c54f0ba067c4",
    "added": "2026-12-13",
    "tags": [
     "kraft",
@@ -810,8 +810,8 @@
    "file": "stickers/stand-shades.png",
    "width": 256,
    "height": 290,
-   "bytes": 67227,
-   "sha256": "c104a86d98d832fc7659cda879c2cd779c3f7204ff7982799431a62f91cfdfe7",
+   "bytes": 66481,
+   "sha256": "988a1d8a98a37120c8458a6d86cd2c34c5cb53a3f773c22fc39566a1b28768ee",
    "added": "2026-12-13",
    "tags": [
     "sky",
@@ -828,8 +828,8 @@
    "file": "stickers/wave-party.png",
    "width": 256,
    "height": 290,
-   "bytes": 84841,
-   "sha256": "147c613d2f6908907dc12cc40e5c2806839fe1f98cb9210f0bed54b70a6b025f",
+   "bytes": 84373,
+   "sha256": "f6c20b21e444785e00c5f53509d2577c77a2785216166ed65b7f9169687d01e3",
    "added": "2026-12-13",
    "tags": [
     "confetti",
@@ -846,8 +846,8 @@
    "file": "stickers/cheer-headband.png",
    "width": 256,
    "height": 290,
-   "bytes": 70855,
-   "sha256": "00a005781f6af5ca7085e69db67f072e47dfbc42cfbcbcbb312fd3b3a2f6ef05",
+   "bytes": 69973,
+   "sha256": "0b0e771a0c47f71879ad6d03c9e6b0e61c2021d04b597cd4ae4979b0de1da1b0",
    "added": "2026-12-13",
    "tags": [
     "court",
@@ -864,8 +864,8 @@
    "file": "stickers/loaf-mug.png",
    "width": 256,
    "height": 290,
-   "bytes": 69651,
-   "sha256": "3b5d313fc59f42ee563afab5a53af3abf81ae2cde55b4123acfba25dc4b5c4a3",
+   "bytes": 69153,
+   "sha256": "dfc724beaf11dd77183f1b2ceac1373a71cd47f29c9a67da1aecf1a29fdb4623",
    "added": "2026-12-13",
    "tags": [
     "blueprint",
@@ -882,8 +882,8 @@
    "file": "stickers/sleep-space.png",
    "width": 256,
    "height": 290,
-   "bytes": 88636,
-   "sha256": "db964c0a7a5b695a37d4a94e718434f12b191534ce1f3e7acfc8b0f2e82513a0",
+   "bytes": 88106,
+   "sha256": "a50627630f032a032558c7817a5986f7be1b4a5f9c302a564de2c28ba361f2eb",
    "added": "2026-12-13",
    "tags": [
     "space",
@@ -900,8 +900,8 @@
    "file": "stickers/peek-dots.png",
    "width": 256,
    "height": 290,
-   "bytes": 88199,
-   "sha256": "56902861eb134833bece8b20b690562670a38974e8c0e43859534b4a7165fee7",
+   "bytes": 87984,
+   "sha256": "6823a4698772175034fc731ddb330f565650c6d895f344605e846e801094ea5e",
    "added": "2026-12-13",
    "tags": [
     "dots",
@@ -918,8 +918,8 @@
    "file": "stickers/run-burst.png",
    "width": 256,
    "height": 290,
-   "bytes": 72186,
-   "sha256": "c73364ba501dc3eadc92bef33e4a97a40365edfdfa2307f870c4be458494aff0",
+   "bytes": 71438,
+   "sha256": "ff52c531f1b87ccea1a78395610dbc26cba3f0637366a312788cd13e4f8946a0",
    "added": "2026-12-13",
    "tags": [
     "burst",
@@ -936,8 +936,8 @@
    "file": "stickers/face-happy-disco.png",
    "width": 256,
    "height": 290,
-   "bytes": 87783,
-   "sha256": "a1022f54937cfbc7ce0a98d434c03e0359d11c58c158457598077a320423a909",
+   "bytes": 87009,
+   "sha256": "490db2220424142915cd1caa5768e45b9d3b609c722c587482eeb6ca0b365ef1",
    "added": "2026-12-13",
    "tags": [
     "disco",
@@ -954,8 +954,8 @@
    "file": "stickers/face-wink-specs.png",
    "width": 256,
    "height": 290,
-   "bytes": 90412,
-   "sha256": "2717152e43b01fd341b4f67c4a6471fc591b33e2e002b932c72452d2a081f4f9",
+   "bytes": 88743,
+   "sha256": "797c76d327a618aa129030bc3cb3c4f197c4728d306045717aefaf09be1011a6",
    "added": "2026-12-13",
    "tags": [
     "matrix",
@@ -972,8 +972,8 @@
    "file": "stickers/face-grumpy-kraft.png",
    "width": 256,
    "height": 290,
-   "bytes": 68772,
-   "sha256": "8623372d5a3a64596214d035fdd47a7f3a118d07836527a80372643aa9ade8fa",
+   "bytes": 68029,
+   "sha256": "176e0ca601db324bd60c1d69b16db440355084897b361b1616b8ed255782db05",
    "added": "2026-12-13",
    "tags": [
     "kraft",
@@ -990,8 +990,8 @@
    "file": "stickers/face-heart-sky.png",
    "width": 256,
    "height": 290,
-   "bytes": 75463,
-   "sha256": "da84c5f3875929ecb2af03ab596597392d4afa4238b5a3998b0d4ebdd1113730",
+   "bytes": 74775,
+   "sha256": "a06bdfcc33cef6d262239985b00c7ebfa41d3e3581807e47734a02f652149ead",
    "added": "2026-12-13",
    "tags": [
     "sky",
@@ -1008,8 +1008,8 @@
    "file": "stickers/char-astronaut.png",
    "width": 256,
    "height": 290,
-   "bytes": 99072,
-   "sha256": "4fd9bbe9e608a126e43a46fbed9cbefdb95978f477f7e8f8570294ed705a86bb",
+   "bytes": 98369,
+   "sha256": "4e81eb9230d39a3ed704064d3a2786ba5d569001528f90389a0ae1d1b5c7ea56",
    "added": "2026-12-13",
    "tags": [
     "space",
@@ -1026,8 +1026,8 @@
    "file": "stickers/char-wizard.png",
    "width": 256,
    "height": 290,
-   "bytes": 85135,
-   "sha256": "c57552e80297b9786c660dee8000d4b7ad8cde72bef91d29f04db067ba599cbf",
+   "bytes": 84225,
+   "sha256": "a5d5344dd838817123578e0f4ec06e43e9199c3bb70291abe243e6832b93c54b",
    "added": "2026-12-13",
    "tags": [
     "burst",
@@ -1044,8 +1044,8 @@
    "file": "stickers/char-hacker.png",
    "width": 256,
    "height": 290,
-   "bytes": 84473,
-   "sha256": "1bf6f538834b5ed04f53ed08f57888b577b4b33a6b2d6a16947086a9388c804f",
+   "bytes": 83224,
+   "sha256": "03f45e156b638dba535ed3c21d13e573340ad5b6f287d4368f74afa99d0d5d15",
    "added": "2026-12-13",
    "tags": [
     "matrix",
@@ -1062,8 +1062,8 @@
    "file": "stickers/char-chef.png",
    "width": 256,
    "height": 290,
-   "bytes": 103401,
-   "sha256": "f1d50080b3817e108ae6e14546f45440521099471568685b980d824d6223eca7",
+   "bytes": 103018,
+   "sha256": "6688a8c7f9ed63862a7a8853548aa6edd85284bc5f6592e27a8e38cd17ed9faa",
    "added": "2026-12-13",
    "tags": [
     "dots",
@@ -1080,8 +1080,8 @@
    "file": "stickers/char-pointguard.png",
    "width": 256,
    "height": 290,
-   "bytes": 72594,
-   "sha256": "ff853adca41fc2e64928c046f102e27f93f2cd62c6e09af7bcc61f601abec1c1",
+   "bytes": 72049,
+   "sha256": "cdff3dc4870715070eade81292c9def0d0ae6f2ab6e54e9abc3b7aa410530e41",
    "added": "2026-12-13",
    "tags": [
     "court",
@@ -1098,8 +1098,8 @@
    "file": "stickers/char-king.png",
    "width": 256,
    "height": 290,
-   "bytes": 88903,
-   "sha256": "6d4ca04fed44556f0c216c947a78b874cdf8817a3605f545afc9efbede9e5a89",
+   "bytes": 87876,
+   "sha256": "f177d8c21a705e73168ee9b82bc37b4ca694282053ecfde2afb44c3448e4a361",
    "added": "2026-12-13",
    "tags": [
     "blueprint",
@@ -1116,8 +1116,8 @@
    "file": "stickers/char-discgolfer.png",
    "width": 256,
    "height": 290,
-   "bytes": 81752,
-   "sha256": "cbb97d6b228ce295437712ec2eb897e0d5eb8a96a727984720e3251035dd590f",
+   "bytes": 81113,
+   "sha256": "5a131ac307241662459cafeaa04abbe38b802128441f9df64a7070d2945a5bac",
    "added": "2026-12-13",
    "tags": [
     "grass",
@@ -1134,8 +1134,8 @@
    "file": "stickers/char-santa.png",
    "width": 256,
    "height": 290,
-   "bytes": 88144,
-   "sha256": "4ab61d306333af965e54eb0806bbaea14521ec80c6aac13e16dd89168b782baf",
+   "bytes": 87351,
+   "sha256": "af96fa6918b5bef27e5025075650ec0265304628bc20b1a8fd61bc13d62c9180",
    "added": "2026-12-13",
    "tags": [
     "confetti",
@@ -1153,8 +1153,8 @@
    "file": "stickers/holiday-elf.png",
    "width": 256,
    "height": 290,
-   "bytes": 96654,
-   "sha256": "6208c92ccbb72dee18ac60056c26c70d52e37a34b5456da2f7984afe6b285963",
+   "bytes": 95722,
+   "sha256": "2ffaa666bd8388cb5b251e6db1e4020c93ffe16addebd06b66a5f225dcf5b110",
    "added": "2026-12-13",
    "tags": [
     "holiday",
@@ -1172,8 +1172,8 @@
    "file": "stickers/holiday-reindeer.png",
    "width": 256,
    "height": 290,
-   "bytes": 83150,
-   "sha256": "b557b5623e30fd78b88d734727f4ef75537b97191fcb0e6b33854b513bcb4362",
+   "bytes": 82354,
+   "sha256": "d1ae2909f7899daafda91f4c77275d1cf9f816dce00618a0f395163b8d39d275",
    "added": "2026-12-13",
    "tags": [
     "holiday",
@@ -1191,8 +1191,8 @@
    "file": "stickers/holiday-winter.png",
    "width": 256,
    "height": 290,
-   "bytes": 96569,
-   "sha256": "6745d35f3dfe28ffee74b0d3bde8f753ece75d326f2d3a2b3852c067b0b36340",
+   "bytes": 95808,
+   "sha256": "5c97b31d56681cc1598f8c0b0c2ddb24875a3ce7031f9d5b5b5beb95691b42b2",
    "added": "2026-12-13",
    "tags": [
     "holiday",
@@ -1210,8 +1210,8 @@
    "file": "stickers/holiday-newyear.png",
    "width": 256,
    "height": 290,
-   "bytes": 97398,
-   "sha256": "e6a6bc296e655e130f95d1243304b326cfa64d85f3fdd320f8ac757e2aecbde1",
+   "bytes": 96566,
+   "sha256": "55932d4165e56d4516dad04470cd7f470816caf03fb267fd228983e1e7b89a74",
    "added": "2026-12-13",
    "tags": [
     "holiday",
@@ -1229,8 +1229,8 @@
    "file": "stickers/holiday-santa-night.png",
    "width": 256,
    "height": 290,
-   "bytes": 101571,
-   "sha256": "5d80d03f266ff9fb47cf37fb5868f304f903e5b702bd2e400a04722ef3efe314",
+   "bytes": 100161,
+   "sha256": "8ca9280c31f5115c132311d0eb180219ace84e34a45108443d9ae4d57e42ba51",
    "added": "2026-12-13",
    "tags": [
     "holiday",
@@ -1248,8 +1248,8 @@
    "file": "headers/header-holidays.png",
    "width": 960,
    "height": 240,
-   "bytes": 42016,
-   "sha256": "06488eb74cf4b9210b2dc065b20ea3934e3db368a00f4c1c4b4c267ce61acd59",
+   "bytes": 41977,
+   "sha256": "562f14fb3d962e0f0d718140e12169678718ac45c8144bda62853b0a7569df1f",
    "added": "2026-12-13",
    "tags": [
     "holiday",
@@ -1266,8 +1266,8 @@
    "file": "headers/header-sudo-meow.png",
    "width": 960,
    "height": 240,
-   "bytes": 29583,
-   "sha256": "119a5a4dd187c8475a3e82510295fc372b0822cde252d9b81bae64872f4d5d54",
+   "bytes": 29425,
+   "sha256": "4744d59e182bb9bbcdf811833af07206a238b320b1428d5d4595736d4299816e",
    "added": "2026-12-13",
    "tags": [
     "code",
@@ -1284,8 +1284,8 @@
    "file": "headers/header-to-the-stars.png",
    "width": 960,
    "height": 240,
-   "bytes": 42896,
-   "sha256": "e87403ca8610234d9a9737968ebaae4423d69b6e86418e18802e136f6902f673",
+   "bytes": 42440,
+   "sha256": "41413fa5fd22279363e0e11b875ea3ab0bfffe0dac0c3ffee13f525846e0295a",
    "added": "2026-12-13",
    "tags": [
     "night",
@@ -1302,8 +1302,8 @@
    "file": "headers/header-ship-it.png",
    "width": 960,
    "height": 240,
-   "bytes": 55184,
-   "sha256": "91899691a745ba65f5c2ce1e0ea5c978876c31d83aef97f9084997be753fb722",
+   "bytes": 54943,
+   "sha256": "b2e297d22cf6362c9925e3f9c758b47122a5a9fb8cab93fed8f98061ff3da8ac",
    "added": "2026-12-13",
    "tags": [
     "party",
@@ -1320,8 +1320,8 @@
    "file": "headers/header-night-owls.png",
    "width": 960,
    "height": 240,
-   "bytes": 32810,
-   "sha256": "bc07b3bf13bcd28af50da28ca6e7f890cbb4f0354da427ccfe754fb37f66707a",
+   "bytes": 32334,
+   "sha256": "4915d9eeed07d2c4c76f56c877c79c61c9f496e459c10a22ed75dee37495d227",
    "added": "2026-12-13",
    "tags": [
     "city",
@@ -1338,8 +1338,8 @@
    "file": "headers/header-touch-grass.png",
    "width": 960,
    "height": 240,
-   "bytes": 47324,
-   "sha256": "e1a62bc3f8a92fe2949f47f4650f4ef0f1626e4e723ea1840530550ee0de686c",
+   "bytes": 46122,
+   "sha256": "b06ca2b5e513e8099fbb696879e7f14493e2aae0088aeedc05375b1e8780e1fc",
    "added": "2026-12-13",
    "tags": [
     "outdoors",
@@ -1356,8 +1356,8 @@
    "file": "headers/header-small-step.png",
    "width": 1440,
    "height": 240,
-   "bytes": 51546,
-   "sha256": "5efbaf9c96e4a905cbd0f36b973f5b7729f6011b85c901e0daa9486fc3d95a32",
+   "bytes": 50698,
+   "sha256": "03788972ab62aa46ba47d053c1bbd40ee3fa9e9717330bb309f1091eeb30f062",
    "added": "2026-12-13",
    "tags": [
     "space"
@@ -1373,8 +1373,8 @@
    "file": "headers/header-thank-you.png",
    "width": 960,
    "height": 240,
-   "bytes": 31787,
-   "sha256": "475a2a35f326d8a085338bc2f8195eb272f98ba324e13a91488de84d18f5c0f4",
+   "bytes": 31534,
+   "sha256": "416797cd61d24cbcde57460be54c2f13b28cba198e44626be168bdcc206e8c90",
    "added": "2026-12-13",
    "tags": [
     "thanks"
@@ -1390,8 +1390,8 @@
    "file": "headers/header-works-on-mine.png",
    "width": 720,
    "height": 240,
-   "bytes": 29894,
-   "sha256": "b18f0bb56c248bd1f9614ca6ab6bc33ed5f79178b72be65a5e2138f21298c58c",
+   "bytes": 29606,
+   "sha256": "5483186bf9bb5d131231b26dfbe4b1a0617b3a5503df3d4f550fd4a8b7681ce9",
    "added": "2026-12-13",
    "tags": [
     "code"
@@ -1407,8 +1407,8 @@
    "file": "headers/header-good-night.png",
    "width": 960,
    "height": 240,
-   "bytes": 31955,
-   "sha256": "c9eaa5f06f8dca753f34517ff00fda0b86bd74c11c0b5c20dc6b6f6af71aae21",
+   "bytes": 32197,
+   "sha256": "36b23763770fb30a42ceb6d132e6505f9e39ff7db47b9f2e3c3b79b7c3af85a7",
    "added": "2026-12-13",
    "tags": [
     "night",
@@ -1425,8 +1425,8 @@
    "file": "headers/header-merry-bright.png",
    "width": 960,
    "height": 240,
-   "bytes": 50594,
-   "sha256": "266bdcd1d81b2c07cf26df5cee09f1e40d7bf9c07975b31750c97e3642ad9a38",
+   "bytes": 51111,
+   "sha256": "851197b7812abb077523299c469a79c8f043995d318d47fb389d1cc45bf3a801",
    "added": "2026-12-13",
    "tags": [
     "holiday",
@@ -1444,8 +1444,8 @@
    "file": "headers/header-new-year.png",
    "width": 960,
    "height": 240,
-   "bytes": 41514,
-   "sha256": "862ceab6e18ddcd68a569ee27b51c1001c53110e7d463698c7f43d30273aa48a",
+   "bytes": 41106,
+   "sha256": "12b82c2563ce769217e73c89e8ce38d0eb83edd586192618adb913f3ace068fb",
    "added": "2026-12-13",
    "tags": [
     "holiday",
@@ -1463,8 +1463,8 @@
    "file": "headers/header-cozy-winter.png",
    "width": 960,
    "height": 240,
-   "bytes": 41860,
-   "sha256": "d1b2ea1dda615d91baf43fc54eb9fe23cde243582d2767c9aba4331faf29e8c5",
+   "bytes": 41731,
+   "sha256": "a242540d2120c2c46163e30137351755198a4b2db6257e6468a0fecffbb96c88",
    "added": "2026-12-13",
    "tags": [
     "holiday",
@@ -1518,15 +1518,15 @@
    "id": "gif-tree-small",
    "type": "footer",
    "name": "By the tree, small",
-   "alt": "Orange sits by a Christmas tree, reaches for an ornament and pulls the tree over.",
+   "alt": "Orange sits by a Christmas tree, tugs an ornament, and the tree falls on top of him; his face peeks out from under the branches.",
    "public": true,
    "file": "gifs/tree-small.gif",
-   "width": 242,
+   "width": 210,
    "height": 135,
-   "bytes": 77874,
-   "sha256": "18f53ad9d8cffc0d9cc41da4643656b14dfec1817678e23819626679ffaf7fa5",
+   "bytes": 73730,
+   "sha256": "a816d6358b6117723560a40b265d4ecb755752bdb8884427f20ed35166a283ab",
    "frames": 9,
-   "ms": 7670,
+   "ms": 7630,
    "loop": true,
    "added": "2026-12-13",
    "tags": [
@@ -1707,15 +1707,15 @@
    "id": "gif-tree",
    "type": "scene",
    "name": "By the tree",
-   "alt": "Orange watches a Christmas tree, reaches for an ornament and pulls the tree over.",
+   "alt": "Orange sits by a Christmas tree, tugs an ornament, and the tree falls on top of him; his face peeks out from under the branches.",
    "public": true,
    "file": "gifs/tree.gif",
    "width": 590,
    "height": 320,
-   "bytes": 295477,
-   "sha256": "c939793738e622a3275d6f64209adbe3ac37f97c7810b90709d4312ba14dad92",
+   "bytes": 276782,
+   "sha256": "41b19661dc258896bba8f746e656efd8fc4cb0f4c82eb546b7191262bd0a9c35",
    "frames": 9,
-   "ms": 7670,
+   "ms": 7630,
    "loop": true,
    "added": "2026-12-13",
    "tags": [
