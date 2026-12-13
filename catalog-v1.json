@@ -1,0 +1,1424 @@
+{
+ "format": "weirdmode-catalog",
+ "version": 1,
+ "name": "orange",
+ "title": "Orange the cat",
+ "home": "https://jwildfire.github.io/hexmachine/",
+ "updated": "2026-12-13",
+ "credit": "Orange the cat, from the Hex Machine",
+ "license": "MIT",
+ "types": {
+  "character": "Characters",
+  "hex": "Hexes",
+  "header": "Headers",
+  "footer": "Footers",
+  "scene": "Scenes"
+ },
+ "assets": [
+  {
+   "id": "pose-sit",
+   "type": "character",
+   "name": "Sitting",
+   "alt": "Orange the cat sitting.",
+   "public": true,
+   "file": "sprites/pose-sit.png",
+   "width": 300,
+   "height": 330,
+   "bytes": 47906,
+   "sha256": "a4540ce467b32cce475a4bac3bed8d47497859ece7fcbd714c1bb379779ea483",
+   "added": "2026-12-13",
+   "tags": [
+    "pose"
+   ],
+   "on": "any",
+   "crop": [
+    78,
+    82,
+    222,
+    287
+   ]
+  },
+  {
+   "id": "pose-stand",
+   "type": "character",
+   "name": "Standing",
+   "alt": "Standing",
+   "public": true,
+   "file": "sprites/pose-stand.png",
+   "width": 300,
+   "height": 330,
+   "bytes": 47389,
+   "sha256": "62f1895ea8bb175185fe55ed600aa911276d9cd5ef696451b81be3c11664de69",
+   "added": "2026-12-13",
+   "tags": [
+    "pose"
+   ],
+   "on": "any",
+   "crop": [
+    67,
+    51,
+    209,
+    285
+   ]
+  },
+  {
+   "id": "pose-wave",
+   "type": "character",
+   "name": "Waving",
+   "alt": "Waving",
+   "public": true,
+   "file": "sprites/pose-wave.png",
+   "width": 300,
+   "height": 330,
+   "bytes": 50335,
+   "sha256": "81b3ff9ede91b24721f625fccb94bbf3700c54fcae8a6c926d5116193c59973f",
+   "added": "2026-12-13",
+   "tags": [
+    "pose"
+   ],
+   "on": "any",
+   "crop": [
+    79,
+    80,
+    220,
+    287
+   ]
+  },
+  {
+   "id": "pose-cheer",
+   "type": "character",
+   "name": "Cheering",
+   "alt": "Cheering",
+   "public": true,
+   "file": "sprites/pose-cheer.png",
+   "width": 300,
+   "height": 330,
+   "bytes": 53067,
+   "sha256": "4d96a9442425ae3344c453f1102066bfd497bab6d87ad30b8ab8f0dc648d0abc",
+   "added": "2026-12-13",
+   "tags": [
+    "pose"
+   ],
+   "on": "any",
+   "crop": [
+    66,
+    82,
+    235,
+    285
+   ]
+  },
+  {
+   "id": "pose-loaf",
+   "type": "character",
+   "name": "Loaf",
+   "alt": "Loaf",
+   "public": true,
+   "file": "sprites/pose-loaf.png",
+   "width": 300,
+   "height": 330,
+   "bytes": 42284,
+   "sha256": "4c2b5cfd1b417deb03cc378c42301d719b122b946dc7e8fdeb64c485b4263c4f",
+   "added": "2026-12-13",
+   "tags": [
+    "pose"
+   ],
+   "on": "any",
+   "crop": [
+    59,
+    157,
+    239,
+    287
+   ]
+  },
+  {
+   "id": "pose-sleep",
+   "type": "character",
+   "name": "Asleep",
+   "alt": "Asleep",
+   "public": true,
+   "file": "sprites/pose-sleep.png",
+   "width": 300,
+   "height": 330,
+   "bytes": 41175,
+   "sha256": "f5a514c7ac2e87569000fdff5087d993f8be96831d95008a6b7549ac00691ce8",
+   "added": "2026-12-13",
+   "tags": [
+    "pose"
+   ],
+   "on": "any",
+   "crop": [
+    55,
+    173,
+    244,
+    286
+   ]
+  },
+  {
+   "id": "pose-peek",
+   "type": "character",
+   "name": "Peeking",
+   "alt": "Peeking",
+   "public": true,
+   "file": "sprites/pose-peek.png",
+   "width": 300,
+   "height": 330,
+   "bytes": 29349,
+   "sha256": "1abd8a70d8be1febf1ecbe1ac5f681993d81ef709dfd48ad4681be7223c49423",
+   "added": "2026-12-13",
+   "tags": [
+    "pose"
+   ],
+   "on": "any",
+   "crop": [
+    49,
+    184,
+    251,
+    289
+   ]
+  },
+  {
+   "id": "pose-run",
+   "type": "character",
+   "name": "Jumping",
+   "alt": "Jumping",
+   "public": true,
+   "file": "sprites/pose-run.png",
+   "width": 300,
+   "height": 330,
+   "bytes": 46827,
+   "sha256": "ac922e5bd641c094a9f0dabfa13964d65f420da93998775d1d8e69d16170b31d",
+   "added": "2026-12-13",
+   "tags": [
+    "pose"
+   ],
+   "on": "any",
+   "crop": [
+    26,
+    104,
+    263,
+    265
+   ]
+  },
+  {
+   "id": "char-astronaut",
+   "type": "character",
+   "name": "Astronaut",
+   "alt": "Astronaut",
+   "public": true,
+   "file": "sprites/char-astronaut.png",
+   "width": 300,
+   "height": 330,
+   "bytes": 59448,
+   "sha256": "4dc30ec769e26b686fa9fa8eac708da9553ee9ea850c4d108cfcf4c116180076",
+   "added": "2026-12-13",
+   "tags": [
+    "costume"
+   ],
+   "on": "any",
+   "crop": [
+    77,
+    64,
+    225,
+    287
+   ]
+  },
+  {
+   "id": "char-chef",
+   "type": "character",
+   "name": "Chef",
+   "alt": "Chef",
+   "public": true,
+   "file": "sprites/char-chef.png",
+   "width": 300,
+   "height": 330,
+   "bytes": 57504,
+   "sha256": "7a924330539287d4f55d75fb51176242a0e469d5f939846695690b23ad4802ff",
+   "added": "2026-12-13",
+   "tags": [
+    "costume"
+   ],
+   "on": "any",
+   "crop": [
+    77,
+    44,
+    255,
+    287
+   ]
+  },
+  {
+   "id": "char-pointguard",
+   "type": "character",
+   "name": "Point guard",
+   "alt": "Point guard",
+   "public": true,
+   "file": "sprites/char-pointguard.png",
+   "width": 300,
+   "height": 330,
+   "bytes": 51055,
+   "sha256": "ff96856b74ce5707d525121454c1e467618a382c199ef2415d8023cbf15b3b51",
+   "added": "2026-12-13",
+   "tags": [
+    "costume"
+   ],
+   "on": "any",
+   "crop": [
+    77,
+    82,
+    222,
+    287
+   ]
+  },
+  {
+   "id": "char-wizard",
+   "type": "character",
+   "name": "Wizard",
+   "alt": "Wizard",
+   "public": true,
+   "file": "sprites/char-wizard.png",
+   "width": 300,
+   "height": 330,
+   "bytes": 63522,
+   "sha256": "1173c4769b05b865767021f36f345661a2f1b04c781575b967044485c439399f",
+   "added": "2026-12-13",
+   "tags": [
+    "costume"
+   ],
+   "on": "any",
+   "crop": [
+    77,
+    40,
+    258,
+    287
+   ]
+  },
+  {
+   "id": "char-hacker",
+   "type": "character",
+   "name": "Hacker",
+   "alt": "Hacker",
+   "public": true,
+   "file": "sprites/char-hacker.png",
+   "width": 300,
+   "height": 330,
+   "bytes": 51809,
+   "sha256": "d3a257803d217af62797f03e4807b2bc674afca0cb71107109f1fe859bfa404e",
+   "added": "2026-12-13",
+   "tags": [
+    "costume"
+   ],
+   "on": "any",
+   "crop": [
+    77,
+    79,
+    247,
+    287
+   ]
+  },
+  {
+   "id": "char-pirate",
+   "type": "character",
+   "name": "Pirate",
+   "alt": "Pirate",
+   "public": true,
+   "file": "sprites/char-pirate.png",
+   "width": 300,
+   "height": 330,
+   "bytes": 65110,
+   "sha256": "41fc721828ed96168344c56e264961a2e091c10ea0967a420bce4a3c11c4f244",
+   "added": "2026-12-13",
+   "tags": [
+    "costume"
+   ],
+   "on": "any",
+   "crop": [
+    77,
+    58,
+    260,
+    287
+   ]
+  },
+  {
+   "id": "char-detective",
+   "type": "character",
+   "name": "Detective",
+   "alt": "Detective",
+   "public": true,
+   "file": "sprites/char-detective.png",
+   "width": 300,
+   "height": 330,
+   "bytes": 60356,
+   "sha256": "278e0e991a55929d297c22639469ebf64eae87d9e76557e0b18798f06b5c9add",
+   "added": "2026-12-13",
+   "tags": [
+    "costume"
+   ],
+   "on": "any",
+   "crop": [
+    77,
+    67,
+    263,
+    287
+   ]
+  },
+  {
+   "id": "char-hero",
+   "type": "character",
+   "name": "Caped hero",
+   "alt": "Caped hero",
+   "public": true,
+   "file": "sprites/char-hero.png",
+   "width": 300,
+   "height": 330,
+   "bytes": 59824,
+   "sha256": "1b2070e10bee2fde71d66dd7a58b06d7440980e196ffe0b518f5b004e096180a",
+   "added": "2026-12-13",
+   "tags": [
+    "costume"
+   ],
+   "on": "any",
+   "crop": [
+    44,
+    82,
+    242,
+    287
+   ]
+  },
+  {
+   "id": "char-doctor",
+   "type": "character",
+   "name": "Doctor",
+   "alt": "Doctor",
+   "public": true,
+   "file": "sprites/char-doctor.png",
+   "width": 300,
+   "height": 330,
+   "bytes": 57867,
+   "sha256": "1f8ac78cf3f799e4036ea73250a601e8205f97299cbfa681139848be1d75b49c",
+   "added": "2026-12-13",
+   "tags": [
+    "costume"
+   ],
+   "on": "any",
+   "crop": [
+    77,
+    82,
+    253,
+    287
+   ]
+  },
+  {
+   "id": "char-king",
+   "type": "character",
+   "name": "King",
+   "alt": "King",
+   "public": true,
+   "file": "sprites/char-king.png",
+   "width": 300,
+   "height": 330,
+   "bytes": 69941,
+   "sha256": "17bbb0c04c07d1a26935adf199fdda32d00a2bd8881483e0469c0933a702d3fe",
+   "added": "2026-12-13",
+   "tags": [
+    "costume"
+   ],
+   "on": "any",
+   "crop": [
+    47,
+    59,
+    254,
+    288
+   ]
+  },
+  {
+   "id": "char-discgolfer",
+   "type": "character",
+   "name": "Disc golfer",
+   "alt": "Disc golfer",
+   "public": true,
+   "file": "sprites/char-discgolfer.png",
+   "width": 300,
+   "height": 330,
+   "bytes": 58166,
+   "sha256": "2d2d89af9733a2bfabcdbc31881271892a72b83fff3b83846c536af3f0ba7d06",
+   "added": "2026-12-13",
+   "tags": [
+    "costume"
+   ],
+   "on": "any",
+   "crop": [
+    77,
+    75,
+    261,
+    291
+   ]
+  },
+  {
+   "id": "char-santa",
+   "type": "character",
+   "name": "Santa",
+   "alt": "Santa",
+   "public": true,
+   "file": "sprites/char-santa.png",
+   "width": 300,
+   "height": 330,
+   "bytes": 57816,
+   "sha256": "be5fb2db938b4553d9d999a5b942ccbe5391e5aa7252348d937854acd2a3c9a6",
+   "added": "2026-12-13",
+   "tags": [
+    "costume"
+   ],
+   "on": "any",
+   "crop": [
+    77,
+    63,
+    252,
+    287
+   ]
+  },
+  {
+   "id": "char-birthday",
+   "type": "character",
+   "name": "Birthday",
+   "alt": "Birthday",
+   "public": true,
+   "file": "sprites/char-birthday.png",
+   "width": 300,
+   "height": 330,
+   "bytes": 55251,
+   "sha256": "34799094126f3dc2fece30a9c50c55b2fd2f0fa3acb0cab5fe1022e00955aca2",
+   "added": "2026-12-13",
+   "tags": [
+    "costume"
+   ],
+   "on": "any",
+   "crop": [
+    77,
+    41,
+    247,
+    287
+   ]
+  },
+  {
+   "id": "face-normal",
+   "type": "character",
+   "name": "Normal face",
+   "alt": "Normal face",
+   "public": true,
+   "file": "sprites/face-normal.png",
+   "width": 300,
+   "height": 330,
+   "bytes": 47930,
+   "sha256": "b77c104c59921cb905c2974244e1387811135677a2e867597443e0599b402645",
+   "added": "2026-12-13",
+   "tags": [
+    "face"
+   ],
+   "on": "any",
+   "crop": [
+    78,
+    82,
+    222,
+    287
+   ]
+  },
+  {
+   "id": "face-happy",
+   "type": "character",
+   "name": "Happy face",
+   "alt": "Happy face",
+   "public": true,
+   "file": "sprites/face-happy.png",
+   "width": 300,
+   "height": 330,
+   "bytes": 47473,
+   "sha256": "451cd4b79a0e3d086f025cea92e197cbf77aa01364b0d5e69232b531bcc22443",
+   "added": "2026-12-13",
+   "tags": [
+    "face"
+   ],
+   "on": "any",
+   "crop": [
+    77,
+    82,
+    222,
+    287
+   ]
+  },
+  {
+   "id": "face-wink",
+   "type": "character",
+   "name": "Wink face",
+   "alt": "Wink face",
+   "public": true,
+   "file": "sprites/face-wink.png",
+   "width": 300,
+   "height": 330,
+   "bytes": 47590,
+   "sha256": "7042e15c1749991b41d2b5f1690d2cb012b9c42525085556d8769b9ba37f893f",
+   "added": "2026-12-13",
+   "tags": [
+    "face"
+   ],
+   "on": "any",
+   "crop": [
+    77,
+    82,
+    222,
+    287
+   ]
+  },
+  {
+   "id": "face-sleepy",
+   "type": "character",
+   "name": "Sleepy face",
+   "alt": "Sleepy face",
+   "public": true,
+   "file": "sprites/face-sleepy.png",
+   "width": 300,
+   "height": 330,
+   "bytes": 47269,
+   "sha256": "d968f35377a447f5418835c05154aad2ae7fdc442bcde68181a6f3830ee01bb6",
+   "added": "2026-12-13",
+   "tags": [
+    "face"
+   ],
+   "on": "any",
+   "crop": [
+    77,
+    81,
+    222,
+    287
+   ]
+  },
+  {
+   "id": "face-surprised",
+   "type": "character",
+   "name": "Surprised face",
+   "alt": "Surprised face",
+   "public": true,
+   "file": "sprites/face-surprised.png",
+   "width": 300,
+   "height": 330,
+   "bytes": 47916,
+   "sha256": "019a680d441e906caea81e8b02987e3d75dec6de8648a405f60545216efafc1a",
+   "added": "2026-12-13",
+   "tags": [
+    "face"
+   ],
+   "on": "any",
+   "crop": [
+    77,
+    81,
+    222,
+    287
+   ]
+  },
+  {
+   "id": "face-grumpy",
+   "type": "character",
+   "name": "Grumpy face",
+   "alt": "Grumpy face",
+   "public": true,
+   "file": "sprites/face-grumpy.png",
+   "width": 300,
+   "height": 330,
+   "bytes": 47581,
+   "sha256": "665651402559b4990adc26fdbbe7e45847df512cbc171fa0a89ea06e3b4b5b13",
+   "added": "2026-12-13",
+   "tags": [
+    "face"
+   ],
+   "on": "any",
+   "crop": [
+    77,
+    82,
+    222,
+    287
+   ]
+  },
+  {
+   "id": "face-tongue",
+   "type": "character",
+   "name": "Tongue out",
+   "alt": "Tongue out",
+   "public": true,
+   "file": "sprites/face-tongue.png",
+   "width": 300,
+   "height": 330,
+   "bytes": 47940,
+   "sha256": "94188f6fdabb441d752a2ff07fae7bc5ca56a4b02b749be526103a34757da089",
+   "added": "2026-12-13",
+   "tags": [
+    "face"
+   ],
+   "on": "any",
+   "crop": [
+    78,
+    82,
+    222,
+    287
+   ]
+  },
+  {
+   "id": "face-heart",
+   "type": "character",
+   "name": "Heart eyes",
+   "alt": "Heart eyes",
+   "public": true,
+   "file": "sprites/face-heart.png",
+   "width": 300,
+   "height": 330,
+   "bytes": 47894,
+   "sha256": "297b875e4f044dbac9af16f4304a860d7a7675bbac59fa5f8f1578ac502909da",
+   "added": "2026-12-13",
+   "tags": [
+    "face"
+   ],
+   "on": "any",
+   "crop": [
+    77,
+    82,
+    222,
+    287
+   ]
+  },
+  {
+   "id": "hex-sit-crown",
+   "type": "hex",
+   "name": "The champion",
+   "alt": "Orange in a crown and medal, on a kraft hex sticker.",
+   "public": true,
+   "file": "stickers/sit-crown.png",
+   "width": 256,
+   "height": 290,
+   "bytes": 76654,
+   "sha256": "6b4e8db031f48fbd53da9b3a33fa5f55ae34753d689dff1b116013427c32d92c",
+   "added": "2026-12-13",
+   "tags": [
+    "kraft",
+    "sit"
+   ],
+   "on": "any"
+  },
+  {
+   "id": "hex-stand-shades",
+   "type": "hex",
+   "name": "Cool guy",
+   "alt": "Cool guy",
+   "public": true,
+   "file": "stickers/stand-shades.png",
+   "width": 256,
+   "height": 290,
+   "bytes": 67227,
+   "sha256": "c104a86d98d832fc7659cda879c2cd779c3f7204ff7982799431a62f91cfdfe7",
+   "added": "2026-12-13",
+   "tags": [
+    "sky",
+    "stand"
+   ],
+   "on": "any"
+  },
+  {
+   "id": "hex-wave-party",
+   "type": "hex",
+   "name": "Party animal",
+   "alt": "Party animal",
+   "public": true,
+   "file": "stickers/wave-party.png",
+   "width": 256,
+   "height": 290,
+   "bytes": 84841,
+   "sha256": "147c613d2f6908907dc12cc40e5c2806839fe1f98cb9210f0bed54b70a6b025f",
+   "added": "2026-12-13",
+   "tags": [
+    "confetti",
+    "wave"
+   ],
+   "on": "any"
+  },
+  {
+   "id": "hex-cheer-headband",
+   "type": "hex",
+   "name": "Point guard cheer",
+   "alt": "Point guard cheer",
+   "public": true,
+   "file": "stickers/cheer-headband.png",
+   "width": 256,
+   "height": 290,
+   "bytes": 70855,
+   "sha256": "00a005781f6af5ca7085e69db67f072e47dfbc42cfbcbcbb312fd3b3a2f6ef05",
+   "added": "2026-12-13",
+   "tags": [
+    "court",
+    "cheer"
+   ],
+   "on": "any"
+  },
+  {
+   "id": "hex-loaf-mug",
+   "type": "hex",
+   "name": "Morning loaf",
+   "alt": "Morning loaf",
+   "public": true,
+   "file": "stickers/loaf-mug.png",
+   "width": 256,
+   "height": 290,
+   "bytes": 69651,
+   "sha256": "3b5d313fc59f42ee563afab5a53af3abf81ae2cde55b4123acfba25dc4b5c4a3",
+   "added": "2026-12-13",
+   "tags": [
+    "blueprint",
+    "loaf"
+   ],
+   "on": "any"
+  },
+  {
+   "id": "hex-sleep-space",
+   "type": "hex",
+   "name": "Space nap",
+   "alt": "Space nap",
+   "public": true,
+   "file": "stickers/sleep-space.png",
+   "width": 256,
+   "height": 290,
+   "bytes": 88636,
+   "sha256": "db964c0a7a5b695a37d4a94e718434f12b191534ce1f3e7acfc8b0f2e82513a0",
+   "added": "2026-12-13",
+   "tags": [
+    "space",
+    "sleep"
+   ],
+   "on": "any"
+  },
+  {
+   "id": "hex-peek-dots",
+   "type": "hex",
+   "name": "Fish peek",
+   "alt": "Fish peek",
+   "public": true,
+   "file": "stickers/peek-dots.png",
+   "width": 256,
+   "height": 290,
+   "bytes": 88199,
+   "sha256": "56902861eb134833bece8b20b690562670a38974e8c0e43859534b4a7165fee7",
+   "added": "2026-12-13",
+   "tags": [
+    "dots",
+    "peek"
+   ],
+   "on": "any"
+  },
+  {
+   "id": "hex-run-burst",
+   "type": "hex",
+   "name": "Lightning jump",
+   "alt": "Lightning jump",
+   "public": true,
+   "file": "stickers/run-burst.png",
+   "width": 256,
+   "height": 290,
+   "bytes": 72186,
+   "sha256": "c73364ba501dc3eadc92bef33e4a97a40365edfdfa2307f870c4be458494aff0",
+   "added": "2026-12-13",
+   "tags": [
+    "burst",
+    "run"
+   ],
+   "on": "any"
+  },
+  {
+   "id": "hex-face-happy-disco",
+   "type": "hex",
+   "name": "Disco angel",
+   "alt": "Disco angel",
+   "public": true,
+   "file": "stickers/face-happy-disco.png",
+   "width": 256,
+   "height": 290,
+   "bytes": 87783,
+   "sha256": "a1022f54937cfbc7ce0a98d434c03e0359d11c58c158457598077a320423a909",
+   "added": "2026-12-13",
+   "tags": [
+    "disco",
+    "sit"
+   ],
+   "on": "any"
+  },
+  {
+   "id": "hex-face-wink-specs",
+   "type": "hex",
+   "name": "The professor",
+   "alt": "The professor",
+   "public": true,
+   "file": "stickers/face-wink-specs.png",
+   "width": 256,
+   "height": 290,
+   "bytes": 90412,
+   "sha256": "2717152e43b01fd341b4f67c4a6471fc591b33e2e002b932c72452d2a081f4f9",
+   "added": "2026-12-13",
+   "tags": [
+    "matrix",
+    "sit"
+   ],
+   "on": "any"
+  },
+  {
+   "id": "hex-face-grumpy-kraft",
+   "type": "hex",
+   "name": "Grumpy fisherman",
+   "alt": "Grumpy fisherman",
+   "public": true,
+   "file": "stickers/face-grumpy-kraft.png",
+   "width": 256,
+   "height": 290,
+   "bytes": 68772,
+   "sha256": "8623372d5a3a64596214d035fdd47a7f3a118d07836527a80372643aa9ade8fa",
+   "added": "2026-12-13",
+   "tags": [
+    "kraft",
+    "sit"
+   ],
+   "on": "any"
+  },
+  {
+   "id": "hex-face-heart-sky",
+   "type": "hex",
+   "name": "Lovestruck",
+   "alt": "Lovestruck",
+   "public": true,
+   "file": "stickers/face-heart-sky.png",
+   "width": 256,
+   "height": 290,
+   "bytes": 75463,
+   "sha256": "da84c5f3875929ecb2af03ab596597392d4afa4238b5a3998b0d4ebdd1113730",
+   "added": "2026-12-13",
+   "tags": [
+    "sky",
+    "sit"
+   ],
+   "on": "any"
+  },
+  {
+   "id": "hex-char-astronaut",
+   "type": "hex",
+   "name": "Astronaut",
+   "alt": "Astronaut",
+   "public": true,
+   "file": "stickers/char-astronaut.png",
+   "width": 256,
+   "height": 290,
+   "bytes": 99072,
+   "sha256": "4fd9bbe9e608a126e43a46fbed9cbefdb95978f477f7e8f8570294ed705a86bb",
+   "added": "2026-12-13",
+   "tags": [
+    "space",
+    "sit"
+   ],
+   "on": "any"
+  },
+  {
+   "id": "hex-char-wizard",
+   "type": "hex",
+   "name": "Wizard",
+   "alt": "Wizard",
+   "public": true,
+   "file": "stickers/char-wizard.png",
+   "width": 256,
+   "height": 290,
+   "bytes": 85135,
+   "sha256": "c57552e80297b9786c660dee8000d4b7ad8cde72bef91d29f04db067ba599cbf",
+   "added": "2026-12-13",
+   "tags": [
+    "burst",
+    "sit"
+   ],
+   "on": "any"
+  },
+  {
+   "id": "hex-char-hacker",
+   "type": "hex",
+   "name": "Hacker",
+   "alt": "Hacker",
+   "public": true,
+   "file": "stickers/char-hacker.png",
+   "width": 256,
+   "height": 290,
+   "bytes": 84473,
+   "sha256": "1bf6f538834b5ed04f53ed08f57888b577b4b33a6b2d6a16947086a9388c804f",
+   "added": "2026-12-13",
+   "tags": [
+    "matrix",
+    "sit"
+   ],
+   "on": "any"
+  },
+  {
+   "id": "hex-char-chef",
+   "type": "hex",
+   "name": "Chef",
+   "alt": "Chef",
+   "public": true,
+   "file": "stickers/char-chef.png",
+   "width": 256,
+   "height": 290,
+   "bytes": 103401,
+   "sha256": "f1d50080b3817e108ae6e14546f45440521099471568685b980d824d6223eca7",
+   "added": "2026-12-13",
+   "tags": [
+    "dots",
+    "sit"
+   ],
+   "on": "any"
+  },
+  {
+   "id": "hex-char-pointguard",
+   "type": "hex",
+   "name": "Point guard",
+   "alt": "Point guard",
+   "public": true,
+   "file": "stickers/char-pointguard.png",
+   "width": 256,
+   "height": 290,
+   "bytes": 72594,
+   "sha256": "ff853adca41fc2e64928c046f102e27f93f2cd62c6e09af7bcc61f601abec1c1",
+   "added": "2026-12-13",
+   "tags": [
+    "court",
+    "sit"
+   ],
+   "on": "any"
+  },
+  {
+   "id": "hex-char-king",
+   "type": "hex",
+   "name": "King",
+   "alt": "King",
+   "public": true,
+   "file": "stickers/char-king.png",
+   "width": 256,
+   "height": 290,
+   "bytes": 88903,
+   "sha256": "6d4ca04fed44556f0c216c947a78b874cdf8817a3605f545afc9efbede9e5a89",
+   "added": "2026-12-13",
+   "tags": [
+    "blueprint",
+    "sit"
+   ],
+   "on": "any"
+  },
+  {
+   "id": "hex-char-discgolfer",
+   "type": "hex",
+   "name": "Disc golfer",
+   "alt": "Disc golfer",
+   "public": true,
+   "file": "stickers/char-discgolfer.png",
+   "width": 256,
+   "height": 290,
+   "bytes": 81752,
+   "sha256": "cbb97d6b228ce295437712ec2eb897e0d5eb8a96a727984720e3251035dd590f",
+   "added": "2026-12-13",
+   "tags": [
+    "grass",
+    "sit"
+   ],
+   "on": "any"
+  },
+  {
+   "id": "hex-char-santa",
+   "type": "hex",
+   "name": "Santa",
+   "alt": "Santa",
+   "public": true,
+   "file": "stickers/char-santa.png",
+   "width": 256,
+   "height": 290,
+   "bytes": 88144,
+   "sha256": "4ab61d306333af965e54eb0806bbaea14521ec80c6aac13e16dd89168b782baf",
+   "added": "2026-12-13",
+   "tags": [
+    "confetti",
+    "sit"
+   ],
+   "on": "any"
+  },
+  {
+   "id": "header-holidays",
+   "type": "header",
+   "name": "Happy holidays",
+   "alt": "Wide pixel banner: Orange as Santa and Orange waving on a snowy hill under string lights, with the words Happy holidays.",
+   "public": true,
+   "file": "headers/header-holidays.png",
+   "width": 960,
+   "height": 240,
+   "bytes": 42016,
+   "sha256": "06488eb74cf4b9210b2dc065b20ea3934e3db368a00f4c1c4b4c267ce61acd59",
+   "added": "2026-12-13",
+   "tags": [
+    "holiday",
+    "snow"
+   ],
+   "on": "any"
+  },
+  {
+   "id": "header-sudo-meow",
+   "type": "header",
+   "name": "Sudo meow",
+   "alt": "Wide pixel banner: Orange as a hacker and a grumpy Orange in a cozy den, with the words sudo meow.",
+   "public": true,
+   "file": "headers/header-sudo-meow.png",
+   "width": 960,
+   "height": 240,
+   "bytes": 29583,
+   "sha256": "119a5a4dd187c8475a3e82510295fc372b0822cde252d9b81bae64872f4d5d54",
+   "added": "2026-12-13",
+   "tags": [
+    "code",
+    "night"
+   ],
+   "on": "any"
+  },
+  {
+   "id": "header-to-the-stars",
+   "type": "header",
+   "name": "To the stars",
+   "alt": "Wide pixel banner: Orange as an astronaut and Orange as a wizard under a night sky, with the words To the stars.",
+   "public": true,
+   "file": "headers/header-to-the-stars.png",
+   "width": 960,
+   "height": 240,
+   "bytes": 42896,
+   "sha256": "e87403ca8610234d9a9737968ebaae4423d69b6e86418e18802e136f6902f673",
+   "added": "2026-12-13",
+   "tags": [
+    "night",
+    "space"
+   ],
+   "on": "any"
+  },
+  {
+   "id": "header-ship-it",
+   "type": "header",
+   "name": "Ship it!",
+   "alt": "Wide pixel banner: four Oranges cheering, crowned, in a party hat and jumping on a sunburst, with the words Ship it!",
+   "public": true,
+   "file": "headers/header-ship-it.png",
+   "width": 960,
+   "height": 240,
+   "bytes": 55184,
+   "sha256": "91899691a745ba65f5c2ce1e0ea5c978876c31d83aef97f9084997be753fb722",
+   "added": "2026-12-13",
+   "tags": [
+    "party",
+    "work"
+   ],
+   "on": "any"
+  },
+  {
+   "id": "header-night-owls",
+   "type": "header",
+   "name": "Night owl crew",
+   "alt": "Wide pixel banner: Orange as a detective and Orange peeking, on the rooftops at night, with the words Night owl crew.",
+   "public": true,
+   "file": "headers/header-night-owls.png",
+   "width": 960,
+   "height": 240,
+   "bytes": 32810,
+   "sha256": "bc07b3bf13bcd28af50da28ca6e7f890cbb4f0354da427ccfe754fb37f66707a",
+   "added": "2026-12-13",
+   "tags": [
+    "city",
+    "night"
+   ],
+   "on": "any"
+  },
+  {
+   "id": "header-touch-grass",
+   "type": "header",
+   "name": "Touch grass",
+   "alt": "Wide pixel banner: Orange as a disc golfer, jumping and as a point guard in a meadow, with the words Touch grass.",
+   "public": true,
+   "file": "headers/header-touch-grass.png",
+   "width": 960,
+   "height": 240,
+   "bytes": 47324,
+   "sha256": "e1a62bc3f8a92fe2949f47f4650f4ef0f1626e4e723ea1840530550ee0de686c",
+   "added": "2026-12-13",
+   "tags": [
+    "outdoors",
+    "sports"
+   ],
+   "on": "any"
+  },
+  {
+   "id": "header-small-step",
+   "type": "header",
+   "name": "One small step",
+   "alt": "Wide pixel banner: Orange as an astronaut and Orange cheering on the moon, with the words One small step.",
+   "public": true,
+   "file": "headers/header-small-step.png",
+   "width": 1440,
+   "height": 240,
+   "bytes": 51546,
+   "sha256": "5efbaf9c96e4a905cbd0f36b973f5b7729f6011b85c901e0daa9486fc3d95a32",
+   "added": "2026-12-13",
+   "tags": [
+    "space"
+   ],
+   "on": "any"
+  },
+  {
+   "id": "header-thank-you",
+   "type": "header",
+   "name": "Thank you",
+   "alt": "Wide pixel banner: Orange with heart eyes and a happy Orange on a sunburst, with the words Thank you.",
+   "public": true,
+   "file": "headers/header-thank-you.png",
+   "width": 960,
+   "height": 240,
+   "bytes": 31787,
+   "sha256": "475a2a35f326d8a085338bc2f8195eb272f98ba324e13a91488de84d18f5c0f4",
+   "added": "2026-12-13",
+   "tags": [
+    "thanks"
+   ],
+   "on": "any"
+  },
+  {
+   "id": "header-works-on-mine",
+   "type": "header",
+   "name": "Works on my machine",
+   "alt": "Wide pixel banner: Orange as a doctor and Orange as a chef in a den, with the words It works on my machine.",
+   "public": true,
+   "file": "headers/header-works-on-mine.png",
+   "width": 720,
+   "height": 240,
+   "bytes": 29894,
+   "sha256": "b18f0bb56c248bd1f9614ca6ab6bc33ed5f79178b72be65a5e2138f21298c58c",
+   "added": "2026-12-13",
+   "tags": [
+    "code"
+   ],
+   "on": "any"
+  },
+  {
+   "id": "header-good-night",
+   "type": "header",
+   "name": "Good night",
+   "alt": "Wide pixel banner: Orange asleep and a sleepy Orange under a night sky, with the words Good night.",
+   "public": true,
+   "file": "headers/header-good-night.png",
+   "width": 960,
+   "height": 240,
+   "bytes": 31955,
+   "sha256": "c9eaa5f06f8dca753f34517ff00fda0b86bd74c11c0b5c20dc6b6f6af71aae21",
+   "added": "2026-12-13",
+   "tags": [
+    "night",
+    "sleep"
+   ],
+   "on": "any"
+  },
+  {
+   "id": "gif-hacker-small",
+   "type": "footer",
+   "name": "Hacker, small",
+   "alt": "Orange in a hoodie, typing at an old computer.",
+   "public": true,
+   "file": "gifs/hacker-small.gif",
+   "width": 504,
+   "height": 135,
+   "bytes": 79418,
+   "sha256": "f1a51dfa7a6000f9f9261bafb35c157d8d660ad830ebb229ac03d5a100827c6b",
+   "frames": 8,
+   "ms": 800,
+   "loop": true,
+   "added": "2026-12-13",
+   "tags": [
+    "footer"
+   ],
+   "on": "any"
+  },
+  {
+   "id": "gif-high-five-once",
+   "type": "footer",
+   "name": "High five, once",
+   "alt": "Orange at an old computer gives a high five, one time.",
+   "public": true,
+   "file": "gifs/high-five-once.gif",
+   "width": 504,
+   "height": 135,
+   "bytes": 955731,
+   "sha256": "cd2aa0b0b2445accedcdc5428bcf2e00e0608ee612301bdd4cc3cb99cd8a3ef1",
+   "frames": 76,
+   "ms": 11030,
+   "loop": false,
+   "added": "2026-12-13",
+   "tags": [
+    "footer",
+    "plays-once"
+   ],
+   "on": "any"
+  },
+  {
+   "id": "gif-fireside",
+   "type": "scene",
+   "name": "Fireside",
+   "alt": "A warm spot by the fire.",
+   "public": true,
+   "file": "gifs/fireside.gif",
+   "width": 672,
+   "height": 378,
+   "bytes": 783107,
+   "sha256": "462c0efde61c2b8ce2f02ec536ce37eacf9205203c550d4a54a6ede443bbb5c9",
+   "frames": 8,
+   "ms": 1130,
+   "loop": true,
+   "added": "2026-12-13",
+   "tags": [
+    "scene"
+   ],
+   "on": "any"
+  },
+  {
+   "id": "gif-hacker",
+   "type": "scene",
+   "name": "Hacker",
+   "alt": "Orange at the keyboard.",
+   "public": true,
+   "file": "gifs/hacker.gif",
+   "width": 311,
+   "height": 237,
+   "bytes": 233538,
+   "sha256": "40f14a9e92ed8254fb3fe6fa53f07feb34fd0f5cb42ea50d4b5106b6d2293d20",
+   "frames": 8,
+   "ms": 1280,
+   "loop": true,
+   "added": "2026-12-13",
+   "tags": [
+    "scene"
+   ],
+   "on": "any"
+  },
+  {
+   "id": "gif-menorah-thanks",
+   "type": "scene",
+   "name": "Menorah, thank you",
+   "alt": "Candles lit, with thanks.",
+   "public": true,
+   "file": "gifs/menorah-thanks.gif",
+   "width": 672,
+   "height": 378,
+   "bytes": 1048781,
+   "sha256": "27aaf4224917c81917d99c3211915003357e7b65df00888d0887d76a68f1526b",
+   "frames": 12,
+   "ms": 8550,
+   "loop": true,
+   "added": "2026-12-13",
+   "tags": [
+    "scene"
+   ],
+   "on": "any"
+  },
+  {
+   "id": "gif-menorah",
+   "type": "scene",
+   "name": "Menorah",
+   "alt": "Orange lighting the candles of a menorah.",
+   "public": true,
+   "file": "gifs/menorah.gif",
+   "width": 500,
+   "height": 240,
+   "bytes": 352839,
+   "sha256": "0ba7cd9c9660e910fd0381cbf5e07a7bf51f4841e2915cf273e46441cb842c25",
+   "frames": 12,
+   "ms": 8550,
+   "loop": true,
+   "added": "2026-12-13",
+   "tags": [
+    "scene"
+   ],
+   "on": "any"
+  },
+  {
+   "id": "gif-nap",
+   "type": "scene",
+   "name": "Nap",
+   "alt": "Orange asleep.",
+   "public": true,
+   "file": "gifs/nap.gif",
+   "width": 281,
+   "height": 165,
+   "bytes": 155189,
+   "sha256": "f68bc50b71ddb8039970145a75d4a65219e2439f19f3d9aad0c201c6266ca5f2",
+   "frames": 8,
+   "ms": 4000,
+   "loop": true,
+   "added": "2026-12-13",
+   "tags": [
+    "scene"
+   ],
+   "on": "any"
+  },
+  {
+   "id": "gif-pounce",
+   "type": "scene",
+   "name": "Pounce",
+   "alt": "Wiggle, wiggle, pounce.",
+   "public": true,
+   "file": "gifs/pounce.gif",
+   "width": 322,
+   "height": 251,
+   "bytes": 155028,
+   "sha256": "bf890b944b023e66191b248c06792f2e06e35a8702df015a7337109d7f42c743",
+   "frames": 8,
+   "ms": 960,
+   "loop": true,
+   "added": "2026-12-13",
+   "tags": [
+    "scene"
+   ],
+   "on": "any"
+  },
+  {
+   "id": "gif-tree",
+   "type": "scene",
+   "name": "By the tree",
+   "alt": "Orange keeps watch over the Christmas tree.",
+   "public": true,
+   "file": "gifs/tree.gif",
+   "width": 590,
+   "height": 320,
+   "bytes": 295477,
+   "sha256": "c939793738e622a3275d6f64209adbe3ac37f97c7810b90709d4312ba14dad92",
+   "frames": 9,
+   "ms": 7670,
+   "loop": true,
+   "added": "2026-12-13",
+   "tags": [
+    "scene"
+   ],
+   "on": "any"
+  },
+  {
+   "id": "gif-walk",
+   "type": "scene",
+   "name": "Walk",
+   "alt": "Orange out for a stroll.",
+   "public": true,
+   "file": "gifs/walk.gif",
+   "width": 303,
+   "height": 178,
+   "bytes": 145067,
+   "sha256": "bc90aa761aeeed8277c21f9fca88dfd1b9fec2b3a03a32206e25499e69677c84",
+   "frames": 8,
+   "ms": 960,
+   "loop": true,
+   "added": "2026-12-13",
+   "tags": [
+    "scene"
+   ],
+   "on": "any"
+  }
+ ]
+}
