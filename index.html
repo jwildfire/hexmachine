@@ -3,84 +3,578 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Orange Hex Machine</title>
+<script>
+// Old addresses: the sticker of the day (#daily) and the animations (#animations) live in the original builder now.
+// The query string travels along, so ?weirdmode=weird and ?weirdmode-src=local still apply there.
+(function () {
+  function fwd() { var h = location.hash; if (h === "#daily" || h === "#animations") { location.replace("builder.html" + location.search + h); return true; } return false; }
+  fwd(); window.addEventListener("hashchange", fwd);
+})();
+</script>
+<link rel="stylesheet" href="vendor/rainbow-hex/rainbow-hex.css">
+<script src="weirdmode-load.js" data-panel="header.top, main"></script>
 <style>
-  :root { --bg:#fbf6ee; --fg:#2a1a0f; --card:#fff; --line:#e4d8c6; --accent:#e8862a; --blue:#7bafd4; --muted:#7a6a5a; }
-  @media (prefers-color-scheme: dark) {
-    :root { --bg:#1b1511; --fg:#f6ead9; --card:#261d17; --line:#3d3027; --muted:#b5a391; }
-  }
-  * { box-sizing:border-box }
-  body { margin:0; background:var(--bg); color:var(--fg); font:15px/1.4 -apple-system,"Avenir Next","Segoe UI",sans-serif; }
-  .wrap { max-width:980px; margin:0 auto; padding:18px 16px 40px; }
-  h1 { font-size:26px; margin:0 0 2px; letter-spacing:-.01em }
-  h1 span { background:linear-gradient(90deg,#e8482a,#e8862a,#e8c52a,#4caf6a,#7bafd4,#8a63d2); -webkit-background-clip:text; background-clip:text; color:transparent }
-  .sub { color:var(--muted); margin:0 0 16px }
-  .grid { display:grid; grid-template-columns:minmax(0,380px) minmax(0,1fr); gap:22px; align-items:start }
-  @media (max-width:760px) { .grid { grid-template-columns:1fr } }
-  .stage { position:sticky; top:10px; text-align:center }
-  @media (max-width:760px) { .stage { position:static } }
-  #c { width:100%; max-width:360px; height:auto; margin:0 auto; filter:drop-shadow(0 8px 14px rgba(0,0,0,.25)) }
-  #c:not([hidden]) { display:block }
-  #dance { margin-top:8px }
-  #out { width:100%; max-width:360px; height:auto; display:block; margin:0 auto; filter:drop-shadow(0 8px 14px rgba(0,0,0,.25)); cursor:pointer; -webkit-touch-callout:default }
-  #name { font-weight:700; font-size:18px; margin:10px 0 2px; min-height:1.4em }
-  .hint { color:var(--muted); font-size:12.5px; margin:6px 0 0 }
-  .btns { display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-top:12px }
-  button { font:inherit; color:inherit; cursor:pointer; border:1.5px solid var(--line); background:var(--card); border-radius:999px; padding:7px 13px }
-  button:hover { border-color:var(--accent) }
-  button.big { background:var(--accent); border-color:var(--accent); color:#fff; font-weight:700; padding:9px 18px }
-  button.on { border-color:var(--accent); box-shadow:inset 0 0 0 1.5px var(--accent); font-weight:600 }
-  fieldset { border:0; padding:0; margin:0 0 14px; min-width:0 }
-  legend { font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); padding:0; margin-bottom:6px }
+  /* Normal mode is the rainbow hex theme (vendor/rainbow-hex): every color below is one of its tokens.
+     Light and dark follow the system. Weird mode is weirdmode.js (see WEIRD-MODE.md). */
+  :root { --on-accent:var(--bg); --weirdmode-panel-padding:14px; --weirdmode-panel-radius:14px }
+  body { font:400 15px/1.45 var(--sans) }
+  .wrap { max-width:1240px; margin:0 auto; padding:16px 16px 48px }
+  header.top { display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:6px 18px; margin-bottom:6px }
+  .brand { display:flex; align-items:center; gap:14px; min-width:0 }
+  h1 { font-size:36px; margin:0; line-height:1.05; display:flex; align-items:center; gap:10px }
+  h1 .hexmark { --size:.8em }
+  .sub { color:var(--soft); margin:6px 0 0; max-width:640px }
+  .links { display:flex; flex-wrap:wrap; gap:6px }
+  .links a, .links a:visited { font:500 12.5px/1.2 var(--mono); color:var(--ink); text-decoration:none; border:1px solid var(--rule); background:var(--card); border-radius:999px; padding:6px 11px; white-space:nowrap }
+  .links a:hover { border-color:var(--accent); color:var(--accent) }
+  hr.hexline { margin:10px 0 14px }
+
+  .layout { display:grid; grid-template-columns:minmax(0,1fr) 380px; grid-template-areas:"main bench"; gap:24px; align-items:start }
+  main { grid-area:main; min-width:0 }
+  /* the bench stops 72px above the window's foot, clear of the floating Normal | Weird switch */
+  #bench { grid-area:bench; position:sticky; top:12px; max-height:calc(100vh - 84px); overflow:auto; background:var(--rail); border:1px solid var(--rule); border-radius:14px; padding:12px 14px 14px; box-shadow:0 14px 34px var(--shadow) }
+
+  /* toolbar */
+  .toolbar { display:flex; flex-wrap:wrap; gap:8px 10px; align-items:center; margin:0 0 6px }
+  #q { font:inherit; color:inherit; flex:1 1 220px; min-width:0; border:1px solid var(--rule); background:var(--card); border-radius:999px; padding:9px 14px }
+  #q:focus { outline:none; border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-soft) }
+  #jump { display:flex; flex-wrap:wrap; gap:6px }
+  #jump a { font:500 12.5px/1.2 var(--mono); color:var(--ink); text-decoration:none; border:1px solid var(--rule); background:var(--card); border-radius:999px; padding:5px 10px; white-space:nowrap }
+  #jump a:hover { border-color:var(--accent); color:var(--accent) }
+  #jump b, h2 .count { display:inline-block; min-width:1.6em; text-align:center; font:500 11px/1.4 var(--mono); color:var(--ink); background:var(--accent-soft); border-radius:999px; padding:1px 6px; margin-left:4px }
+  #none { color:var(--soft); margin:24px 0; text-align:center }
+
+  /* sections and cards */
+  section.sec { margin:22px 0 8px; scroll-margin-top:16px }
+  section.sec[hidden] { display:none }
+  h2 { font-size:24px; margin:0 0 2px; display:flex; align-items:center; gap:8px }
+  h2::before { content:""; width:14px; aspect-ratio:.866; background:var(--c, var(--dept)); clip-path:var(--hexclip); flex:none }
+  .blurb { color:var(--soft); font-size:13.5px; margin:0 0 10px }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(148px,1fr)); gap:12px }
+  .card { all:unset; box-sizing:border-box; cursor:pointer; display:flex; flex-direction:column; gap:6px; background:var(--card); border:1px solid var(--rule); border-radius:12px; padding:8px 8px 9px; position:relative; transition:transform .12s ease, border-color .12s ease, box-shadow .12s ease; min-width:0 }
+  .card + .card { margin-top:0 }
+  .card:hover { border-color:var(--accent); transform:translateY(-2px) rotate(-.6deg); box-shadow:0 6px 16px var(--shadow) }
+  .card:nth-child(even):hover { transform:translateY(-2px) rotate(.6deg) }
+  .card:focus-visible { outline:3px solid var(--accent); outline-offset:2px }
+  .card.sel { border-color:var(--accent); box-shadow:0 0 0 3px var(--accent), 0 8px 22px var(--accent-soft) }
+  .card.sel::after { content:"\2713"; position:absolute; top:-8px; right:-8px; width:24px; height:24px; border-radius:50%; background:var(--accent); color:var(--on-accent); font-weight:900; font-size:14px; line-height:24px; text-align:center; box-shadow:0 2px 6px var(--shadow) }
+  .card[hidden] { display:none }
+  .thumb { display:flex; align-items:center; justify-content:center; aspect-ratio:1/1; border-radius:8px; overflow:hidden; background:var(--rail) }
+  .thumb > img, .thumb > canvas { max-width:100%; max-height:100%; width:auto; height:auto; display:block }
+  .thumb.hexy { background:var(--rail) }
+  .crisp { image-rendering:pixelated }
+  .wide { grid-column:span 2 }
+  .wide .thumb { aspect-ratio:auto; min-height:90px; background:var(--rail) }
+  .wide .thumb > img, .wide .thumb > canvas { width:100% }
+  #sec-scenes .thumb { height:170px }
+  #sec-scenes .thumb > img, #sec-scenes .thumb > canvas { width:auto; max-width:100%; max-height:100% }
+  .nm { font-weight:600; font-size:14px; line-height:1.2; overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
+  .tg { font:400 11.5px/1.3 var(--mono); color:var(--soft); margin-top:-4px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
+  .thumb { position:relative }
+  .wait { position:absolute; inset:auto 0 8px; text-align:center; color:var(--soft); font:400 12px/1.2 var(--mono) }
+  #sec-characters { --c:var(--spec-1) } #sec-backgrounds { --c:var(--spec-4) } #sec-hexes { --c:var(--spec-6) } #sec-headers { --c:var(--spec-2) } #sec-scenes { --c:var(--spec-0) } #sec-legacy { --c:var(--faint) }
+  #sec-legacy .grid { grid-template-columns:repeat(auto-fill,minmax(110px,1fr)); gap:10px }
+  #sec-legacy .nm { font-size:12.5px }
+  #sec-legacy .card { opacity:.9 }
+
+  /* workbench */
+  .benchtop { display:flex; align-items:center; gap:8px; margin-bottom:8px }
+  .benchtop .label { font:500 11.5px/1.2 var(--mono); letter-spacing:.08em; text-transform:uppercase; color:var(--soft); margin-right:auto }
+  .seg { display:inline-flex; background:var(--card); border:1px solid var(--rule); border-radius:999px; padding:2px }
+  .seg button { font:inherit; font-size:14px; color:var(--ink); background:none; border:0; border-radius:999px; padding:6px 14px; cursor:pointer }
+  .seg button.on { background:var(--accent); color:var(--on-accent); font-weight:600 }
+  .pv { border-radius:10px; background:repeating-conic-gradient(var(--card) 0 25%, var(--rail) 0 50%) 0 0/18px 18px; border:1px solid var(--rule); display:flex; align-items:center; justify-content:center; padding:8px; min-height:120px }
+  #hexpv { width:100%; max-width:300px; height:auto; display:block; filter:drop-shadow(0 8px 12px var(--shadow)) }
+  #hdrpv { width:100% }
+  #hdrpv canvas { border-radius:6px; box-shadow:0 6px 14px var(--shadow) }
+  #bname { font:400 22px/1.15 var(--serif); text-align:center; margin:8px 0 2px; min-height:1.3em }
+  .bhint { color:var(--soft); font-size:12.5px; text-align:center; margin:0 0 6px }
+  #figs { display:flex; flex-wrap:wrap; gap:6px; justify-content:center; margin:6px 0 }
+  .fchip { display:inline-flex; align-items:center; border:1px solid var(--rule); background:var(--card); border-radius:999px; overflow:hidden }
+  .fchip button { font:inherit; font-size:13px; color:var(--ink); background:none; border:0; cursor:pointer; padding:3px 8px 3px 4px; display:inline-flex; align-items:center; gap:4px }
+  .fchip button:hover { color:var(--accent) }
+  .fchip canvas { width:24px; height:24px; image-rendering:pixelated; object-fit:contain }
+  .fchip .fl { border-left:1px solid var(--rule); padding:3px 9px; font-size:12px }
+  .fchip .fl.on { background:var(--accent); color:var(--on-accent) }
+  .btns { display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin:10px 0 4px }
+  .btn { font:500 13px/1.1 var(--mono); color:var(--ink); background:var(--card); border:1px solid var(--rule); padding:8px 14px }
+  .btn:visited { color:var(--ink) }
+  .btn.big { background:var(--accent); border-color:var(--accent); color:var(--on-accent); font-weight:600 }
+  .btn.big:hover { background:var(--accent-deep); border-color:var(--accent-deep); color:var(--on-accent) }
+  .btn.on { border-color:var(--accent); color:var(--accent); box-shadow:inset 0 0 0 1px var(--accent); font-weight:600 }
+  .btn.sm { font-size:12px; padding:6px 11px }
+  #toolsbtn { display:none }
+  .tools fieldset { border:0; padding:0; margin:10px 0 0; min-width:0 }
+  .tools legend { font:500 11.5px/1.2 var(--mono); letter-spacing:.08em; text-transform:uppercase; color:var(--soft); padding:0; margin-bottom:6px }
   .chips { display:flex; flex-wrap:wrap; gap:6px }
-  input[type=text] { font:inherit; color:inherit; width:100%; max-width:280px; border:1.5px solid var(--line); background:var(--card); border-radius:10px; padding:8px 10px }
-  #kept { display:flex; flex-wrap:wrap; gap:8px; margin-top:6px }
-  #kept img { width:74px; height:auto; cursor:pointer; border-radius:6px }
-  #kept .k { position:relative }
-  #kept .k button { position:absolute; top:-6px; right:-6px; padding:0 6px; font-size:12px; line-height:18px }
-  .empty { color:var(--muted); font-size:13px }
-  .only-daily { display:none }
-  body.daily .only-daily { display:block }
-  body.daily .not-daily, body.daily #controls, body.daily .side { display:none }
-  body.daily .grid { grid-template-columns:1fr }
-  body.daily #out { cursor:default }
-  body.daily .btns.only-daily { display:flex }
-  #day { color:var(--muted); margin:0 0 10px }
-  a { color:var(--accent) }
+  #words { font:inherit; color:inherit; width:100%; border:1px solid var(--rule); background:var(--card); border-radius:8px; padding:8px 10px }
+  #words:focus { outline:none; border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-soft) }
+  body.m-hex .only-header, body.m-header .only-hex { display:none !important }
+  #png { display:none; margin-top:10px; text-align:center }
+  #png img { max-width:100%; height:auto; border-radius:6px; -webkit-touch-callout:default }
+  #png p { color:var(--soft); font-size:12.5px; margin:0 0 6px }
+
+  /* viewer */
+  #viewer { position:fixed; inset:0; z-index:50; background:color-mix(in srgb, var(--ink) 70%, transparent); display:flex; align-items:center; justify-content:center; padding:16px }
+  #viewer[hidden] { display:none }
+  .vbox { background:var(--card); border:1px solid var(--rule); border-radius:14px; padding:14px; max-width:min(1060px,100%); max-height:100%; overflow:auto; text-align:center; box-shadow:0 20px 50px var(--shadow) }
+  #vimg { max-width:100%; max-height:66vh; height:auto; display:block; margin:0 auto; border-radius:8px }
+  #vtitle { margin:10px 0 2px; font-size:24px }
+  #vcap { color:var(--soft); margin:0 }
+  #toast { position:fixed; left:50%; bottom:18px; transform:translateX(-50%); background:var(--card); border:1px solid var(--accent); color:var(--ink); border-radius:999px; padding:8px 16px; font-size:14px; z-index:60; box-shadow:0 8px 20px var(--shadow); opacity:0; pointer-events:none; transition:opacity .2s }
+  #toast.show { opacity:1 }
+
+  /* Weird mode only. The pictures are weirdmode's catalog slots: hidden in Normal, and until a picture arrives. */
+  .wm-pics { display:flex; gap:8px; align-items:flex-end }
+  .wm-pic { display:block; width:76px; height:76px; object-fit:contain }
+  .wm-foot { display:block; width:100%; max-width:504px; height:auto; max-height:240px; object-fit:contain; margin:28px auto 0 }
+  .wm-pic:not([data-weirdmode-asset]), .wm-foot:not([data-weirdmode-asset]) { display:none }
+  [hidden] { display:none !important }
+  html[data-weirdmode="weird"] .wrap { padding-bottom:84px }           /* room for the floating switch */
+  html[data-weirdmode="weird"] hr.hexline { visibility:hidden }       /* the background takes over the decoration */
+  html[data-weirdmode="weird"] .layout { gap:28px }
+  html[data-weirdmode="weird"] #bench { box-shadow:0 14px 34px var(--shadow), 0 0 0 3px var(--accent-soft) }
+
+  /* phones and narrow windows: the workbench sits on top and stays there */
+  @media (max-width:899px) {
+    .wrap { padding:10px 12px 40px }
+    h1 { font-size:28px }
+    .wm-pic { width:56px; height:56px }
+    .layout { display:block }
+    #bench { position:sticky; top:0; z-index:20; margin:0 -12px 10px; border-radius:0 0 14px 14px; border-width:0 0 1px; padding:6px 12px 8px; max-height:none; overflow:visible; box-shadow:0 10px 22px var(--shadow);
+             display:grid; grid-template-columns:120px minmax(0,1fr); grid-template-areas:"top top" "pv side" "figs figs" "tools tools" "png png"; column-gap:12px }
+    body.m-header #bench { grid-template-columns:minmax(0,1fr); grid-template-areas:"top" "pv" "figs" "side" "tools" "png" }
+    .benchtop { grid-area:top; margin-bottom:6px } .pv { grid-area:pv } .side { grid-area:side; align-self:center; min-width:0 } #figs { grid-area:figs } .tools { grid-area:tools } #png { grid-area:png }
+    .pv { min-height:0; padding:4px }
+    #hexpv { max-width:none; width:auto; max-height:124px }
+    #bname { font-size:19px; margin:0; text-align:left }
+    body.m-header #bname { text-align:center; margin-top:4px }
+    .bhint { display:none }
+    .btns { margin:6px 0 0; justify-content:flex-start; gap:6px }
+    body.m-header .btns { justify-content:center }
+    .side .btn { font-size:12.5px; padding:7px 11px }
+    #toolsbtn { display:inline-block }
+    .tools { display:none }
+    #bench.open .tools { display:block }
+    #figs { flex-wrap:nowrap; overflow-x:auto; justify-content:flex-start; margin:4px 0 }
+    .fchip { flex:0 0 auto }
+    .grid { grid-template-columns:repeat(auto-fill,minmax(102px,1fr)); gap:9px }
+    .wide { grid-column:1 / -1 }
+    #sec-scenes .thumb { height:150px }
+    .nm { font-size:13px }
+    .card { padding:6px 6px 7px; border-radius:10px }
+    #sec-legacy .grid { grid-template-columns:repeat(auto-fill,minmax(96px,1fr)) }
+    html[data-weirdmode="weird"] #bench { margin:0 0 12px; border-radius:0 0 14px 14px }
+  }
+  @media (prefers-reduced-motion: reduce) { .card, .card:hover { transition:none; transform:none } }
 </style>
+<body class="m-hex">
 <div class="wrap">
-  <h1><span>Orange Hex Machine</span></h1>
-  <p class="sub only-daily" id="day"></p>
-  <p class="sub not-daily">Mix a new sticker of Orange. Everything is drawn here in the page from his cutout picture.</p>
-  <div class="grid">
-    <div class="stage">
-      <img id="out" alt="The Orange hex you are making" title="Click for a surprise">
-      <canvas id="c" width="600" height="680" hidden></canvas>
-      <div id="name"></div>
-      <button id="dance" hidden>Make him dance</button>
-      <div class="btns only-daily">
-        <button class="big" id="star" aria-pressed="false">&#9734; Keep this one</button>
-        <button id="savedaily">Save PNG</button>
+  <header class="top">
+    <div class="brand">
+      <div>
+        <h1 data-weirdmode-title><span class="hexmark" aria-hidden="true"></span><span>Orange <span data-weirdmode-title-accent>Hex</span> Machine</span></h1>
+        <p class="sub" data-weirdmode-taglines="Everything we have drawn of Orange, in one place. Click any picture to put it on the workbench. | Hats, capes and one very serious wizard. Pick a picture, make a sticker. | Stickers by the dozen, headers by the yard. Click a picture to start. | Orange approves of this page. He approves of most pages. Click a picture.">Everything we have drawn of Orange, in one place. Click any picture to put it on the workbench and make a hex sticker or a wide header.</p>
       </div>
-      <p class="hint only-daily"><a href="#">Make your own in the machine</a></p>
-      <div class="btns not-daily">
-        <button class="big" id="surprise">Surprise me</button>
-        <button id="save">Save PNG</button>
-        <button id="keep">Keep</button>
+      <div class="wm-pics" data-weirdmode-only="weird" hidden>
+        <img class="wm-pic" alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-weirdmode-images="source:catalog:hex+legacy" data-weirdmode-only="weird" hidden>
+        <img class="wm-pic" alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-weirdmode-images="source:catalog:character" data-weirdmode-only="weird" hidden>
       </div>
-      <p class="hint not-daily" id="hint">If Save does nothing here, right-click (or press and hold) the picture and save it.</p>
     </div>
-    <div class="side">
-      <p class="hint" style="margin:0 0 12px"><a href="#daily">See the Orange of the day</a></p>
-      <div id="controls"></div>
-      <fieldset><legend>Words on the sticker</legend>
-        <input type="text" id="caption" maxlength="14" placeholder="v6, ship it, nope...">
-      </fieldset>
-      <fieldset><legend>Kept on this device</legend>
-        <div id="kept"></div>
-      </fieldset>
+    <nav class="links" aria-label="Other pages">
+      <a href="builder.html#daily">Orange of the day</a>
+      <a href="builder.html#animations">Animations</a>
+      <a href="banner.html">Banner maker</a>
+      <a href="builder.html">The original builder</a>
+    </nav>
+  </header>
+  <hr class="hexline">
+
+  <div class="layout">
+    <aside id="bench" aria-label="Workbench">
+      <div class="benchtop">
+        <span class="label">Workbench</span>
+        <div class="seg" role="group" aria-label="What to make">
+          <button type="button" id="m-hex" class="on" aria-pressed="true">Hex</button>
+          <button type="button" id="m-header" aria-pressed="false">Header</button>
+        </div>
+      </div>
+      <div class="pv">
+        <canvas id="hexpv" class="only-hex" width="600" height="680" role="img" aria-label="The hex sticker you are making"></canvas>
+        <div id="hdrpv" class="only-header" role="img" aria-label="The header you are making"></div>
+      </div>
+      <div id="figs" class="only-header" aria-label="Figures in the header"></div>
+      <div class="side">
+        <div id="bname" aria-live="polite"></div>
+        <p class="bhint only-hex">Pick a character and a background from the gallery.</p>
+        <p class="bhint only-header">Pick a header to start from, then add characters (up to 4). Click a figure here to take it out.</p>
+        <div class="btns">
+          <button type="button" class="btn big" id="wb-surprise">Surprise me</button>
+          <button type="button" class="btn" id="wb-save">Save PNG</button>
+          <button type="button" class="btn" id="toolsbtn" aria-expanded="false">More</button>
+        </div>
+      </div>
+      <div class="tools">
+        <fieldset><legend>Words</legend>
+          <input type="text" id="words" maxlength="14" autocomplete="off" placeholder="meow, ship it, v6...">
+        </fieldset>
+        <fieldset class="only-hex"><legend>Frame</legend><div class="chips" id="frames"></div></fieldset>
+        <fieldset><legend>Background</legend><div class="chips" id="bgonoff"></div></fieldset>
+      </div>
+      <div id="png"><p>Your PNG. If no file was saved, press and hold (or right-click) the picture and save it.</p><img id="pngimg" alt="Your picture as a PNG"></div>
+    </aside>
+
+    <main>
+      <div class="toolbar">
+        <input type="search" id="q" placeholder="Find: wizard, space, night, hat..." aria-label="Find in the gallery" autocomplete="off">
+        <nav id="jump" aria-label="Sections"></nav>
+      </div>
+      <div id="sections"></div>
+      <p id="none" hidden>Nothing matches that. Try a shorter word.</p>
+      <img class="wm-foot" alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-weirdmode-images="source:catalog:footer+scene+header" data-weirdmode-only="weird" hidden>
+    </main>
+  </div>
+</div>
+
+<div id="viewer" hidden role="dialog" aria-modal="true" aria-labelledby="vtitle">
+  <div class="vbox">
+    <img id="vimg" alt="">
+    <h3 id="vtitle"></h3>
+    <p id="vcap"></p>
+    <div class="btns">
+      <button type="button" class="btn big" id="vreplay" hidden>Replay</button>
+      <a class="btn" id="vsave" download>Save</a>
+      <button type="button" class="btn" id="vclose">Close</button>
     </div>
   </div>
 </div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<!-- The drawing engine (hex.js) was written for the original builder's page and looks for these elements.
+     They stay hidden here; the gallery draws through window.orangeHex.draw and copies the picture out. -->
+<div id="engine" hidden aria-hidden="true">
+  <canvas id="c" width="600" height="680"></canvas><img id="out" alt=""><div id="name"></div><p id="day"></p>
+  <button type="button" id="dance" tabindex="-1"></button><button type="button" id="star" tabindex="-1"></button><button type="button" id="savedaily" tabindex="-1"></button>
+  <button type="button" id="surprise" tabindex="-1"></button><button type="button" id="save" tabindex="-1"></button><button type="button" id="keep" tabindex="-1"></button>
+  <div id="kept"></div><input id="caption" tabindex="-1"><div id="controls"></div>
+</div>
+
+<script src="catalog.js"></script>
 <script src="cat.js"></script>
 <script src="hex.js"></script>
+<script src="banner.js"></script>
+<script>
+(function () {
+  "use strict";
+  var CAT = (window.ORANGE_CATALOG || []).filter(function (e) { return e && e.id && e.type; });
+  var CALM = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
+  var B = window.orangeBanner;
+  function $(id) { return document.getElementById(id); }
+  function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt !== undefined) e.textContent = txt; return e; }
+  function clone(o) { return JSON.parse(JSON.stringify(o)); }
+  function merge(a, b) { var o = clone(a); Object.keys(b || {}).forEach(function (k) { o[k] = b[k]; }); return o; }
+  function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
+  var byId = {}; CAT.forEach(function (e) { byId[e.id] = e; });
+  function ofType(t) { return CAT.filter(function (e) { return e.type === t; }); }
+
+  var SECTIONS = [
+    { key: "characters", title: "Characters", types: ["character"], blurb: "Orange in costumes, poses and faces. In Hex mode he becomes the hex's figure; in Header mode he joins the scene (up to 4)." },
+    { key: "backgrounds", title: "Backgrounds", types: ["background"], blurb: "What goes behind him on a hex." },
+    { key: "hexes", title: "Hexes", types: ["hex"], blurb: "Finished stickers. Click one to start from it." },
+    { key: "headers", title: "Headers", types: ["header"], blurb: "Wide pixel scenes with words. Click one to load it, with its little live touches." },
+    { key: "scenes", title: "Footers and scenes", types: ["footer", "scene"], blurb: "Finished animations. Click one to watch it big." },
+    { key: "legacy", title: "Legacy", types: ["legacy"], blurb: "The original builder: hats, glasses, props and the photo cutout, drawn in code in November. Click one to open it there." }
+  ];
+
+  // ---------- state ----------
+  var BASE = { style: "pixel", cpose: "stand", frame: "hex", outfit: "none", face: "normal", ppose: "sit", pchar: "none", pface: "normal", bg: "kraft",
+               hat: "none", eyes: "none", prop: "none", neck: "none", border: "orange", pose: "normal", caption: "", seed: 7 };
+  var S = {
+    mode: "hex",
+    hex: merge(BASE, { pchar: "wizard", bg: "space", border: "gold", seed: 11 }), hexFrom: null, lastFrame: "hex",
+    header: null, headerFrom: null
+  };
+  var hexOk = false, live = null;
+  var firstHeader = ofType("header")[0];
+  S.header = B ? B.normalize(firstHeader ? firstHeader.recipe : B.random(20261213)) : null;
+  S.headerFrom = firstHeader ? firstHeader.id : null;
+
+  // ---------- small helpers ----------
+  var toastT = 0;
+  function toast(msg) { var t = $("toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(toastT); toastT = setTimeout(function () { t.classList.remove("show"); }, 2200); }
+  // crisp pixels only when the picture is shown at its size or bigger; smooth when it is shrunk
+  function crispIfUp(node, naturalW) {
+    var show = node.getBoundingClientRect().width * (window.devicePixelRatio || 1);
+    node.classList.toggle("crisp", !show || show >= naturalW * 0.98);
+  }
+  // A character's picture, cropped to the cat, on a small canvas (no read-back, so it works in a sandboxed frame).
+  var imgCache = {};
+  function loadImg(src) {
+    if (!imgCache[src]) imgCache[src] = new Promise(function (ok, no) { var im = new Image(); im.onload = function () { ok(im); }; im.onerror = function () { no(new Error(src)); }; im.src = src; });
+    return imgCache[src];
+  }
+  function cropCanvas(e, pad) {
+    var c = el("canvas", "crisp"), cr = e.crop || [0, 0, 299, 329]; pad = pad || 6;
+    var x0 = Math.max(0, cr[0] - pad), y0 = Math.max(0, cr[1] - pad), w = Math.min(300, cr[2] + pad + 1) - x0, h = Math.min(330, cr[3] + pad + 1) - y0, sz = Math.max(w, h);
+    c.width = sz; c.height = sz;
+    loadImg(e.file).then(function (im) { var g = c.getContext("2d"); g.imageSmoothingEnabled = false; g.drawImage(im, x0, y0, w, h, Math.round((sz - w) / 2), sz - h, w, h); }, function () {});
+    return c;
+  }
+  // The hex engine draws on its own canvas (#c, 600 x 680); copy from there.
+  function full(rc) { return merge(BASE, rc); }
+  function hexInto(rc, target) {
+    if (!hexOk || !window.orangeHex) return false;
+    try { window.orangeHex.draw(full(rc), undefined, true); } catch (e) { return false; }
+    var g = target.getContext("2d"); g.clearRect(0, 0, target.width, target.height); g.imageSmoothingEnabled = true; g.imageSmoothingQuality = "high";
+    g.drawImage($("c"), 0, 0, target.width, target.height); return true;
+  }
+  function figId(rc) { var r = full(rc); return r.pchar !== "none" ? "char-" + r.pchar : r.pface !== "normal" ? "face-" + r.pface : "pose-" + r.ppose; }
+
+  // ---------- the gallery ----------
+  var cards = [];
+  function thumbFor(e, box) {
+    if (e.type === "character") { box.appendChild(cropCanvas(e)); return; }
+    if (e.type === "hex" && e.file) { box.classList.add("hexy"); var im = el("img"); im.alt = ""; im.loading = "lazy"; im.src = e.file; box.appendChild(im); return; }
+    if (e.type === "footer" || e.type === "scene") {
+      var gi = el("img"); gi.alt = ""; gi.src = e.file;
+      gi.onload = function () {
+        crispIfUp(gi, gi.naturalWidth);
+        if (CALM) { var c = el("canvas"); c.width = gi.naturalWidth; c.height = gi.naturalHeight; try { c.getContext("2d").drawImage(gi, 0, 0); c.className = gi.className; box.replaceChild(c, gi); } catch (x) {} }
+      };
+      box.appendChild(gi); return;
+    }
+    if (e.type === "background" || (e.type === "legacy" && !e.file)) { box.classList.add("hexy"); var c2 = el("canvas"); c2.width = 240; c2.height = 272; box.appendChild(c2); box.appendChild(el("span", "wait", "drawing...")); hexQueue.push([e, c2]); return; }
+    if (e.type === "header") { box.appendChild(el("span", "wait", "drawing...")); headerQueue.push([e, box]); return; }
+    if (e.file) { var f = el("img"); f.alt = ""; f.src = e.file; box.appendChild(f); }
+  }
+  var hexQueue = [], headerQueue = [];
+  function thumbRecipe(e) { return e.type === "background" ? { bg: e.recipe.bg, ppose: "peek", pchar: "none", pface: "normal", border: "ink", seed: 3 } : e.recipe; }
+  function drainHex() {
+    var job = hexQueue.shift(); if (!job) return;
+    if (hexInto(thumbRecipe(job[0]), job[1])) { var w = job[1].parentNode.querySelector(".wait"); if (w) w.remove(); }
+    setTimeout(drainHex, 0);
+  }
+  function drainHeaders() {
+    var job = headerQueue.shift(); if (!job || !B) return;
+    B.draw(job[0].recipe, { scale: 1 }).then(function (c) {
+      job[1].textContent = ""; job[1].appendChild(c); crispIfUp(c, c.width);
+    }, function () { job[1].querySelector(".wait").textContent = "could not draw"; }).then(drainHeaders);
+  }
+  function tagLine(e) {
+    if (e.type === "hex" && e.recipe && byId["bg-" + e.recipe.bg]) return byId["bg-" + e.recipe.bg].name;
+    return (e.tags || []).filter(function (t) { return t !== "hex" && t !== "scene" && t !== "footer"; }).slice(0, 2).join(", ") || (e.type === "footer" ? "footer" : e.type === "scene" ? "scene" : ""); }
+  function buildGallery() {
+    var root = $("sections"), jump = $("jump");
+    SECTIONS.forEach(function (s) {
+      var list = CAT.filter(function (e) { return s.types.indexOf(e.type) >= 0; });
+      var sec = el("section", "sec"); sec.id = "sec-" + s.key;
+      var h = el("h2"); h.appendChild(document.createTextNode(s.title + " ")); var cnt = el("span", "count", String(list.length)); h.appendChild(cnt);
+      sec.appendChild(h); sec.appendChild(el("p", "blurb", s.blurb));
+      var grid = el("div", "grid"); sec.appendChild(grid);
+      var j = el("a"); j.href = "#sec-" + s.key; j.textContent = s.title; var jb = el("b", "", String(list.length)); j.appendChild(jb); jump.appendChild(j);
+      j.addEventListener("click", function (ev) { ev.preventDefault(); goTo(sec); });
+      s.el = sec; s.cnt = cnt; s.jb = jb; s.list = list;
+      list.forEach(function (e) {
+        var c = e.type === "legacy" ? el("a", "card") : el("button", "card");
+        if (e.type === "legacy") c.href = e.opens || "builder.html"; else c.type = "button";
+        if (e.type === "header" || e.type === "scene" || e.type === "footer") c.classList.add("wide");
+        c.dataset.id = e.id;
+        c.title = e.name + (e.caption ? ": " + e.caption : "") + (e.source ? "\n" + e.source + (e.added ? ", " + e.added : "") : "");
+        var box = el("span", "thumb"); c.appendChild(box); thumbFor(e, box);
+        c.appendChild(el("span", "nm", e.name));
+        var tl = tagLine(e); if (tl) c.appendChild(el("span", "tg", tl));
+        if (e.type !== "legacy") c.addEventListener("click", function () { act(e); });
+        grid.appendChild(c); cards.push({ e: e, el: c, sec: s, text: (e.name + " " + (e.tags || []).join(" ") + " " + e.type + " " + e.id + " " + (e.caption || "")).toLowerCase() });
+      });
+      root.appendChild(sec);
+    });
+  }
+  function goTo(sec) {
+    var off = window.matchMedia("(max-width:899px)").matches ? $("bench").getBoundingClientRect().height : 0;
+    window.scrollTo({ top: sec.getBoundingClientRect().top + window.pageYOffset - off - 10, behavior: CALM ? "auto" : "smooth" });
+  }
+  function filter() {
+    var q = $("q").value.trim().toLowerCase(), words = q ? q.split(/\s+/) : [], any = false;
+    SECTIONS.forEach(function (s) { s.n = 0; });
+    cards.forEach(function (c) { var ok = words.every(function (w) { return c.text.indexOf(w) >= 0; }); c.el.hidden = !ok; if (ok) c.sec.n++; });
+    SECTIONS.forEach(function (s) { s.cnt.textContent = s.jb.textContent = String(s.n); s.el.hidden = !s.n; s.jb.parentNode.hidden = !s.n; if (s.n) any = true; });
+    $("none").hidden = any;
+  }
+
+  // ---------- the workbench ----------
+  function setMode(m) {
+    S.mode = m; document.body.className = "m-" + m;
+    $("m-hex").classList.toggle("on", m === "hex"); $("m-hex").setAttribute("aria-pressed", String(m === "hex"));
+    $("m-header").classList.toggle("on", m === "header"); $("m-header").setAttribute("aria-pressed", String(m === "header"));
+    $("words").maxLength = m === "hex" ? 14 : 40;
+    $("png").style.display = "none";
+    if (m === "header" && !live && B) live = B.mount($("hdrpv"), S.header);
+    update();
+  }
+  function sceneName(id) { var s = B ? B.options().scenes.filter(function (x) { return x.id === id; })[0] : null; return s ? s.label : id; }
+  function update() {
+    if (S.mode === "hex") {
+      hexInto(S.hex, $("hexpv"));
+      var nm = ""; try { nm = hexOk && window.orangeHex ? window.orangeHex.nameOf(full(S.hex)) : ""; } catch (e) {}
+      $("bname").textContent = nm || "Warming up the machine...";
+      var w = $("words"); if (document.activeElement !== w) w.value = S.hex.caption || "";
+    } else if (B) {
+      if (live) live.set(S.header);
+      var from = S.headerFrom && byId[S.headerFrom];
+      $("bname").textContent = from ? from.name : "Your header: " + sceneName(S.header.scene);
+      var w2 = $("words"); if (document.activeElement !== w2) w2.value = S.header.words || "";
+      figChips();
+    }
+    tools(); markSelected();
+  }
+  function markSelected() {
+    var on = {};
+    if (S.mode === "hex") { on[figId(S.hex)] = 1; if (S.hex.frame !== "none") on["bg-" + S.hex.bg] = 1; if (S.hexFrom) on[S.hexFrom] = 1; }
+    else { (S.header.figures || []).forEach(function (f) { on[f.sprite] = 1; }); if (S.headerFrom) on[S.headerFrom] = 1; }
+    cards.forEach(function (c) { var s = !!on[c.e.id]; c.el.classList.toggle("sel", s); if (c.el.tagName === "BUTTON") c.el.setAttribute("aria-pressed", String(s)); });
+  }
+  function chipRow(box, list, cur, set) {
+    box.textContent = "";
+    list.forEach(function (o) {
+      var b = el("button", "btn sm" + (cur === o[0] ? " on" : ""), o[1]); b.type = "button"; b.setAttribute("aria-pressed", String(cur === o[0]));
+      b.addEventListener("click", function () { set(o[0]); update(); }); box.appendChild(b);
+    });
+  }
+  function tools() {
+    if (S.mode === "hex") {
+      var bgOn = S.hex.frame !== "none";
+      chipRow($("frames"), [["hex", "Hex"], ["circle", "Circle"], ["square", "Square"]], bgOn ? S.hex.frame : "", function (v) { S.hex.frame = S.lastFrame = v; });
+      chipRow($("bgonoff"), [[true, "On"], [false, "Off (just Orange)"]], bgOn, function (v) { S.hex.frame = v ? S.lastFrame : "none"; });
+    } else {
+      chipRow($("bgonoff"), [[true, "Scene"], [false, "Off (clear)"]], S.header.background, function (v) { S.header.background = v; S.header = B.normalize(S.header); });
+    }
+  }
+  function figChips() {
+    var box = $("figs"); box.textContent = "";
+    if (!S.header.figures.length) { box.appendChild(el("span", "bhint", "No figures yet: click a character below.")); return; }
+    S.header.figures.forEach(function (f, i) {
+      var e = byId[f.sprite] || { name: f.sprite, file: "sprites/" + f.sprite + ".png" };
+      var chip = el("span", "fchip");
+      var rm = el("button"); rm.type = "button"; rm.title = "Take " + e.name + " out"; rm.setAttribute("aria-label", "Take " + e.name + " out");
+      var cv = cropCanvas(e, 2); rm.appendChild(cv); rm.appendChild(document.createTextNode(e.name + " ×"));
+      rm.addEventListener("click", function () { S.header.figures.splice(i, 1); S.headerFrom = null; update(); });
+      var fl = el("button", "fl" + (f.flip ? " on" : ""), "Flip"); fl.type = "button"; fl.setAttribute("aria-pressed", String(!!f.flip)); fl.title = "Turn " + e.name + " around";
+      fl.addEventListener("click", function () { f.flip = !f.flip; S.headerFrom = null; update(); });
+      chip.appendChild(rm); chip.appendChild(fl); box.appendChild(chip);
+    });
+  }
+
+  // What a click on a card does.
+  function act(e) {
+    $("png").style.display = "none";
+    switch (e.type) {
+      case "character":
+        if (S.mode === "hex") { S.hex = merge(S.hex, e.recipe || {}); S.hexFrom = null; }
+        else {
+          if (S.header.figures.length >= 4) { toast("Four is the most a header holds: take one out first."); return; }
+          S.header.figures.push({ sprite: e.sprite || e.id, flip: S.header.figures.length % 2 === 1, x: null }); S.headerFrom = null;
+        }
+        break;
+      case "background":
+        if (S.mode !== "hex") { S.mode = "hex"; toast("Backgrounds are for hexes: switched to Hex."); }
+        S.hex.bg = e.recipe.bg; if (S.hex.frame === "none") S.hex.frame = S.lastFrame; S.hexFrom = null;
+        break;
+      case "hex":
+        if (!e.recipe) { view(e); return; }
+        S.mode = "hex"; S.hex = full(e.recipe); S.hexFrom = e.id; if (S.hex.frame !== "none") S.lastFrame = S.hex.frame;
+        break;
+      case "header":
+        if (!B) return;
+        S.mode = "header"; S.header = B.normalize(clone(e.recipe)); S.headerFrom = e.id;
+        break;
+      default: view(e); return;
+    }
+    if (document.body.className !== "m-" + S.mode) setMode(S.mode); else update();
+    if (window.matchMedia("(max-width:899px)").matches === false) return;
+    var cs = getComputedStyle(document.documentElement), acc = cs.getPropertyValue("--accent").trim(), sh = cs.getPropertyValue("--shadow").trim();
+    if ($("bench").animate && !CALM && acc) $("bench").animate([{ boxShadow: "0 0 0 3px " + acc }, { boxShadow: "0 10px 22px " + (sh || "transparent") }], { duration: 500 });
+  }
+
+  // ---------- viewer for finished pictures ----------
+  var lastFocus = null;
+  function view(e) {
+    lastFocus = document.activeElement;
+    var v = $("viewer"), im = $("vimg");
+    im.src = e.file; im.alt = e.name + (e.caption ? ": " + e.caption : "");
+    im.className = ""; im.onload = function () { crispIfUp(im, im.naturalWidth); };
+    $("vtitle").textContent = e.name; $("vcap").textContent = e.caption || e.source || "";
+    var once = e.loops === false;
+    $("vreplay").hidden = !once;
+    $("vreplay").onclick = function () { im.src = e.file + "?replay=" + Date.now(); };     // a fresh address restarts a GIF that plays once
+    var s = $("vsave"); s.href = e.file; s.setAttribute("download", "orange-" + e.file.split("/").pop()); s.textContent = /\.gif$/.test(e.file) ? "Save GIF" : "Save PNG";
+    v.hidden = false; $("vclose").focus();
+  }
+  function closeView() { $("viewer").hidden = true; $("vimg").src = ""; if (lastFocus && lastFocus.focus) lastFocus.focus(); }
+  $("vclose").addEventListener("click", closeView);
+  $("viewer").addEventListener("click", function (ev) { if (ev.target === $("viewer")) closeView(); });
+  document.addEventListener("keydown", function (ev) { if (ev.key === "Escape" && !$("viewer").hidden) closeView(); });
+
+  // ---------- controls ----------
+  $("m-hex").addEventListener("click", function () { setMode("hex"); });
+  $("m-header").addEventListener("click", function () { setMode("header"); });
+  $("toolsbtn").addEventListener("click", function () { var o = $("bench").classList.toggle("open"); $("toolsbtn").setAttribute("aria-expanded", String(o)); });
+  $("words").addEventListener("input", function (ev) {
+    if (S.mode === "hex") { S.hex.caption = ev.target.value.slice(0, 14); S.hexFrom = null; update(); }
+    else { S.header.words = ev.target.value.slice(0, 40); S.header = B.normalize(S.header); S.headerFrom = null; update(); }
+  });
+  var CAPS = ["", "", "", "meow", "ship it", "hi", "LGTM", "nap", "v6", "boss"];
+  $("wb-surprise").addEventListener("click", function () {
+    $("png").style.display = "none";
+    if (S.mode === "hex") {
+      var who = pick(ofType("character")), bg = pick(ofType("background"));
+      var fr = Math.random() < 0.75 ? "hex" : pick(["circle", "square"]);
+      S.hex = full(merge(who ? who.recipe : {}, { bg: bg ? bg.recipe.bg : "kraft", border: pick(["ink", "orange", "blue", "white", "rainbow", "gold"]), frame: fr, caption: pick(CAPS), seed: Math.floor(Math.random() * 1e9) }));
+      S.lastFrame = fr; S.hexFrom = null;
+    } else if (B) { S.header = B.random(); S.headerFrom = null; }
+    update();
+  });
+  function showPng(url, name) {
+    var box = $("png"); $("pngimg").src = url; box.style.display = "block";
+    try { var a = document.createElement("a"); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove(); } catch (e) { /* downloads blocked: the picture can be saved by hand */ }
+  }
+  function cannotSave() { var box = $("png"); box.style.display = "block"; box.querySelector("p").textContent = "This page cannot save the picture here."; $("pngimg").removeAttribute("src"); }
+  $("wb-save").addEventListener("click", function () {
+    $("png").querySelector("p").textContent = "Your PNG. If no file was saved, press and hold (or right-click) the picture and save it.";
+    if (S.mode === "hex") {
+      var url = "", nm = "orange";
+      try { var r = full(S.hex); url = window.orangeHex.draw(r); nm = window.orangeHex.nameOf(r); } catch (e) { url = ""; }
+      if (!url) { cannotSave(); return; }
+      showPng(url, nm.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") + ".png");
+      hexInto(S.hex, $("hexpv"));
+    } else if (B) {
+      B.draw(S.header, { scale: 4 }).then(function (c) {
+        var u = ""; try { u = c.toDataURL("image/png"); } catch (e) { u = ""; }
+        if (!u) { cannotSave(); return; }
+        showPng(u, "orange-header-" + S.header.scene + "-" + S.header.seed + ".png");
+      }, cannotSave);
+    }
+  });
+  $("q").addEventListener("input", filter);
+
+  // ---------- start ----------
+  buildGallery(); filter(); setMode("hex"); drainHeaders();
+  var tries = 0;
+  (function waitHex() {       // hex.js is ready when it has drawn its first sticker (pictures loaded, or its 6 second wait ran out)
+    if (!(window.orangeHex && $("out").getAttribute("src")) && tries++ < 100) { setTimeout(waitHex, 100); return; }
+    hexOk = !!window.orangeHex; update(); drainHex(); runPicks();
+  })();
+  // Test and link helper: index.html?pick=id,id,... clicks those cards in order once the machine is ready;
+  // "mode-header" / "mode-hex" switch the workbench; ?at=<section> scrolls there (characters, backgrounds, hexes, headers, scenes, legacy).
+  function runPicks() {
+    var q = {}; location.search.replace(/^\?/, "").split("&").forEach(function (kv) { var p = kv.split("="); if (p[0]) q[decodeURIComponent(p[0])] = decodeURIComponent(p[1] || ""); });
+    (q.pick ? q.pick.split(",") : []).forEach(function (id) {
+      if (id === "mode-header" || id === "mode-hex") setMode(id.slice(5));
+      else if (id === "tools") $("toolsbtn").click();
+      else if (byId[id]) act(byId[id]);
+    });
+    if (q.at && $("sec-" + q.at)) { var s = $("sec-" + q.at); setTimeout(function () { window.scrollTo(0, s.getBoundingClientRect().top + window.pageYOffset - (window.matchMedia("(max-width:899px)").matches ? $("bench").getBoundingClientRect().height : 0) - 10); }, 50); }
+    document.documentElement.setAttribute("data-ready", "1");
+  }
+})();
+</script>
 </html>

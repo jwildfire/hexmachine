@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orange Hex Machine: the original builder</title>
+<link rel="stylesheet" href="vendor/rainbow-hex/rainbow-hex.css">
+<script src="weirdmode-load.js" data-panel=".wrap"></script>
+<style>
+  /* Normal mode is the rainbow hex theme (vendor/rainbow-hex): every color below is one of its tokens.
+     Light and dark follow the system. --line, --muted and --fg are the names animations.js and hex.js use. */
+  :root { --fg:var(--ink); --line:var(--rule); --muted:var(--soft); --on-accent:var(--bg); --weirdmode-panel-radius:14px }
+  body { font:400 15px/1.45 var(--sans) }
+  .wrap { max-width:980px; margin:0 auto; padding:18px 16px 40px }
+  .head { display:flex; align-items:center; justify-content:space-between; gap:12px }
+  h1 { font-size:34px; margin:0 0 2px; line-height:1.1; display:flex; align-items:center; gap:10px }
+  h1 .hexmark { --size:.8em }
+  .sub { color:var(--soft); margin:0 0 6px }
+  hr.hexline { margin:8px 0 16px }
+  .grid { display:grid; grid-template-columns:minmax(0,380px) minmax(0,1fr); gap:22px; align-items:start }
+  @media (max-width:760px) { .grid { grid-template-columns:1fr } }
+  .stage { position:sticky; top:10px; text-align:center }
+  @media (max-width:760px) { .stage { position:static } }
+  #c { width:100%; max-width:360px; height:auto; margin:0 auto; filter:drop-shadow(0 8px 14px var(--shadow)) }
+  #c:not([hidden]) { display:block }
+  #dance { margin-top:8px }
+  #out { width:100%; max-width:360px; height:auto; display:block; margin:0 auto; filter:drop-shadow(0 8px 14px var(--shadow)); cursor:pointer; -webkit-touch-callout:default }
+  #name { font:400 24px/1.15 var(--serif); margin:10px 0 2px; min-height:1.4em }
+  .hint { color:var(--soft); font-size:12.5px; margin:6px 0 0 }
+  .btns { display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-top:12px }
+  button { font:inherit; color:inherit; cursor:pointer; border:1px solid var(--rule); background:var(--card); border-radius:999px; padding:7px 13px }
+  button:hover { border-color:var(--accent); color:var(--accent) }
+  button.big { background:var(--accent); border-color:var(--accent); color:var(--on-accent); font-weight:600; padding:9px 18px }
+  button.big:hover { background:var(--accent-deep); border-color:var(--accent-deep); color:var(--on-accent) }
+  button.on { border-color:var(--accent); color:var(--accent); box-shadow:inset 0 0 0 1px var(--accent); font-weight:600 }
+  button:disabled { opacity:.4; cursor:default } button:disabled:hover { border-color:var(--rule); color:inherit }
+  fieldset { border:0; padding:0; margin:0 0 14px; min-width:0 }
+  legend { font:500 11.5px/1.2 var(--mono); letter-spacing:.08em; text-transform:uppercase; color:var(--soft); padding:0; margin-bottom:6px }
+  .chips { display:flex; flex-wrap:wrap; gap:6px }
+  input[type=text] { font:inherit; color:inherit; width:100%; max-width:280px; border:1px solid var(--rule); background:var(--card); border-radius:8px; padding:8px 10px }
+  input[type=text]:focus { outline:none; border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-soft) }
+  #kept { display:flex; flex-wrap:wrap; gap:8px; margin-top:6px }
+  #kept img { width:74px; height:auto; cursor:pointer; border-radius:6px }
+  #kept .k { position:relative }
+  #kept .k button { position:absolute; top:-6px; right:-6px; padding:0 6px; font-size:12px; line-height:18px }
+  .empty { color:var(--soft); font-size:13px }
+  .only-daily { display:none }
+  body.daily .only-daily { display:block }
+  body.daily .not-daily, body.daily #controls, body.daily .side { display:none }
+  body.daily .grid { grid-template-columns:1fr }
+  body.daily #out { cursor:default }
+  #out[hidden], #c[hidden] { display:none }
+  body.daily .btns.only-daily { display:flex }
+  #day { color:var(--soft); margin:0 0 10px }
+
+  /* Weird mode only: weirdmode's catalog slots, hidden in Normal and until a picture arrives. */
+  .wm-pic { display:block; width:72px; height:72px; object-fit:contain; flex:none }
+  .wm-foot { display:block; width:100%; max-width:504px; height:auto; max-height:240px; object-fit:contain; margin:28px auto 0 }
+  .wm-pic:not([data-weirdmode-asset]), .wm-foot:not([data-weirdmode-asset]) { display:none }
+  [hidden] { display:none !important }
+  html[data-weirdmode="weird"] body { padding-bottom:72px }          /* room for the floating switch */
+  html[data-weirdmode="weird"] hr.hexline { visibility:hidden }
+  html[data-weirdmode="weird"] .wrap { margin-top:16px; margin-bottom:16px }
+  @media (max-width:760px) { h1 { font-size:28px } .wm-pic { width:52px; height:52px } html[data-weirdmode="weird"] .wrap { margin:8px } }
+</style>
+<div class="wrap">
+  <div class="head">
+    <h1 data-weirdmode-title><span class="hexmark" aria-hidden="true"></span><span>Orange <span data-weirdmode-title-accent>Hex</span> Machine</span></h1>
+    <img class="wm-pic" alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-weirdmode-images="source:catalog:hex+character+legacy" data-weirdmode-only="weird" hidden>
+  </div>
+  <p class="sub only-daily" id="day"></p>
+  <p class="sub not-daily"><span data-weirdmode-taglines="The original builder: pick a figure, a frame, a background and things for him to wear. | The original builder: more hats than any cat needs. | The original builder, where Orange tries on everything twice.">The original builder: pick a figure, a frame, a background and things for him to wear.</span> <a href="index.html">The gallery</a> is the new front page.</p>
+  <hr class="hexline">
+  <div class="grid">
+    <div class="stage">
+      <img id="out" alt="The Orange hex you are making" title="Click for a surprise">
+      <canvas id="c" width="600" height="680" hidden></canvas>
+      <div id="name"></div>
+      <button id="dance" hidden>Make him dance</button>
+      <div class="btns only-daily">
+        <button class="big" id="star" aria-pressed="false">&#9734; Keep this one</button>
+        <button id="savedaily">Save PNG</button>
+      </div>
+      <p class="hint only-daily"><a href="#">Make your own in the machine</a></p>
+      <div class="btns not-daily">
+        <button class="big" id="surprise">Surprise me</button>
+        <button id="save">Save PNG</button>
+        <button id="keep">Keep</button>
+      </div>
+      <p class="hint not-daily" id="hint">If Save does nothing here, right-click (or press and hold) the picture and save it.</p>
+    </div>
+    <div class="side">
+      <p class="hint" style="margin:0 0 12px"><a href="index.html">&larr; Back to the gallery</a> &middot; <a href="#daily">See the Orange of the day</a> &middot; <a class="animlink" href="#animations">Animations</a> &middot; <a href="banner.html">Banners</a></p>
+      <div id="controls"></div>
+      <fieldset><legend>Words on the sticker</legend>
+        <input type="text" id="caption" maxlength="14" placeholder="v6, ship it, nope...">
+      </fieldset>
+      <fieldset><legend>Kept on this device</legend>
+        <div id="kept"></div>
+      </fieldset>
+    </div>
+  </div>
+  <section id="anim" aria-label="Animations"></section>
+  <img class="wm-foot" alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-weirdmode-images="source:catalog:footer+scene" data-weirdmode-only="weird" hidden>
+</div>
+<script src="cat.js"></script>
+<script src="hex.js"></script>
+<script src="animations.js"></script>
+</html>

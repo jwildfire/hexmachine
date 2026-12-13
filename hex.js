@@ -12,13 +12,17 @@
 
   // ---------- options ----------
   var OPTS = {
-    style: [["sticker", "Sticker"], ["pixel", "Pixel art"], ["toon", "Cartoon"]],
+    style: [["pixel", "Pixel Orange"], ["sticker", "Sticker"], ["toon", "Cartoon"]],
     cpose: [["stand", "Standing"], ["wave", "Waving"], ["cheer", "Cheering"], ["sit", "Sitting"], ["run", "Running"], ["jump", "Jumping"], ["loaf", "Loaf"], ["sleep", "Asleep"]],
     frame: [["hex", "Hex"], ["circle", "Circle"], ["square", "Square"], ["none", "No frame"]],
     outfit: [["none", "Just Orange"], ["astronaut", "Astronaut"], ["chef", "Chef"], ["hooper", "Point guard"], ["wizard", "Wizard"], ["hacker", "Hacker"],
              ["pirate", "Pirate"], ["detective", "Detective"], ["hero", "Caped hero"], ["doc", "Doctor"], ["king", "King"], ["golfer", "Disc golfer"]],
     face: [["normal", "Normal"], ["happy", "Happy"], ["wink", "Wink"], ["sleepy", "Sleepy"], ["wow", "Surprised"], ["grumpy", "Grumpy"], ["tongue", "Tongue out"]],
-    ppose: [["stand", "Standing"], ["wave", "Waving"], ["cheer", "Cheering"], ["loaf", "Loaf"], ["sleep", "Asleep"], ["peek", "Peeking"]],
+    // Pixel Orange: whole figures from sprites/ (one picture each, so pose, character and face cannot be mixed)
+    ppose: [["sit", "Sitting"], ["stand", "Standing"], ["wave", "Waving"], ["cheer", "Cheering"], ["loaf", "Loaf"], ["sleep", "Asleep"], ["peek", "Peeking"], ["run", "Jumping"]],
+    pchar: [["none", "None"], ["astronaut", "Astronaut"], ["chef", "Chef"], ["pointguard", "Point guard"], ["wizard", "Wizard"], ["hacker", "Hacker"], ["pirate", "Pirate"],
+            ["detective", "Detective"], ["hero", "Caped hero"], ["doctor", "Doctor"], ["king", "King"], ["discgolfer", "Disc golfer"], ["santa", "Santa"], ["birthday", "Birthday"]],
+    pface: [["normal", "Normal"], ["happy", "Happy"], ["wink", "Wink"], ["sleepy", "Sleepy"], ["surprised", "Surprised"], ["grumpy", "Grumpy"], ["tongue", "Tongue out"], ["heart", "Heart eyes"]],
     bg: [["kraft", "Kraft orange"], ["matrix", "Code rain"], ["burst", "Sunburst"], ["disco", "Disco hexes"],
          ["space", "Deep space"], ["sky", "Carolina sky"], ["blueprint", "Blueprint"], ["rainbow", "Rainbow"],
          ["confetti", "Confetti"], ["dots", "Comic dots"], ["court", "Hardwood"], ["grass", "Disc golf"]],
@@ -31,10 +35,14 @@
     border: [["ink", "Ink"], ["orange", "Orange"], ["blue", "Carolina blue"], ["white", "White"], ["rainbow", "Rainbow"], ["gold", "Gold"]],
     pose: [["normal", "Normal"], ["flip", "Flipped"], ["big", "Close up"], ["peek", "Peeking"], ["tilt", "Tilted"]]
   };
-  var LABELS = { cpose: "Pose", frame: "Frame", outfit: "Character", face: "Face", style: "Style", ppose: "Pose", bg: "Background", hat: "On his head", eyes: "On his eyes", prop: "Prop", neck: "Round his neck", border: "Border", pose: "Pose" };
+  var LABELS = { cpose: "Pose", frame: "Frame", outfit: "Character", face: "Face", style: "Style", ppose: "Pose", pchar: "Character", pface: "Face", bg: "Background", hat: "On his head", eyes: "On his eyes", prop: "Prop", neck: "Round his neck", border: "Border", pose: "Pose" };
+  // Daily figures: whole-body pictures of Orange made elsewhere, listed in figures.js. The style only shows when there are some.
+  var FIGSRC = (window.ORANGE_FIGURES || []).filter(function (f) { return f && f.id && typeof f.src === "string" && f.src.indexOf("data:image/png;base64,") === 0; });
+  var FIGS = {};
+  if (FIGSRC.length) { OPTS.style.push(["fig", "Daily figure"]); OPTS.fig = FIGSRC.map(function (f) { return [String(f.id), String(f.label || f.id)]; }); LABELS.fig = "Figure"; }
   var ORDER = ["bg", "hat", "eyes", "prop", "neck", "border", "pose"];
-  var SHOWN = ["style", "frame", "outfit", "ppose", "cpose", "pose", "face", "bg", "hat", "eyes", "prop", "neck", "border"];   // the order of the controls
-  var ONLY = { pose: "sticker", ppose: "pixel", cpose: "toon", outfit: "pixel,toon", face: "pixel,toon" };                                           // controls that belong to one style
+  var SHOWN = ["style", "fig", "frame", "ppose", "pchar", "pface", "outfit", "cpose", "pose", "face", "bg", "hat", "eyes", "prop", "neck", "border"];   // the order of the controls
+  var ONLY = { fig: "fig", hat: "sticker,pixel,toon", eyes: "sticker,pixel,toon", neck: "sticker,pixel,toon", pose: "sticker", ppose: "pixel", pchar: "pixel", pface: "pixel", cpose: "toon", outfit: "toon", face: "toon" };                                           // controls that belong to one style
   var CAPTIONS = ["", "", "", "v6", "v7", "ship it", "nope", "meow", "LGTM", "404", "beta", "sudo", "nap", "boss", "WIP", "hi", "ok fine"];
   var ADJ = ["Fearless", "Sleepy", "Suspicious", "Glorious", "Caffeinated", "Sneaky", "Majestic", "Unbothered", "Chaotic", "Diligent", "Radical", "Cosmic", "Certified", "Reluctant", "Turbo"];
   var NOUN = {
@@ -328,7 +336,9 @@
   };
 
 
-  // ---------- pixel Orange ----------
+  // ---------- the old grid-drawn pixel Orange (24 Nov 2026) ----------
+  // No longer shown: the "Pixel Orange" style draws the model-made figures (drawFig, below) instead.
+  // Kept so the old look can be brought back by pointing draw() at drawPixel again.
   // Drawn here from scratch on a 20-pixel-wide grid; one art pixel is 16 sticker pixels.
   // K outline, O ginger, D stripe, L cream, P pink, G iris, E pupil, W white.
   var PPAL = { K: "#4a2410", O: "#ee8d2f", D: "#c4641a", L: "#fbe3bd", P: "#f4a0a8", G: "#b6c94a", E: "#1c110b", W: "#ffffff",
@@ -483,6 +493,96 @@
     if (PROP[st.prop] && !behind[st.prop]) lowres(function (c) { PROP[st.prop](c, rng(st.seed + 7)); });
   }
 
+  // ---------- Pixel Orange: model-made figures (sprites/, 300 x 330 each, the cat at the same size and place) ----------
+  // One whole picture per figure. Which one shows: a character if one is chosen, else a face other
+  // than normal (both sitting), else the pose. figParts() applies that rule; the controls follow it too.
+  var SPRITE_DIR = "sprites/", FIG_K = 2;                       // drawn at exactly twice size, unsmoothed, so it stays crisp
+  var FIG_DY = { hex: -22, circle: -14, square: -18, none: -4 };  // feet land at about y 552 / 560 / 556 / 570
+  // Head anchors measured on the pictures (figure pixels): eye midpoint x, eye line y, eye spacing, head tilt (radians),
+  // and (optional) how far to move neck things down, in head units, when his mouth is wide open.
+  // Hats, eye wear and neck things are drawn in "head units" (eyes 50 either side of the origin), as on the cartoon.
+  var FA = { sit: [174, 122.2, 33.2, 0], stand: [162.4, 92.1, 31.9, 0], wave: [179, 123.6, 30.7, .11], cheer: [157.5, 121, 32, 0, 22], loaf: [199.3, 197.9, 31.2, 0] };
+  var NECK_DY = -16;                                             // his chin sits a little higher than the cartoon's
+  var SHADOW = { sit: 128, stand: 104, wave: 128, cheer: 128, loaf: 172, sleep: 176, run: 96 };
+  var OLD_CHAR = { hooper: "pointguard", doc: "doctor", golfer: "discgolfer" }, OLD_FACE = { wow: "surprised" };
+  var MASKED = { astronaut: "His helmet is in the way.", pirate: "He already wears an eye patch.", hero: "He already wears a mask." };
+  var CHAR_NAME = { astronaut: "Astronaut", chef: "Chef", pointguard: "Point Guard", wizard: "Wizard", hacker: "Hacker", pirate: "Pirate", detective: "Detective",
+                    hero: "Hero", doctor: "Doctor", king: "King", discgolfer: "Disc Golfer", santa: "Santa", birthday: "Birthday Cat" };
+  function has(list, v) { return list.some(function (o) { return o[0] === v; }); }
+  // Fill in pchar / pface for recipes saved before they existed (from the old outfit / face), then apply the rule.
+  function fixFig(s) {
+    if (s.pchar === undefined) s.pchar = OLD_CHAR[s.outfit] || s.outfit || "none";
+    if (s.pface === undefined) s.pface = OLD_FACE[s.face] || s.face || "normal";
+    if (!has(OPTS.pchar, s.pchar)) s.pchar = "none";
+    if (!has(OPTS.pface, s.pface)) s.pface = "normal";
+    if (!has(OPTS.ppose, s.ppose)) s.ppose = "sit";
+    if (s.pchar !== "none") { s.ppose = "sit"; s.pface = "normal"; } else if (s.pface !== "normal") s.ppose = "sit";
+    return s;
+  }
+  // What to draw for a recipe: the picture, where his head is, and which worn things fit (with a note when not).
+  function figParts(s) {
+    var o = fixFig({ pchar: s.pchar, pface: s.pface, ppose: s.ppose, outfit: s.outfit, face: s.face });
+    if (o.pchar !== "none") return { file: "char-" + o.pchar, at: "sit", ch: o.pchar, plain: false, hat: 0, eyes: !MASKED[o.pchar], neck: 0,
+      why: { hat: "Characters bring their own hat.", eyes: MASKED[o.pchar] || "", neck: "Characters come dressed." } };
+    if (o.pface !== "normal") return { file: "face-" + o.pface, at: "sit", ch: "none", plain: false, hat: 1, eyes: 1, neck: 1, why: {} };
+    var ok = !!FA[o.ppose], n = "Fits the sitting, standing, waving, cheering and loaf poses.";
+    return { file: "pose-" + o.ppose, at: ok ? o.ppose : null, pose: o.ppose, ch: "none", plain: true, hat: ok, eyes: ok, neck: ok, why: ok ? {} : { hat: n, eyes: n, neck: n } };
+  }
+  // Preload. Pictures come from sprites/*.png; if the canvas cannot read them back (a sandboxed frame,
+  // or the page opened as a file), the same pictures come from sprites/sprites.js as data addresses instead.
+  var SPR = {}, SPRNAMES = [], sprDone = null, sprSoon = 0;
+  ["ppose", "pchar", "pface"].forEach(function (k) { var pre = { ppose: "pose-", pchar: "char-", pface: "face-" }[k]; OPTS[k].forEach(function (o) { if (o[0] !== "none") SPRNAMES.push(pre + o[0]); }); });
+  function loadSprites(done) {
+    var finished = false; function fin() { if (!finished) { finished = true; done(); } }
+    function all(src) {
+      var left = SPRNAMES.length;
+      function arrived() {              // after the page has started (the wait ran out), redraw as late pictures come in
+        if (finished && !sprSoon) sprSoon = requestAnimationFrame(function () { sprSoon = 0; if (!raf) render(); });
+        if (--left <= 0) fin();
+      }
+      SPRNAMES.forEach(function (n) { var im = new Image(), u = src(n); im.onload = function () { SPR[n] = im; arrived(); }; im.onerror = arrived; if (u) im.src = u; else arrived(); });
+    }
+    function data(n) { return (window.ORANGE_SPRITES || {})[n + ".png"] || ""; }
+    function viaScript() {
+      if (window.ORANGE_SPRITES) return all(data);
+      var sc = document.createElement("script"); sc.src = SPRITE_DIR + "sprites.js"; sc.onload = function () { all(data); }; sc.onerror = fin; document.head.appendChild(sc);
+    }
+    var probe = new Image();
+    probe.onload = function () {
+      var ok = true; try { var t = document.createElement("canvas"); t.width = t.height = 1; var x = t.getContext("2d"); x.drawImage(probe, 0, 0); x.getImageData(0, 0, 1, 1); t.toDataURL(); } catch (e) { ok = false; }
+      if (ok) all(function (n) { return SPRITE_DIR + n + ".png"; }); else viaScript();
+    };
+    probe.onerror = viaScript;
+    probe.src = SPRITE_DIR + "pose-sit.png";
+    setTimeout(fin, 6000);           // never hold the page up for long; late pictures redraw when they come
+  }
+  function drawFig(st, r, anim, bare) {
+    var a = anim || {}, f = figParts(st), frame = st.frame || "hex";
+    // The dance: plain Orange steps through standing, waving and cheering; a character or a face just bobs.
+    if (anim && f.plain) f = figParts({ ppose: a.armL && a.armR ? "cheer" : a.armR ? "wave" : "stand", pchar: "none", pface: "normal" });
+    var behind = { plane: 1, fish: 1, bolt: 1, stars: 1, disc: 1 };
+    if (!bare) (BG[st.bg] || BG.kraft)(g, r);
+    if (behind[st.prop]) { g.save(); PROP[st.prop](g, rng(st.seed + 7)); g.restore(); }
+    var hop = (a.hop || 0) * 9, sway = (a.sway || 0) * 10;
+    var ox = CX - 150 * FIG_K + sway, floor = (FIG_DY[frame] === undefined ? -22 : FIG_DY[frame]), oy = floor - hop;
+    var pose = f.pose || "sit", sw = SHADOW[pose];
+    if (!bare && sw) { g.save(); g.fillStyle = "rgba(0,0,0,.2)"; g.beginPath(); g.ellipse(CX + sway, floor + 287 * FIG_K - 4, sw - hop * .6, 16 - hop * .1, 0, 0, 7); g.fill(); g.restore(); }
+    var im = SPR[f.file];
+    if (im) { g.save(); g.imageSmoothingEnabled = false; g.drawImage(im, ox, oy, 300 * FIG_K, 330 * FIG_K); g.restore(); }
+    var A = im && f.at && FA[f.at];
+    if (A) {
+      var u = FIG_K * A[2] / 100;
+      g.save(); g.translate(ox + A[0] * FIG_K, oy + A[1] * FIG_K); g.rotate(A[3]); g.scale(u, u);
+      var wear = function (dy) { g.save(); g.translate(0, dy); g.rotate(-TILT); g.translate(-EYE[0], -EYE[1]); };
+      if (f.neck && NECK[st.neck]) { wear(NECK_DY + (A[4] || 0)); NECK[st.neck](g, rng(st.seed + 3)); g.restore(); }
+      if (f.eyes && EYES[st.eyes]) { wear(0); EYES[st.eyes](g, rng(st.seed + 4)); g.restore(); }
+      if (f.hat && HAT[st.hat]) { wear(0); HAT[st.hat](g, rng(st.seed + 5)); g.restore(); }
+      g.restore();
+    }
+    if (pose === "sleep" && !anim) { g.save(); g.fillStyle = "#fff"; g.strokeStyle = INK; g.lineWidth = 6; g.lineJoin = "round"; [[206, 300, 30], [244, 256, 40], [292, 200, 52]].forEach(function (z) { g.font = "900 " + z[2] + "px 'Avenir Next',Arial,sans-serif"; g.strokeText("z", z[0], z[1]); g.fillText("z", z[0], z[1]); }); g.restore(); }
+    if (PROP[st.prop] && !behind[st.prop]) { g.save(); PROP[st.prop](g, rng(st.seed + 7)); g.restore(); }
+  }
+
   // ---------- cartoon Orange: a whole figure drawn from shapes ----------
   // Drawn in "head units": the origin is midway between his eyes, the eyes are 50 either side,
   // so the sticker's hats, glasses and neck things fit him without change.
@@ -627,10 +727,16 @@
     g.clearRect(0, 0, W, H);
     var frame = st.frame || "hex", bare = frame === "none";
     g.save(); if (!bare) { framePath(g, frame, 0); g.clip(); }
-    if (st.style === "pixel") drawPixel(st, r, anim, bare); else if (st.style === "toon") drawToon(st, r, anim, bare); else {
+    if (st.style === "pixel") drawFig(st, r, anim, bare); else if (st.style === "toon") drawToon(st, r, anim, bare); else {
     if (!bare) (BG[st.bg] || BG.kraft)(g, r);
     var behind = { plane: 1, fish: 1, bolt: 1, stars: 1, disc: 1 };
     if (behind[st.prop]) { g.save(); PROP[st.prop](g, rng(st.seed + 7)); g.restore(); }
+    var fig = st.style === "fig" && (FIGS[st.fig] || FIGS[FIGSRC[0] && FIGSRC[0].id]);
+    if (fig) {
+      var bw = bare ? 570 : frame === "hex" ? 430 : 400, bh = bare ? 650 : frame === "hex" ? 500 : 420, k = Math.min(bw / fig.width, bh / fig.height);
+      g.save(); g.imageSmoothingQuality = "high"; g.shadowColor = "rgba(0,0,0,.28)"; g.shadowBlur = 18; g.shadowOffsetY = 8;
+      g.drawImage(fig, CX - fig.width * k / 2, (bare ? CY : CY + 4) - fig.height * k / 2, fig.width * k, fig.height * k); g.restore();
+    } else {
     var p = POSE[st.pose] || POSE.normal;
     g.save(); g.translate(p.x, p.y); g.rotate(p.rot); g.scale(p.flip ? -p.s : p.s, p.s); g.translate(-177.5, -180);
     g.shadowColor = "rgba(0,0,0,.28)"; g.shadowBlur = 18; g.shadowOffsetY = 8;
@@ -640,6 +746,7 @@
     if (EYES[st.eyes]) EYES[st.eyes](g, rng(st.seed + 4));
     if (HAT[st.hat]) HAT[st.hat](g, rng(st.seed + 5));
     g.restore();
+    }
     if (PROP[st.prop] && !behind[st.prop]) { g.save(); PROP[st.prop](g, rng(st.seed + 7)); g.restore(); }
     }
     if (st.caption) {
@@ -660,19 +767,35 @@
   }
 
   // ---------- state and controls ----------
-  var st = { style: "sticker", cpose: "stand", frame: "hex", outfit: "none", face: "normal", ppose: "stand", bg: "kraft", hat: "antenna", eyes: "none", prop: "plane", neck: "none", border: "ink", pose: "normal", caption: "v6", seed: 6 };
+  var st = { style: "pixel", cpose: "stand", frame: "hex", outfit: "none", face: "normal", ppose: "sit", pchar: "none", pface: "normal", bg: "kraft", hat: "antenna", eyes: "none", prop: "plane", neck: "none", border: "ink", pose: "normal", caption: "v6", seed: 6 };
   function nameOf(s) {
     var who = { astronaut: "Astronaut", chef: "Chef", hooper: "Point Guard", wizard: "Wizard", hacker: "Hacker", pirate: "Pirate", detective: "Detective", hero: "Hero", doc: "Doctor", king: "King", golfer: "Disc Golfer" };
-    if ((s.style === "pixel" || s.style === "toon") && who[s.outfit]) return "Orange the " + pick(rng(s.seed + 99), ADJ) + " " + who[s.outfit];
+    if (s.style === "toon" && who[s.outfit]) return "Orange the " + pick(rng(s.seed + 99), ADJ) + " " + who[s.outfit];
+    if (s.style === "pixel") {
+      var f = figParts(s), adj = pick(rng(s.seed + 99), ADJ);
+      if (f.ch !== "none") return "Orange the " + adj + " " + CHAR_NAME[f.ch];
+      var w = f.hat && s.hat !== "none" ? s.hat : s.prop !== "none" ? s.prop : f.eyes && s.eyes !== "none" ? s.eyes : f.neck ? s.neck : "none";
+      return "Orange the " + adj + " " + (NOUN[w] || "Cat");
+    }
+    if (s.style === "fig" && OPTS.fig) { var fl = OPTS.fig.filter(function (o) { return o[0] === s.fig; })[0] || OPTS.fig[0]; return "Orange the " + pick(rng(s.seed + 99), ADJ) + " " + fl[1]; }
     var r = rng(s.seed + 99), key = s.hat !== "none" ? s.hat : s.prop !== "none" ? s.prop : s.eyes !== "none" ? s.eyes : s.neck;
     return "Orange the " + pick(r, ADJ) + " " + (NOUN[key] || "Cat");
   }
   function render() {
+    fixFig(st);
     var url = draw(st);
     out.src = url;
     document.getElementById("name").textContent = nameOf(st);
     document.querySelectorAll("#controls button").forEach(function (b) { b.classList.toggle("on", (st[b.dataset.k] || OPTS[b.dataset.k][0][0]) === b.dataset.v); });
     document.querySelectorAll("#controls fieldset").forEach(function (f) { f.hidden = !!f.dataset.only && f.dataset.only.split(",").indexOf(st.style || "sticker") < 0; });
+    // Pixel Orange: hats, eye wear and neck things only where they fit the figure; say why when they do not.
+    var fp = st.style === "pixel" ? figParts(st) : null;
+    ["hat", "eyes", "neck"].forEach(function (k) {
+      var fs = document.querySelector('#controls fieldset[data-k="' + k + '"]'); if (!fs) return;
+      var off = !!fp && !fp[k];
+      fs.querySelectorAll("button").forEach(function (b) { b.disabled = off; });
+      var n = fs.querySelector(".fnote"); n.textContent = off ? fp.why[k] || "" : ""; n.hidden = !off;
+    });
     document.getElementById("dance").hidden = !(st.style === "pixel" || st.style === "toon") || CALM;
     var cap = document.getElementById("caption"); if (cap.value !== st.caption) cap.value = st.caption;
     return url;
@@ -691,7 +814,13 @@
     o.outfit = r() < .55 ? pick(r, OPTS.outfit)[0] : "none"; o.face = r() < .4 ? pick(r, OPTS.face)[0] : "normal";
     if (o.outfit !== "none" && r() < .7) o.hat = "none";
     if (o.style === "sticker" && r() < .4) o.style = "toon"; o.cpose = pick(r, OPTS.cpose)[0];
-    return o;
+    if (OPTS.fig) { o.fig = pick(r, OPTS.fig)[0]; if (r() < .15) { o.style = "fig"; if (r() < .5) o.prop = "none"; } }   // drawn last, so every earlier pick stays as it was
+    // Pixel Orange (13 Dec 2026): drawn after everything else; about six stickers in ten are this style.
+    o.pchar = r() < .45 ? pick(r, OPTS.pchar.slice(1))[0] : "none";
+    o.pface = r() < .35 ? pick(r, OPTS.pface.slice(1))[0] : "normal";
+    if (r() < .3) o.ppose = "sit";
+    if (o.style !== "pixel" && r() < .35) o.style = "pixel";
+    return fixFig(o);
   }
   function surprise() {
     if (document.body.classList.contains("daily")) { dance(4); return; }
@@ -702,13 +831,23 @@
   function today() { var d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
   function dailyRecipe(day) { var h = 2166136261; for (var i = 0; i < day.length; i++) { h ^= day.charCodeAt(i); h = Math.imul(h, 16777619); } var o = recipeFrom(h >>> 0); o.frame = "hex"; return o; }
   var box = document.getElementById("controls");
+  var NOTE = { pchar: "One figure at a time: a character or a face sits Orange down; any other pose clears them." };
+  // Picking one kind of figure clears the others, so the buttons always show what is drawn.
+  function figRule(k) {
+    if (k === "pchar" && st.pchar !== "none") { st.ppose = "sit"; st.pface = "normal"; }
+    if (k === "pface" && st.pface !== "normal") { st.pchar = "none"; st.ppose = "sit"; }
+    if (k === "ppose" && st.ppose !== "sit") { st.pchar = "none"; st.pface = "normal"; }
+  }
   SHOWN.forEach(function (k) {
+    if (!OPTS[k]) return;
     var fs = document.createElement("fieldset"), lg = document.createElement("legend"), ch = document.createElement("div");
     if (ONLY[k]) fs.dataset.only = ONLY[k];
-    lg.textContent = LABELS[k]; ch.className = "chips"; fs.appendChild(lg); fs.appendChild(ch);
+    fs.dataset.k = k; lg.textContent = LABELS[k]; ch.className = "chips"; fs.appendChild(lg); fs.appendChild(ch);
+    if (NOTE[k]) { var nt = document.createElement("p"); nt.className = "hint"; nt.textContent = NOTE[k]; fs.appendChild(nt); }
+    if (k === "hat" || k === "eyes" || k === "neck") { var fn = document.createElement("p"); fn.className = "hint fnote"; fn.hidden = true; fs.appendChild(fn); }
     OPTS[k].forEach(function (o) {
       var b = document.createElement("button"); b.type = "button"; b.textContent = o[1]; b.dataset.k = k; b.dataset.v = o[0];
-      b.addEventListener("click", function () { stopDance(); if (st[k] === o[0] && k === "bg") st.seed++; st[k] = o[0]; render(); });
+      b.addEventListener("click", function () { stopDance(); if (st[k] === o[0] && k === "bg") st.seed++; st[k] = o[0]; figRule(k); render(); });
       ch.appendChild(b);
     });
     box.appendChild(fs);
@@ -722,7 +861,7 @@
     document.body.appendChild(a); a.click(); a.remove();
   });
 
-  // ---------- the dance (pixel style only): a hop on the beat, arms taking turns ----------
+  // ---------- the dance (Pixel Orange and cartoon): a hop on the beat, arms taking turns ----------
   var CALM = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
   var BEAT = 60 / 124, danceEnd = 0, danceStart = 0, raf = 0;
   function stopDance() { if (!raf) return; cancelAnimationFrame(raf); raf = 0; cv.hidden = true; out.hidden = false; }
@@ -785,7 +924,34 @@
   window.addEventListener("hashchange", route);
   document.getElementById("savedaily").addEventListener("click", function () { document.getElementById("save").click(); });
 
-  cat.onload = function () { route(); showKept(); try { if (window.parent !== window) window.parent.postMessage({ type: "orange-hex-ready" }, "*"); } catch (e) {} };
+  // Take the plain white away from a figure: flood in from the edges, soften the rim, crop to what is left.
+  function cutout(img) {
+    var w = img.naturalWidth, h = img.naturalHeight, c = document.createElement("canvas"); c.width = w; c.height = h;
+    var x = c.getContext("2d"); x.drawImage(img, 0, 0);
+    var d = x.getImageData(0, 0, w, h), p = d.data, gone = new Uint8Array(w * h), q = new Int32Array(w * h), qh = 0, qt = 0, i, xx, yy;
+    function push(j) { if (!gone[j] && (p[j * 4 + 3] < 16 || (p[j * 4] > 232 && p[j * 4 + 1] > 232 && p[j * 4 + 2] > 232))) { gone[j] = 1; q[qt++] = j; } }
+    for (xx = 0; xx < w; xx++) { push(xx); push(w * (h - 1) + xx); }
+    for (yy = 0; yy < h; yy++) { push(yy * w); push(yy * w + w - 1); }
+    while (qh < qt) { i = q[qh++]; xx = i % w; if (xx > 0) push(i - 1); if (xx < w - 1) push(i + 1); if (i >= w) push(i - w); if (i < w * (h - 1)) push(i + w); }
+    var x0 = w, y0 = h, x1 = -1, y1 = -1;
+    for (i = 0; i < w * h; i++) {
+      if (gone[i]) { p[i * 4 + 3] = 0; continue; }
+      xx = i % w; yy = (i - xx) / w;
+      if ((xx > 0 && gone[i - 1]) || (xx < w - 1 && gone[i + 1]) || (yy > 0 && gone[i - w]) || (yy < h - 1 && gone[i + w])) {
+        var m = Math.min(p[i * 4], p[i * 4 + 1], p[i * 4 + 2]); if (m > 120) p[i * 4 + 3] = Math.round(p[i * 4 + 3] * Math.max(.15, (255 - m) / 135));
+      }
+      if (xx < x0) x0 = xx; if (xx > x1) x1 = xx; if (yy < y0) y0 = yy; if (yy > y1) y1 = yy;
+    }
+    if (x1 < x0) return c;
+    x.putImageData(d, 0, 0);
+    var o = document.createElement("canvas"); o.width = x1 - x0 + 1; o.height = y1 - y0 + 1; o.getContext("2d").drawImage(c, -x0, -y0); return o;
+  }
+  var waiting = 2 + FIGSRC.length;     // the cutout, the Pixel Orange figures, each daily figure
+  function loaded() { if (--waiting) return; start(); }
+  FIGSRC.forEach(function (f) { var im = new Image(); im.onload = function () { try { FIGS[f.id] = cutout(im); } catch (e) {} loaded(); }; im.onerror = loaded; im.src = f.src; });
+  cat.onload = loaded;
+  loadSprites(loaded);
+  function start() { route(); showKept(); try { if (window.parent !== window) window.parent.postMessage({ type: "orange-hex-ready" }, "*"); } catch (e) {} };
   cat.src = window.ORANGE_CUTOUT;
   window.orangeHex = { set: function (o) { Object.keys(o).forEach(function (k) { st[k] = o[k]; }); return render().length; }, state: function () { return st; }, surprise: surprise, dance: dance, dailyRecipe: dailyRecipe, draw: draw, nameOf: nameOf };
 })();
