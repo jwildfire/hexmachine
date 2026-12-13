@@ -465,7 +465,8 @@
    "sha256": "be5fb2db938b4553d9d999a5b942ccbe5391e5aa7252348d937854acd2a3c9a6",
    "added": "2026-12-13",
    "tags": [
-    "costume"
+    "costume",
+    "holiday"
    ],
    "on": "any",
    "crop": [
@@ -679,6 +680,106 @@
     77,
     82,
     222,
+    287
+   ]
+  },
+  {
+   "id": "char-elf",
+   "type": "character",
+   "name": "Elf",
+   "alt": "Orange the cat in a green elf hat with a gold bell and a green tunic with a red collar.",
+   "public": true,
+   "file": "sprites/char-elf.png",
+   "width": 300,
+   "height": 330,
+   "bytes": 56755,
+   "sha256": "322b9ea5d796d9d7213e4dcc658473c4b5178f10bdc1e8cf8b2674894d6dd70c",
+   "added": "2026-12-13",
+   "tags": [
+    "costume",
+    "holiday",
+    "christmas"
+   ],
+   "on": "any",
+   "crop": [
+    77,
+    52,
+    222,
+    287
+   ]
+  },
+  {
+   "id": "char-reindeer",
+   "type": "character",
+   "name": "Reindeer",
+   "alt": "Orange the cat with reindeer antlers, a round red nose and a brown scarf.",
+   "public": true,
+   "file": "sprites/char-reindeer.png",
+   "width": 300,
+   "height": 330,
+   "bytes": 57547,
+   "sha256": "57cd01ccbcf17790b04ea27c5011cd998c883f42f1ceb9aa01379c567fc1481e",
+   "added": "2026-12-13",
+   "tags": [
+    "costume",
+    "holiday",
+    "christmas"
+   ],
+   "on": "any",
+   "crop": [
+    77,
+    44,
+    228,
+    287
+   ]
+  },
+  {
+   "id": "char-winter",
+   "type": "character",
+   "name": "Winter cat",
+   "alt": "Orange the cat in a red knit beanie with a white pom pom and a red and white striped scarf.",
+   "public": true,
+   "file": "sprites/char-winter.png",
+   "width": 300,
+   "height": 330,
+   "bytes": 54644,
+   "sha256": "2f3d5344e2ab748033fd507e45b3378bf3f54063c6da4c52c008925a10b6d9d7",
+   "added": "2026-12-13",
+   "tags": [
+    "costume",
+    "holiday",
+    "winter"
+   ],
+   "on": "any",
+   "crop": [
+    77,
+    54,
+    222,
+    287
+   ]
+  },
+  {
+   "id": "char-newyear",
+   "type": "character",
+   "name": "New year cat",
+   "alt": "Orange the cat in a gold party hat and a gold streamer, holding a sparkler.",
+   "public": true,
+   "file": "sprites/char-newyear.png",
+   "width": 300,
+   "height": 330,
+   "bytes": 56661,
+   "sha256": "23e7e6b0a745612b3e0c77cd75e1749dd406ac4672628adef877c60fc5cf9c54",
+   "added": "2026-12-13",
+   "tags": [
+    "costume",
+    "holiday",
+    "new-year"
+   ],
+   "on": "any",
+   "crop": [
+    77,
+    38,
+    249,
     287
    ]
   },
@@ -1038,7 +1139,103 @@
    "added": "2026-12-13",
    "tags": [
     "confetti",
-    "sit"
+    "sit",
+    "holiday"
+   ],
+   "on": "any"
+  },
+  {
+   "id": "hex-holiday-elf",
+   "type": "hex",
+   "name": "Elf at night",
+   "alt": "Orange the cat dressed as an elf in a gold-bordered hex on a starry night.",
+   "public": true,
+   "file": "stickers/holiday-elf.png",
+   "width": 256,
+   "height": 290,
+   "bytes": 96654,
+   "sha256": "6208c92ccbb72dee18ac60056c26c70d52e37a34b5456da2f7984afe6b285963",
+   "added": "2026-12-13",
+   "tags": [
+    "holiday",
+    "christmas",
+    "night"
+   ],
+   "on": "any"
+  },
+  {
+   "id": "hex-holiday-reindeer",
+   "type": "hex",
+   "name": "Reindeer in the snow",
+   "alt": "Orange the cat as a reindeer with a red nose, in a white-bordered hex on a pale blue sky.",
+   "public": true,
+   "file": "stickers/holiday-reindeer.png",
+   "width": 256,
+   "height": 290,
+   "bytes": 83150,
+   "sha256": "b557b5623e30fd78b88d734727f4ef75537b97191fcb0e6b33854b513bcb4362",
+   "added": "2026-12-13",
+   "tags": [
+    "holiday",
+    "christmas",
+    "sky"
+   ],
+   "on": "any"
+  },
+  {
+   "id": "hex-holiday-winter",
+   "type": "hex",
+   "name": "Winter cat",
+   "alt": "Orange the cat in a knit beanie and striped scarf, in a white-bordered hex on a starry night.",
+   "public": true,
+   "file": "stickers/holiday-winter.png",
+   "width": 256,
+   "height": 290,
+   "bytes": 96569,
+   "sha256": "6745d35f3dfe28ffee74b0d3bde8f753ece75d326f2d3a2b3852c067b0b36340",
+   "added": "2026-12-13",
+   "tags": [
+    "holiday",
+    "winter",
+    "night"
+   ],
+   "on": "any"
+  },
+  {
+   "id": "hex-holiday-newyear",
+   "type": "hex",
+   "name": "New year sparkler",
+   "alt": "Orange the cat in a party hat holding a sparkler, in a gold-bordered hex on a starry night.",
+   "public": true,
+   "file": "stickers/holiday-newyear.png",
+   "width": 256,
+   "height": 290,
+   "bytes": 97398,
+   "sha256": "e6a6bc296e655e130f95d1243304b326cfa64d85f3fdd320f8ac757e2aecbde1",
+   "added": "2026-12-13",
+   "tags": [
+    "holiday",
+    "new-year",
+    "night"
+   ],
+   "on": "any"
+  },
+  {
+   "id": "hex-holiday-santa-night",
+   "type": "hex",
+   "name": "Santa on a starry night",
+   "alt": "Orange the cat as Santa in a rainbow-bordered hex on a starry night.",
+   "public": true,
+   "file": "stickers/holiday-santa-night.png",
+   "width": 256,
+   "height": 290,
+   "bytes": 101571,
+   "sha256": "5d80d03f266ff9fb47cf37fb5868f304f903e5b702bd2e400a04722ef3efe314",
+   "added": "2026-12-13",
+   "tags": [
+    "holiday",
+    "christmas",
+    "night"
    ],
    "on": "any"
   },
@@ -1220,6 +1417,63 @@
    "on": "any"
   },
   {
+   "id": "header-merry-bright",
+   "type": "header",
+   "name": "Merry and bright",
+   "alt": "Wide pixel banner: Orange as an elf, a reindeer and Santa under a starry sky, with the words Merry and bright.",
+   "public": true,
+   "file": "headers/header-merry-bright.png",
+   "width": 960,
+   "height": 240,
+   "bytes": 50594,
+   "sha256": "266bdcd1d81b2c07cf26df5cee09f1e40d7bf9c07975b31750c97e3642ad9a38",
+   "added": "2026-12-13",
+   "tags": [
+    "holiday",
+    "christmas",
+    "night"
+   ],
+   "on": "any"
+  },
+  {
+   "id": "header-new-year",
+   "type": "header",
+   "name": "Happy new year",
+   "alt": "Wide pixel banner: Orange in a party hat with a sparkler and Orange cheering, under a starry sky, with the words Happy new year.",
+   "public": true,
+   "file": "headers/header-new-year.png",
+   "width": 960,
+   "height": 240,
+   "bytes": 41514,
+   "sha256": "862ceab6e18ddcd68a569ee27b51c1001c53110e7d463698c7f43d30273aa48a",
+   "added": "2026-12-13",
+   "tags": [
+    "holiday",
+    "new-year",
+    "night"
+   ],
+   "on": "any"
+  },
+  {
+   "id": "header-cozy-winter",
+   "type": "header",
+   "name": "Cozy winter",
+   "alt": "Wide pixel banner: Orange in a knit beanie and scarf and Orange as a reindeer on a snowy hill under string lights, with the words Cozy season.",
+   "public": true,
+   "file": "headers/header-cozy-winter.png",
+   "width": 960,
+   "height": 240,
+   "bytes": 41860,
+   "sha256": "d1b2ea1dda615d91baf43fc54eb9fe23cde243582d2767c9aba4331faf29e8c5",
+   "added": "2026-12-13",
+   "tags": [
+    "holiday",
+    "winter",
+    "snow"
+   ],
+   "on": "any"
+  },
+  {
    "id": "gif-hacker-small",
    "type": "footer",
    "name": "Hacker, small",
@@ -1261,10 +1515,76 @@
    "on": "any"
   },
   {
+   "id": "gif-tree-small",
+   "type": "footer",
+   "name": "By the tree, small",
+   "alt": "Orange sits by a Christmas tree, reaches for an ornament and pulls the tree over.",
+   "public": true,
+   "file": "gifs/tree-small.gif",
+   "width": 242,
+   "height": 135,
+   "bytes": 77874,
+   "sha256": "18f53ad9d8cffc0d9cc41da4643656b14dfec1817678e23819626679ffaf7fa5",
+   "frames": 9,
+   "ms": 7670,
+   "loop": true,
+   "added": "2026-12-13",
+   "tags": [
+    "footer",
+    "holiday",
+    "christmas"
+   ],
+   "on": "any"
+  },
+  {
+   "id": "gif-fireside-small",
+   "type": "footer",
+   "name": "Fireside, small",
+   "alt": "Orange asleep on the floor in front of a crackling fireplace with three stockings.",
+   "public": true,
+   "file": "gifs/fireside-small.gif",
+   "width": 265,
+   "height": 135,
+   "bytes": 149687,
+   "sha256": "bbec7c0f177e77af0d1b2abe8a71c7ca4a3b250d9cfb33b94366d931aa136edc",
+   "frames": 8,
+   "ms": 1130,
+   "loop": true,
+   "added": "2026-12-13",
+   "tags": [
+    "footer",
+    "holiday",
+    "christmas"
+   ],
+   "on": "any"
+  },
+  {
+   "id": "gif-menorah-small",
+   "type": "footer",
+   "name": "Menorah, small",
+   "alt": "Orange lights the candles of a menorah and sits back to watch them flicker.",
+   "public": true,
+   "file": "gifs/menorah-small.gif",
+   "width": 293,
+   "height": 135,
+   "bytes": 174154,
+   "sha256": "052e2270cfa1f0aa3880526968567001fb5970f4aae412b60d4b8bdb81a360de",
+   "frames": 12,
+   "ms": 8550,
+   "loop": true,
+   "added": "2026-12-13",
+   "tags": [
+    "footer",
+    "holiday",
+    "hanukkah"
+   ],
+   "on": "any"
+  },
+  {
    "id": "gif-fireside",
    "type": "scene",
    "name": "Fireside",
-   "alt": "A warm spot by the fire.",
+   "alt": "Orange asleep on the floor beside a fireplace with three hung stockings.",
    "public": true,
    "file": "gifs/fireside.gif",
    "width": 672,
@@ -1276,7 +1596,8 @@
    "loop": true,
    "added": "2026-12-13",
    "tags": [
-    "scene"
+    "scene",
+    "holiday"
    ],
    "on": "any"
   },
@@ -1304,7 +1625,7 @@
    "id": "gif-menorah-thanks",
    "type": "scene",
    "name": "Menorah, thank you",
-   "alt": "Candles lit, with thanks.",
+   "alt": "Orange lights the candles of a menorah, with thanks.",
    "public": true,
    "file": "gifs/menorah-thanks.gif",
    "width": 672,
@@ -1316,7 +1637,8 @@
    "loop": true,
    "added": "2026-12-13",
    "tags": [
-    "scene"
+    "scene",
+    "holiday"
    ],
    "on": "any"
   },
@@ -1336,7 +1658,8 @@
    "loop": true,
    "added": "2026-12-13",
    "tags": [
-    "scene"
+    "scene",
+    "holiday"
    ],
    "on": "any"
   },
@@ -1384,7 +1707,7 @@
    "id": "gif-tree",
    "type": "scene",
    "name": "By the tree",
-   "alt": "Orange keeps watch over the Christmas tree.",
+   "alt": "Orange watches a Christmas tree, reaches for an ornament and pulls the tree over.",
    "public": true,
    "file": "gifs/tree.gif",
    "width": 590,
@@ -1396,7 +1719,8 @@
    "loop": true,
    "added": "2026-12-13",
    "tags": [
-    "scene"
+    "scene",
+    "holiday"
    ],
    "on": "any"
   },

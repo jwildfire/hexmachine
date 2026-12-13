@@ -21,7 +21,8 @@
     // Pixel Orange: whole figures from sprites/ (one picture each, so pose, character and face cannot be mixed)
     ppose: [["sit", "Sitting"], ["stand", "Standing"], ["wave", "Waving"], ["cheer", "Cheering"], ["loaf", "Loaf"], ["sleep", "Asleep"], ["peek", "Peeking"], ["run", "Jumping"]],
     pchar: [["none", "None"], ["astronaut", "Astronaut"], ["chef", "Chef"], ["pointguard", "Point guard"], ["wizard", "Wizard"], ["hacker", "Hacker"], ["pirate", "Pirate"],
-            ["detective", "Detective"], ["hero", "Caped hero"], ["doctor", "Doctor"], ["king", "King"], ["discgolfer", "Disc golfer"], ["santa", "Santa"], ["birthday", "Birthday"]],
+            ["detective", "Detective"], ["hero", "Caped hero"], ["doctor", "Doctor"], ["king", "King"], ["discgolfer", "Disc golfer"], ["santa", "Santa"], ["birthday", "Birthday"],
+            ["elf", "Elf"], ["reindeer", "Reindeer"], ["winter", "Winter"], ["newyear", "New year"]],
     pface: [["normal", "Normal"], ["happy", "Happy"], ["wink", "Wink"], ["sleepy", "Sleepy"], ["surprised", "Surprised"], ["grumpy", "Grumpy"], ["tongue", "Tongue out"], ["heart", "Heart eyes"]],
     bg: [["kraft", "Kraft orange"], ["matrix", "Code rain"], ["burst", "Sunburst"], ["disco", "Disco hexes"],
          ["space", "Deep space"], ["sky", "Carolina sky"], ["blueprint", "Blueprint"], ["rainbow", "Rainbow"],
@@ -507,7 +508,8 @@
   var OLD_CHAR = { hooper: "pointguard", doc: "doctor", golfer: "discgolfer" }, OLD_FACE = { wow: "surprised" };
   var MASKED = { astronaut: "His helmet is in the way.", pirate: "He already wears an eye patch.", hero: "He already wears a mask." };
   var CHAR_NAME = { astronaut: "Astronaut", chef: "Chef", pointguard: "Point Guard", wizard: "Wizard", hacker: "Hacker", pirate: "Pirate", detective: "Detective",
-                    hero: "Hero", doctor: "Doctor", king: "King", discgolfer: "Disc Golfer", santa: "Santa", birthday: "Birthday Cat" };
+                    hero: "Hero", doctor: "Doctor", king: "King", discgolfer: "Disc Golfer", santa: "Santa", birthday: "Birthday Cat",
+                    elf: "Elf", reindeer: "Reindeer", winter: "Winter Cat", newyear: "New Year Cat" };
   function has(list, v) { return list.some(function (o) { return o[0] === v; }); }
   // Fill in pchar / pface for recipes saved before they existed (from the old outfit / face), then apply the rule.
   function fixFig(s) {

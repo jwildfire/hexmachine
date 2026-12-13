@@ -31,6 +31,8 @@
     "char-detective": ["Detective", 77, 67, 263, 287, 287], "char-hero": ["Caped hero", 44, 82, 242, 287, 287], "char-doctor": ["Doctor", 77, 82, 253, 287, 287],
     "char-king": ["King", 47, 59, 254, 288, 287], "char-discgolfer": ["Disc golfer", 77, 75, 261, 291, 287], "char-santa": ["Santa", 77, 63, 252, 287, 287],
     "char-birthday": ["Birthday", 77, 41, 247, 287, 287],
+    "char-elf": ["Elf", 77, 52, 222, 287, 287], "char-reindeer": ["Reindeer", 77, 44, 228, 287, 287], "char-winter": ["Winter", 77, 54, 222, 287, 287],
+    "char-newyear": ["New year", 77, 38, 249, 287, 287],
     "face-normal": ["Normal", 78, 82, 222, 287, 287], "face-happy": ["Happy", 77, 82, 222, 287, 287], "face-wink": ["Wink", 77, 82, 222, 287, 287],
     "face-sleepy": ["Sleepy", 77, 81, 222, 287, 287], "face-surprised": ["Surprised", 77, 81, 222, 287, 287], "face-grumpy": ["Grumpy", 77, 82, 222, 287, 287],
     "face-tongue": ["Tongue out", 78, 82, 222, 287, 287], "face-heart": ["Heart eyes", 77, 82, 222, 287, 287]
