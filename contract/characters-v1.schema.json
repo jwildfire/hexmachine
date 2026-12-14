@@ -1,0 +1,436 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "characters-v1.schema.json",
+ "title": "Hex Machine characters, version 1",
+ "description": "The characters file (characters-v1.json), read together with the catalog it names (catalog-v1.json). contract/validate-characters.py is the oracle and checks all of this without a schema library, plus what a schema cannot say (noted in descriptions): every sheet and asset id a clip names is in the catalog; the catalog's sha256 matches; play agrees with the catalog (an asset without frames is a still, a sheet is a loop when its loop is true, else once); within one owner, every state has a clip in look plain, and no two clips share state, look and scale; then names a state the same owner has; feet lie inside the picture's cell; each catalog picture is a clip at most once; every catalog sheet is a clip or unclassified, and every catalog asset of type character is a clip; character and prop ids are one set; cast ids are in the catalog and cast lists name characters only. A key given twice in one object is refused. The document is at most 65536 bytes.",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "format",
+  "version",
+  "name",
+  "title",
+  "home",
+  "updated",
+  "credit",
+  "license",
+  "catalog",
+  "states",
+  "characters",
+  "props",
+  "cast",
+  "unclassified"
+ ],
+ "properties": {
+  "format": {
+   "const": "hexmachine-characters"
+  },
+  "version": {
+   "const": 1
+  },
+  "name": {
+   "type": "string",
+   "pattern": "^[a-z0-9][a-z0-9-]{0,31}$",
+   "description": "The catalog's name."
+  },
+  "title": {
+   "type": "string",
+   "minLength": 1,
+   "maxLength": 80,
+   "pattern": "^[^<>/\\\\@\\x00-\\x1f\\x7f]*$"
+  },
+  "home": {
+   "type": "string",
+   "pattern": "^https://[^\\s\"'<>@]{1,192}$"
+  },
+  "updated": {
+   "type": "string",
+   "pattern": "^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])$",
+   "description": "The catalog's updated."
+  },
+  "credit": {
+   "type": "string",
+   "minLength": 1,
+   "maxLength": 120,
+   "pattern": "^[^<>/\\\\@\\x00-\\x1f\\x7f]*$"
+  },
+  "license": {
+   "type": "string",
+   "minLength": 1,
+   "maxLength": 40,
+   "pattern": "^[^<>/\\\\@\\x00-\\x1f\\x7f]*$"
+  },
+  "catalog": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "file",
+    "sha256"
+   ],
+   "description": "The catalog this file was built with: its bare file name and the sha256 of its bytes. A reader that finds another sha256 holds a catalog from another release.",
+   "properties": {
+    "file": {
+     "type": "string",
+     "pattern": "^[a-z0-9][a-z0-9._-]{0,59}\\.json$"
+    },
+    "sha256": {
+     "type": "string",
+     "pattern": "^[0-9a-f]{64}$"
+    }
+   }
+  },
+  "states": {
+   "const": [
+    "sit",
+    "stand",
+    "wave",
+    "cheer",
+    "loaf",
+    "sleep",
+    "peek",
+    "jump",
+    "walk",
+    "run",
+    "march",
+    "cast",
+    "fish",
+    "look-up",
+    "lift",
+    "face",
+    "roll",
+    "hover",
+    "beam",
+    "shine",
+    "leap",
+    "rise",
+    "light",
+    "glow",
+    "topple",
+    "sink"
+   ],
+   "description": "The one shared list of state names (validate-characters.py, STATES), in its order. Every clip's state and then is one of these."
+  },
+  "characters": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/owner"
+   },
+   "description": "Someone who can act."
+  },
+  "props": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/owner"
+   },
+   "description": "A thing that is not a character but has clips the same way. A scene piece (a sheet with a character drawn into a whole scene) is a prop; cast.sheets says who is drawn into it."
+  },
+  "cast": {
+   "type": "object",
+   "additionalProperties": false,
+   "description": "Who appears in what. A catalog asset (hex, header, footer, scene; never a character picture), a skit, or a prop sheet with a character drawn in. Ids not listed: no character, or not known.",
+   "properties": {
+    "assets": {
+     "type": "object",
+     "propertyNames": {
+      "$ref": "#/$defs/id"
+     },
+     "additionalProperties": {
+      "type": "array",
+      "maxItems": 16,
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+       "$ref": "#/$defs/id"
+      },
+      "description": "Character ids (never prop ids)."
+     }
+    },
+    "skits": {
+     "type": "object",
+     "propertyNames": {
+      "$ref": "#/$defs/id"
+     },
+     "additionalProperties": {
+      "type": "array",
+      "maxItems": 16,
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+       "$ref": "#/$defs/id"
+      },
+      "description": "Character ids (never prop ids)."
+     }
+    },
+    "sheets": {
+     "type": "object",
+     "propertyNames": {
+      "$ref": "#/$defs/id"
+     },
+     "additionalProperties": {
+      "type": "array",
+      "maxItems": 16,
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+       "$ref": "#/$defs/id"
+      },
+      "description": "Character ids (never prop ids)."
+     }
+    }
+   }
+  },
+  "unclassified": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "sheet",
+     "reason"
+    ],
+    "properties": {
+     "sheet": {
+      "$ref": "#/$defs/id"
+     },
+     "reason": {
+      "$ref": "#/$defs/id"
+     }
+    }
+   },
+   "description": "Catalog sheets that are neither a character's nor a prop's clip, each with a short reason (words joined by dashes)."
+  }
+ },
+ "$defs": {
+  "id": {
+   "type": "string",
+   "pattern": "^[a-z0-9][a-z0-9-]{0,63}$",
+   "not": {
+    "enum": [
+     "__definegetter__",
+     "__definesetter__",
+     "__lookupgetter__",
+     "__lookupsetter__",
+     "__proto__",
+     "constructor",
+     "hasownproperty",
+     "isprototypeof",
+     "propertyisenumerable",
+     "prototype",
+     "then",
+     "tojson",
+     "tolocalestring",
+     "tostring",
+     "valueof"
+    ]
+   },
+   "description": "Lower case letters, digits and dashes, 64 at most, never a name every JavaScript object already has."
+  },
+  "owner": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "id",
+    "name",
+    "alt",
+    "clips"
+   ],
+   "properties": {
+    "id": {
+     "$ref": "#/$defs/id"
+    },
+    "name": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 60,
+     "pattern": "^[^<>/\\\\@\\x00-\\x1f\\x7f]*$"
+    },
+    "alt": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 200,
+     "pattern": "^[^<>/\\\\@\\x00-\\x1f\\x7f]*$"
+    },
+    "clips": {
+     "type": "array",
+     "minItems": 1,
+     "maxItems": 128,
+     "items": {
+      "$ref": "#/$defs/clip"
+     },
+     "description": "Flat: each clip says its own state and look. A reader asking for (state, look) that is missing takes (state, plain)."
+    }
+   }
+  },
+  "clip": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "state",
+    "look",
+    "play",
+    "scale",
+    "travels"
+   ],
+   "oneOf": [
+    {
+     "required": [
+      "sheet"
+     ],
+     "not": {
+      "required": [
+       "asset"
+      ]
+     }
+    },
+    {
+     "required": [
+      "asset"
+     ],
+     "not": {
+      "required": [
+       "sheet"
+      ]
+     }
+    }
+   ],
+   "description": "One catalog picture for one owner, one look, one state. The picture's file, size, frames, speed and checksum are the catalog's, never repeated here.",
+   "properties": {
+    "state": {
+     "enum": [
+      "sit",
+      "stand",
+      "wave",
+      "cheer",
+      "loaf",
+      "sleep",
+      "peek",
+      "jump",
+      "walk",
+      "run",
+      "march",
+      "cast",
+      "fish",
+      "look-up",
+      "lift",
+      "face",
+      "roll",
+      "hover",
+      "beam",
+      "shine",
+      "leap",
+      "rise",
+      "light",
+      "glow",
+      "topple",
+      "sink"
+     ]
+    },
+    "look": {
+     "type": "string",
+     "pattern": "^[a-z0-9][a-z0-9-]{0,31}$",
+     "not": {
+      "enum": [
+       "__definegetter__",
+       "__definesetter__",
+       "__lookupgetter__",
+       "__lookupsetter__",
+       "__proto__",
+       "constructor",
+       "hasownproperty",
+       "isprototypeof",
+       "propertyisenumerable",
+       "prototype",
+       "then",
+       "tojson",
+       "tolocalestring",
+       "tostring",
+       "valueof"
+      ]
+     },
+     "description": "plain is the look every state has. For state face the look is the face (plain is the normal face)."
+    },
+    "sheet": {
+     "$ref": "#/$defs/id",
+     "description": "An id in the catalog's sheets."
+    },
+    "asset": {
+     "$ref": "#/$defs/id",
+     "description": "An id in the catalog's assets."
+    },
+    "play": {
+     "enum": [
+      "still",
+      "loop",
+      "once"
+     ]
+    },
+    "scale": {
+     "enum": [
+      "small",
+      "large"
+     ],
+     "description": "small: the sheet drawings (96 px tall figures). large: the 300 by 330 stills."
+    },
+    "faces": {
+     "enum": [
+      "right",
+      "left"
+     ],
+     "description": "Which way the drawing faces. Absent: it faces the viewer, or has no direction."
+    },
+    "travels": {
+     "type": "boolean",
+     "description": "true: a cycle drawn in place, meant to be moved across the page while it plays."
+    },
+    "then": {
+     "enum": [
+      "sit",
+      "stand",
+      "wave",
+      "cheer",
+      "loaf",
+      "sleep",
+      "peek",
+      "jump",
+      "walk",
+      "run",
+      "march",
+      "cast",
+      "fish",
+      "look-up",
+      "lift",
+      "face",
+      "roll",
+      "hover",
+      "beam",
+      "shine",
+      "leap",
+      "rise",
+      "light",
+      "glow",
+      "topple",
+      "sink"
+     ],
+     "description": "Only on a clip that plays once: the state to fall into after it."
+    },
+    "feet": {
+     "type": "array",
+     "minItems": 2,
+     "maxItems": 2,
+     "items": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4095
+     },
+     "description": "[x, y] in the cell: y is the lowest opaque row over the frames, x the middle of the opaque pixels near it. Measured by the build; absent where it would not be the feet."
+    },
+    "stride": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 2048,
+     "description": "Pixels one cycle carries the owner, only when travels. Absent until measured."
+    }
+   }
+  }
+ }
+}
