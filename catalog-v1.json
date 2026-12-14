@@ -1782,5 +1782,507 @@
    ],
    "on": "any"
   }
- ]
+ ],
+ "sheets": [
+  {
+   "id": "orange-walk",
+   "name": "Orange walking",
+   "alt": "Orange the cat walking.",
+   "file": "skits/orange-walk.png",
+   "width": 1392,
+   "height": 96,
+   "cellWidth": 174,
+   "cellHeight": 96,
+   "frames": 8,
+   "fps": 8,
+   "loop": true,
+   "bytes": 49922,
+   "sha256": "a8eaef4d04cf7d694207635cfc88df751f11bf9bd54e3e4030ccf731cab0d4aa",
+   "added": "2026-12-13",
+   "tags": [
+    "orange",
+    "walk"
+   ]
+  },
+  {
+   "id": "orange-run",
+   "name": "Orange running",
+   "alt": "Orange the cat running.",
+   "file": "skits/orange-run.png",
+   "width": 1552,
+   "height": 96,
+   "cellWidth": 194,
+   "cellHeight": 96,
+   "frames": 8,
+   "fps": 12,
+   "loop": true,
+   "bytes": 48000,
+   "sha256": "701a296ab182e2e386b7b8dded56a03363de2901a5b9fd0984beb3e0002d4e83",
+   "added": "2026-12-13",
+   "tags": [
+    "orange",
+    "run"
+   ]
+  },
+  {
+   "id": "yarn-roll",
+   "name": "Rolling yarn",
+   "alt": "A ball of yarn rolling along.",
+   "file": "skits/yarn-roll.png",
+   "width": 360,
+   "height": 96,
+   "cellWidth": 90,
+   "cellHeight": 96,
+   "frames": 4,
+   "fps": 8,
+   "loop": true,
+   "bytes": 11388,
+   "sha256": "ae83d5b6140618ef4b64567b5d452324d5d1861daf986efae2d7e88aedf2b648",
+   "added": "2026-12-13",
+   "tags": [
+    "yarn",
+    "toy"
+   ]
+  },
+  {
+   "id": "parade-frog",
+   "name": "Parade frog",
+   "alt": "A frog marching in a parade.",
+   "file": "skits/parade-frog.png",
+   "width": 224,
+   "height": 96,
+   "cellWidth": 56,
+   "cellHeight": 96,
+   "frames": 4,
+   "fps": 6,
+   "loop": true,
+   "bytes": 6768,
+   "sha256": "2905a6f5c7a6c122f46ad81b2bc4655a0129751adfdabe52d8c6487ae98f15e3",
+   "added": "2026-12-13",
+   "tags": [
+    "parade"
+   ]
+  },
+  {
+   "id": "parade-robot",
+   "name": "Parade robot",
+   "alt": "A little robot marching in a parade.",
+   "file": "skits/parade-robot.png",
+   "width": 200,
+   "height": 96,
+   "cellWidth": 50,
+   "cellHeight": 96,
+   "frames": 4,
+   "fps": 6,
+   "loop": true,
+   "bytes": 5715,
+   "sha256": "40ecbf15de744befca16ff39ced053de4f420c0985d71d1aab02e88097342e01",
+   "added": "2026-12-13",
+   "tags": [
+    "parade"
+   ]
+  },
+  {
+   "id": "parade-mushroom",
+   "name": "Parade mushroom",
+   "alt": "A mushroom marching in a parade.",
+   "file": "skits/parade-mushroom.png",
+   "width": 184,
+   "height": 96,
+   "cellWidth": 46,
+   "cellHeight": 96,
+   "frames": 4,
+   "fps": 6,
+   "loop": true,
+   "bytes": 5524,
+   "sha256": "e9ae734ca0b9303f0aca5289277a5f6b8ba0305e6abf8b8fbdee898857014bbe",
+   "added": "2026-12-13",
+   "tags": [
+    "parade"
+   ]
+  },
+  {
+   "id": "parade-penguin",
+   "name": "Parade penguin",
+   "alt": "A penguin waddling in a parade.",
+   "file": "skits/parade-penguin.png",
+   "width": 216,
+   "height": 96,
+   "cellWidth": 54,
+   "cellHeight": 96,
+   "frames": 4,
+   "fps": 6,
+   "loop": true,
+   "bytes": 5080,
+   "sha256": "ca34e7b93407430868d64c0aa4820e4f3c937ffcf0b79a683a3f084d8c589e20",
+   "added": "2026-12-13",
+   "tags": [
+    "parade"
+   ]
+  },
+  {
+   "id": "parade-snail",
+   "name": "Parade snail",
+   "alt": "A snail creeping along in a parade.",
+   "file": "skits/parade-snail.png",
+   "width": 256,
+   "height": 96,
+   "cellWidth": 64,
+   "cellHeight": 96,
+   "frames": 4,
+   "fps": 4,
+   "loop": true,
+   "bytes": 5564,
+   "sha256": "fe91452dccbf00bfc85db1ffd880552085eb997f94cdfe74190030be967c427d",
+   "added": "2026-12-13",
+   "tags": [
+    "parade"
+   ]
+  },
+  {
+   "id": "saucer",
+   "name": "Flying saucer",
+   "alt": "A flying saucer hovering.",
+   "file": "skits/saucer.png",
+   "width": 632,
+   "height": 96,
+   "cellWidth": 158,
+   "cellHeight": 96,
+   "frames": 4,
+   "fps": 6,
+   "loop": true,
+   "bytes": 16501,
+   "sha256": "7069566dc807a258edbf835760fd1b8a9060dc007a621928c306ff1f3830c4ac",
+   "added": "2026-12-13",
+   "tags": [
+    "saucer",
+    "space"
+   ]
+  },
+  {
+   "id": "saucer-beam",
+   "name": "Saucer beam",
+   "alt": "A flying saucer beams Orange the cat up into it.",
+   "file": "skits/saucer-beam.png",
+   "width": 632,
+   "height": 204,
+   "cellWidth": 158,
+   "cellHeight": 204,
+   "frames": 4,
+   "fps": 6,
+   "loop": false,
+   "bytes": 26672,
+   "sha256": "d6698a56390398e70baf632a9dde7a9f22186f5c6125cf635244be3cadba77c2",
+   "added": "2026-12-13",
+   "tags": [
+    "saucer",
+    "space",
+    "plays-once"
+   ]
+  },
+  {
+   "id": "fisher-cast",
+   "name": "Orange casting",
+   "alt": "Orange the cat casting a fishing line.",
+   "file": "skits/fisher-cast.png",
+   "width": 408,
+   "height": 96,
+   "cellWidth": 102,
+   "cellHeight": 96,
+   "frames": 4,
+   "fps": 4,
+   "loop": true,
+   "bytes": 6084,
+   "sha256": "cfe6c63e660830ff49879484ee9db3a001311d277dfab881d5b93fe602363574",
+   "added": "2026-12-13",
+   "tags": [
+    "orange",
+    "fishing"
+   ]
+  },
+  {
+   "id": "fisher-idle",
+   "name": "Orange fishing",
+   "alt": "Orange the cat sitting with a fishing rod, waiting.",
+   "file": "skits/fisher-idle.png",
+   "width": 408,
+   "height": 96,
+   "cellWidth": 102,
+   "cellHeight": 96,
+   "frames": 4,
+   "fps": 3,
+   "loop": true,
+   "bytes": 5138,
+   "sha256": "de4438479eaa80b856a4d1aaac4e4ec72daaebdb478623964c456bc5ed67aed4",
+   "added": "2026-12-13",
+   "tags": [
+    "orange",
+    "fishing"
+   ]
+  },
+  {
+   "id": "fish-jump",
+   "name": "Fish jump",
+   "alt": "A fish jumping out of the water.",
+   "file": "skits/fish-jump.png",
+   "width": 352,
+   "height": 112,
+   "cellWidth": 88,
+   "cellHeight": 112,
+   "frames": 4,
+   "fps": 8,
+   "loop": false,
+   "bytes": 6839,
+   "sha256": "d586c90aced1f05577ebb3a6132f3e74dc46f0fc3db6834566e59179f81ee00a",
+   "added": "2026-12-13",
+   "tags": [
+    "fishing",
+    "plays-once"
+   ]
+  }
+ ],
+ "skits": [
+  {
+   "id": "cat-yarn",
+   "format": 1,
+   "name": "Chasing the yarn",
+   "alt": "A ball of yarn rolls across, with Orange the cat running after it.",
+   "direction": "random",
+   "maxMs": 12000,
+   "tags": [
+    "orange",
+    "yarn"
+   ],
+   "actors": [
+    {
+     "id": "yarn",
+     "sheet": "yarn-roll",
+     "height": 48,
+     "z": 1,
+     "steps": [
+      {
+       "do": "move",
+       "from": -0.2,
+       "to": 1.2,
+       "ms": 7000
+      }
+     ]
+    },
+    {
+     "id": "cat",
+     "sheet": "orange-run",
+     "height": 48,
+     "z": 2,
+     "follow": {
+      "actor": "yarn",
+      "gap": 110
+     },
+     "steps": []
+    }
+   ]
+  },
+  {
+   "id": "parade",
+   "format": 1,
+   "name": "Parade",
+   "alt": "A frog leads a little parade: a robot, a mushroom, a penguin and a snail march behind it.",
+   "direction": "random",
+   "maxMs": 24000,
+   "tags": [
+    "parade"
+   ],
+   "actors": [
+    {
+     "id": "frog",
+     "sheet": "parade-frog",
+     "height": 48,
+     "z": 5,
+     "steps": [
+      {
+       "do": "move",
+       "from": -0.2,
+       "to": 1.2,
+       "ms": 16000
+      }
+     ]
+    },
+    {
+     "id": "robot",
+     "sheet": "parade-robot",
+     "height": 48,
+     "z": 4,
+     "follow": {
+      "actor": "frog",
+      "gap": 44
+     },
+     "steps": []
+    },
+    {
+     "id": "mushroom",
+     "sheet": "parade-mushroom",
+     "height": 48,
+     "z": 3,
+     "follow": {
+      "actor": "robot",
+      "gap": 44
+     },
+     "steps": []
+    },
+    {
+     "id": "penguin",
+     "sheet": "parade-penguin",
+     "height": 48,
+     "z": 2,
+     "follow": {
+      "actor": "mushroom",
+      "gap": 44
+     },
+     "steps": []
+    },
+    {
+     "id": "snail",
+     "sheet": "parade-snail",
+     "height": 48,
+     "z": 1,
+     "follow": {
+      "actor": "penguin",
+      "gap": 44
+     },
+     "steps": []
+    }
+   ]
+  },
+  {
+   "id": "saucer",
+   "format": 1,
+   "name": "Flying saucer",
+   "alt": "A flying saucer flies in, stops, beams Orange the cat up, and flies off.",
+   "direction": "random",
+   "maxMs": 9000,
+   "tags": [
+    "saucer",
+    "space"
+   ],
+   "actors": [
+    {
+     "id": "saucer",
+     "sheet": "saucer",
+     "height": 48,
+     "lift": 54,
+     "z": 1,
+     "steps": [
+      {
+       "do": "move",
+       "from": -0.2,
+       "to": 0.5,
+       "ms": 2500
+      },
+      {
+       "do": "hold",
+       "ms": 2000
+      },
+      {
+       "do": "move",
+       "from": 0.5,
+       "to": 1.2,
+       "ms": 2500
+      }
+     ]
+    },
+    {
+     "id": "beam",
+     "sheet": "saucer-beam",
+     "height": 102,
+     "z": 2,
+     "attach": {
+      "actor": "saucer",
+      "dx": 0,
+      "dy": -54,
+      "ms": 2700
+     },
+     "steps": [
+      {
+       "do": "once"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fishing",
+   "format": 1,
+   "name": "Gone fishing",
+   "alt": "Orange the cat casts a fishing line and waits; a fish jumps out of the water near the line.",
+   "direction": "random",
+   "maxMs": 8000,
+   "tags": [
+    "orange",
+    "fishing"
+   ],
+   "actors": [
+    {
+     "id": "fisher",
+     "sheet": "fisher-cast",
+     "height": 48,
+     "x": 0.35,
+     "z": 1,
+     "steps": [
+      {
+       "do": "once"
+      },
+      {
+       "do": "sheet",
+       "sheet": "fisher-idle"
+      },
+      {
+       "do": "hold",
+       "ms": 5000
+      }
+     ]
+    },
+    {
+     "id": "fish",
+     "sheet": "fish-jump",
+     "height": 56,
+     "z": 2,
+     "attach": {
+      "actor": "fisher",
+      "dx": 40,
+      "dy": 0,
+      "ms": 2000
+     },
+     "steps": [
+      {
+       "do": "once"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "limits": {
+  "maxSheets": 48,
+  "maxSheetBytes": 200000,
+  "maxSheetWidth": 2048,
+  "maxSheetHeight": 2048,
+  "minFrames": 1,
+  "maxFrames": 32,
+  "minFps": 1,
+  "maxFps": 30,
+  "maxSkits": 24,
+  "maxActors": 6,
+  "maxSteps": 12,
+  "maxSkitMs": 60000,
+  "minHeight": 16,
+  "maxHeight": 200,
+  "maxLift": 300,
+  "maxZ": 10,
+  "minX": -0.2,
+  "maxX": 1.2,
+  "maxGap": 1000,
+  "maxOffset": 500,
+  "maxName": 60,
+  "maxAlt": 200,
+  "maxTags": 8
+ }
 }
