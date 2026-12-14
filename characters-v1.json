@@ -1,0 +1,1072 @@
+{
+ "format": "hexmachine-characters",
+ "version": 1,
+ "name": "orange",
+ "title": "Orange the cat",
+ "home": "https://jwildfire.github.io/hexmachine/",
+ "updated": "2026-12-14",
+ "credit": "Orange the cat, from the Hex Machine",
+ "license": "MIT",
+ "catalog": {
+  "file": "catalog-v1.json",
+  "sha256": "57ed11807081d48b3a8a35788decb5be8389d51ff642417ea7b34aa37fae45eb"
+ },
+ "states": [
+  "sit",
+  "stand",
+  "wave",
+  "cheer",
+  "loaf",
+  "sleep",
+  "peek",
+  "jump",
+  "walk",
+  "run",
+  "march",
+  "cast",
+  "fish",
+  "look-up",
+  "lift",
+  "face",
+  "roll",
+  "hover",
+  "beam",
+  "shine",
+  "leap",
+  "rise",
+  "light",
+  "glow",
+  "topple",
+  "sink"
+ ],
+ "characters": [
+  {
+   "id": "orange",
+   "name": "Orange",
+   "alt": "Orange the cat, an orange tabby.",
+   "clips": [
+    {
+     "state": "sit",
+     "look": "plain",
+     "asset": "pose-sit",
+     "play": "still",
+     "scale": "large",
+     "travels": false,
+     "feet": [
+      130,
+      286
+     ]
+    },
+    {
+     "state": "stand",
+     "look": "plain",
+     "asset": "pose-stand",
+     "play": "still",
+     "scale": "large",
+     "travels": false,
+     "feet": [
+      162,
+      285
+     ]
+    },
+    {
+     "state": "wave",
+     "look": "plain",
+     "asset": "pose-wave",
+     "play": "still",
+     "scale": "large",
+     "travels": false,
+     "feet": [
+      111,
+      287
+     ]
+    },
+    {
+     "state": "cheer",
+     "look": "plain",
+     "asset": "pose-cheer",
+     "play": "still",
+     "scale": "large",
+     "travels": false,
+     "feet": [
+      158,
+      284
+     ]
+    },
+    {
+     "state": "loaf",
+     "look": "plain",
+     "asset": "pose-loaf",
+     "play": "still",
+     "scale": "large",
+     "travels": false,
+     "feet": [
+      142,
+      286
+     ]
+    },
+    {
+     "state": "sleep",
+     "look": "plain",
+     "asset": "pose-sleep",
+     "play": "still",
+     "scale": "large",
+     "travels": false,
+     "feet": [
+      184,
+      286
+     ]
+    },
+    {
+     "state": "peek",
+     "look": "plain",
+     "asset": "pose-peek",
+     "play": "still",
+     "scale": "large",
+     "travels": false
+    },
+    {
+     "state": "jump",
+     "look": "plain",
+     "asset": "pose-run",
+     "play": "still",
+     "scale": "large",
+     "faces": "right",
+     "travels": false
+    },
+    {
+     "state": "sit",
+     "look": "astronaut",
+     "asset": "char-astronaut",
+     "play": "still",
+     "scale": "large",
+     "travels": false,
+     "feet": [
+      130,
+      286
+     ]
+    },
+    {
+     "state": "sit",
+     "look": "chef",
+     "asset": "char-chef",
+     "play": "still",
+     "scale": "large",
+     "travels": false,
+     "feet": [
+      128,
+      286
+     ]
+    },
+    {
+     "state": "sit",
+     "look": "pointguard",
+     "asset": "char-pointguard",
+     "play": "still",
+     "scale": "large",
+     "travels": false,
+     "feet": [
+      135,
+      287
+     ]
+    },
+    {
+     "state": "sit",
+     "look": "wizard",
+     "asset": "char-wizard",
+     "play": "still",
+     "scale": "large",
+     "travels": false,
+     "feet": [
+      154,
+      286
+     ]
+    },
+    {
+     "state": "sit",
+     "look": "hacker",
+     "asset": "char-hacker",
+     "play": "still",
+     "scale": "large",
+     "travels": false,
+     "feet": [
+      109,
+      286
+     ]
+    },
+    {
+     "state": "sit",
+     "look": "pirate",
+     "asset": "char-pirate",
+     "play": "still",
+     "scale": "large",
+     "travels": false,
+     "feet": [
+      127,
+      286
+     ]
+    },
+    {
+     "state": "sit",
+     "look": "detective",
+     "asset": "char-detective",
+     "play": "still",
+     "scale": "large",
+     "travels": false,
+     "feet": [
+      129,
+      286
+     ]
+    },
+    {
+     "state": "sit",
+     "look": "hero",
+     "asset": "char-hero",
+     "play": "still",
+     "scale": "large",
+     "travels": false,
+     "feet": [
+      128,
+      286
+     ]
+    },
+    {
+     "state": "sit",
+     "look": "doctor",
+     "asset": "char-doctor",
+     "play": "still",
+     "scale": "large",
+     "travels": false,
+     "feet": [
+      128,
+      286
+     ]
+    },
+    {
+     "state": "sit",
+     "look": "king",
+     "asset": "char-king",
+     "play": "still",
+     "scale": "large",
+     "travels": false,
+     "feet": [
+      131,
+      286
+     ]
+    },
+    {
+     "state": "sit",
+     "look": "discgolfer",
+     "asset": "char-discgolfer",
+     "play": "still",
+     "scale": "large",
+     "travels": false
+    },
+    {
+     "state": "sit",
+     "look": "santa",
+     "asset": "char-santa",
+     "play": "still",
+     "scale": "large",
+     "travels": false,
+     "feet": [
+      129,
+      286
+     ]
+    },
+    {
+     "state": "sit",
+     "look": "birthday",
+     "asset": "char-birthday",
+     "play": "still",
+     "scale": "large",
+     "travels": false,
+     "feet": [
+      128,
+      286
+     ]
+    },
+    {
+     "state": "face",
+     "look": "plain",
+     "asset": "face-normal",
+     "play": "still",
+     "scale": "large",
+     "travels": false,
+     "feet": [
+      129,
+      286
+     ]
+    },
+    {
+     "state": "face",
+     "look": "happy",
+     "asset": "face-happy",
+     "play": "still",
+     "scale": "large",
+     "travels": false,
+     "feet": [
+      130,
+      286
+     ]
+    },
+    {
+     "state": "face",
+     "look": "wink",
+     "asset": "face-wink",
+     "play": "still",
+     "scale": "large",
+     "travels": false,
+     "feet": [
+      130,
+      286
+     ]
+    },
+    {
+     "state": "face",
+     "look": "sleepy",
+     "asset": "face-sleepy",
+     "play": "still",
+     "scale": "large",
+     "travels": false,
+     "feet": [
+      139,
+      286
+     ]
+    },
+    {
+     "state": "face",
+     "look": "surprised",
+     "asset": "face-surprised",
+     "play": "still",
+     "scale": "large",
+     "travels": false,
+     "feet": [
+      129,
+      286
+     ]
+    },
+    {
+     "state": "face",
+     "look": "grumpy",
+     "asset": "face-grumpy",
+     "play": "still",
+     "scale": "large",
+     "travels": false,
+     "feet": [
+      129,
+      286
+     ]
+    },
+    {
+     "state": "face",
+     "look": "tongue",
+     "asset": "face-tongue",
+     "play": "still",
+     "scale": "large",
+     "travels": false,
+     "feet": [
+      129,
+      286
+     ]
+    },
+    {
+     "state": "face",
+     "look": "heart",
+     "asset": "face-heart",
+     "play": "still",
+     "scale": "large",
+     "travels": false,
+     "feet": [
+      128,
+      286
+     ]
+    },
+    {
+     "state": "sit",
+     "look": "elf",
+     "asset": "char-elf",
+     "play": "still",
+     "scale": "large",
+     "travels": false,
+     "feet": [
+      109,
+      287
+     ]
+    },
+    {
+     "state": "sit",
+     "look": "reindeer",
+     "asset": "char-reindeer",
+     "play": "still",
+     "scale": "large",
+     "travels": false,
+     "feet": [
+      130,
+      286
+     ]
+    },
+    {
+     "state": "sit",
+     "look": "winter",
+     "asset": "char-winter",
+     "play": "still",
+     "scale": "large",
+     "travels": false,
+     "feet": [
+      108,
+      287
+     ]
+    },
+    {
+     "state": "sit",
+     "look": "newyear",
+     "asset": "char-newyear",
+     "play": "still",
+     "scale": "large",
+     "travels": false,
+     "feet": [
+      108,
+      287
+     ]
+    },
+    {
+     "state": "walk",
+     "look": "plain",
+     "sheet": "orange-walk",
+     "play": "loop",
+     "scale": "small",
+     "faces": "right",
+     "travels": true,
+     "feet": [
+      92,
+      95
+     ]
+    },
+    {
+     "state": "run",
+     "look": "plain",
+     "sheet": "orange-run",
+     "play": "loop",
+     "scale": "small",
+     "faces": "right",
+     "travels": true,
+     "feet": [
+      102,
+      95
+     ]
+    },
+    {
+     "state": "cast",
+     "look": "plain",
+     "sheet": "fisher-cast",
+     "play": "loop",
+     "scale": "small",
+     "faces": "right",
+     "travels": false
+    },
+    {
+     "state": "fish",
+     "look": "plain",
+     "sheet": "fisher-idle",
+     "play": "loop",
+     "scale": "small",
+     "faces": "right",
+     "travels": false
+    },
+    {
+     "state": "march",
+     "look": "plain",
+     "sheet": "orange-march",
+     "play": "loop",
+     "scale": "small",
+     "faces": "right",
+     "travels": true,
+     "feet": [
+      39,
+      95
+     ]
+    },
+    {
+     "state": "look-up",
+     "look": "plain",
+     "sheet": "orange-look-up",
+     "play": "loop",
+     "scale": "small",
+     "faces": "right",
+     "travels": false,
+     "feet": [
+      78,
+      103
+     ]
+    },
+    {
+     "state": "lift",
+     "look": "plain",
+     "sheet": "orange-lift",
+     "play": "once",
+     "scale": "small",
+     "faces": "right",
+     "travels": false,
+     "feet": [
+      85,
+      203
+     ]
+    }
+   ]
+  },
+  {
+   "id": "frog",
+   "name": "Frog",
+   "alt": "A frog that marches with a flag.",
+   "clips": [
+    {
+     "state": "walk",
+     "look": "plain",
+     "sheet": "parade-frog",
+     "play": "loop",
+     "scale": "small",
+     "faces": "right",
+     "travels": true,
+     "feet": [
+      24,
+      95
+     ]
+    }
+   ]
+  },
+  {
+   "id": "robot",
+   "name": "Robot",
+   "alt": "A little robot.",
+   "clips": [
+    {
+     "state": "walk",
+     "look": "plain",
+     "sheet": "parade-robot",
+     "play": "loop",
+     "scale": "small",
+     "faces": "right",
+     "travels": true,
+     "feet": [
+      24,
+      95
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mushroom",
+   "name": "Mushroom",
+   "alt": "A mushroom that marches.",
+   "clips": [
+    {
+     "state": "walk",
+     "look": "plain",
+     "sheet": "parade-mushroom",
+     "play": "loop",
+     "scale": "small",
+     "faces": "right",
+     "travels": true,
+     "feet": [
+      23,
+      95
+     ]
+    }
+   ]
+  },
+  {
+   "id": "penguin",
+   "name": "Penguin",
+   "alt": "A penguin that waddles.",
+   "clips": [
+    {
+     "state": "walk",
+     "look": "plain",
+     "sheet": "parade-penguin",
+     "play": "loop",
+     "scale": "small",
+     "faces": "right",
+     "travels": true,
+     "feet": [
+      33,
+      95
+     ]
+    }
+   ]
+  },
+  {
+   "id": "snail",
+   "name": "Snail",
+   "alt": "A snail in a top hat.",
+   "clips": [
+    {
+     "state": "walk",
+     "look": "plain",
+     "sheet": "parade-snail",
+     "play": "loop",
+     "scale": "small",
+     "faces": "right",
+     "travels": true,
+     "feet": [
+      24,
+      95
+     ]
+    }
+   ]
+  }
+ ],
+ "props": [
+  {
+   "id": "yarn",
+   "name": "Yarn",
+   "alt": "A ball of yarn.",
+   "clips": [
+    {
+     "state": "roll",
+     "look": "plain",
+     "sheet": "yarn-roll",
+     "play": "loop",
+     "scale": "small",
+     "travels": true
+    }
+   ]
+  },
+  {
+   "id": "saucer",
+   "name": "Flying saucer",
+   "alt": "A flying saucer.",
+   "clips": [
+    {
+     "state": "hover",
+     "look": "plain",
+     "sheet": "saucer",
+     "play": "loop",
+     "scale": "small",
+     "travels": false
+    },
+    {
+     "state": "beam",
+     "look": "plain",
+     "sheet": "saucer-beam",
+     "play": "once",
+     "scale": "small",
+     "travels": false
+    }
+   ]
+  },
+  {
+   "id": "beam",
+   "name": "Beam of light",
+   "alt": "A pale yellow beam of light from the flying saucer.",
+   "clips": [
+    {
+     "state": "shine",
+     "look": "plain",
+     "sheet": "saucer-beam-only",
+     "play": "once",
+     "scale": "small",
+     "travels": false
+    }
+   ]
+  },
+  {
+   "id": "fish",
+   "name": "Fish",
+   "alt": "A fish that leaps out of the water.",
+   "clips": [
+    {
+     "state": "jump",
+     "look": "plain",
+     "sheet": "fish-jump",
+     "play": "once",
+     "scale": "small",
+     "travels": false
+    },
+    {
+     "state": "leap",
+     "look": "plain",
+     "sheet": "fish-leap",
+     "play": "once",
+     "scale": "small",
+     "travels": false
+    }
+   ]
+  },
+  {
+   "id": "tree",
+   "name": "Christmas tree",
+   "alt": "A Christmas tree, drawn as one scene with Orange the cat beside it.",
+   "clips": [
+    {
+     "state": "rise",
+     "look": "plain",
+     "sheet": "xmas-tree-rise",
+     "play": "once",
+     "scale": "small",
+     "travels": false
+    },
+    {
+     "state": "topple",
+     "look": "plain",
+     "sheet": "xmas-tree-topple",
+     "play": "once",
+     "scale": "small",
+     "travels": false
+    },
+    {
+     "state": "sink",
+     "look": "plain",
+     "sheet": "xmas-tree-sink",
+     "play": "once",
+     "scale": "small",
+     "travels": false
+    }
+   ]
+  },
+  {
+   "id": "fireplace",
+   "name": "Fireplace",
+   "alt": "A brick fireplace with three stockings, drawn as one scene with Orange the cat asleep beside it.",
+   "clips": [
+    {
+     "state": "rise",
+     "look": "plain",
+     "sheet": "xmas-fireside-rise",
+     "play": "once",
+     "scale": "small",
+     "travels": false,
+     "then": "glow"
+    },
+    {
+     "state": "glow",
+     "look": "plain",
+     "sheet": "xmas-fireside",
+     "play": "loop",
+     "scale": "small",
+     "travels": false
+    },
+    {
+     "state": "sink",
+     "look": "plain",
+     "sheet": "xmas-fireside-sink",
+     "play": "once",
+     "scale": "small",
+     "travels": false
+    }
+   ]
+  },
+  {
+   "id": "menorah",
+   "name": "Menorah",
+   "alt": "A menorah, drawn as one scene with Orange the cat beside it.",
+   "clips": [
+    {
+     "state": "rise",
+     "look": "plain",
+     "sheet": "menorah-rise",
+     "play": "once",
+     "scale": "small",
+     "travels": false
+    },
+    {
+     "state": "light",
+     "look": "plain",
+     "sheet": "menorah-light",
+     "play": "once",
+     "scale": "small",
+     "travels": false,
+     "then": "glow"
+    },
+    {
+     "state": "glow",
+     "look": "plain",
+     "sheet": "menorah-glow",
+     "play": "loop",
+     "scale": "small",
+     "travels": false
+    },
+    {
+     "state": "sink",
+     "look": "plain",
+     "sheet": "menorah-sink",
+     "play": "once",
+     "scale": "small",
+     "travels": false
+    },
+    {
+     "state": "rise",
+     "look": "thanks",
+     "sheet": "menorah-thanks-rise",
+     "play": "once",
+     "scale": "small",
+     "travels": false
+    },
+    {
+     "state": "light",
+     "look": "thanks",
+     "sheet": "menorah-thanks-light",
+     "play": "once",
+     "scale": "small",
+     "travels": false,
+     "then": "glow"
+    },
+    {
+     "state": "glow",
+     "look": "thanks",
+     "sheet": "menorah-thanks-glow",
+     "play": "loop",
+     "scale": "small",
+     "travels": false
+    },
+    {
+     "state": "sink",
+     "look": "thanks",
+     "sheet": "menorah-thanks-sink",
+     "play": "once",
+     "scale": "small",
+     "travels": false
+    }
+   ]
+  }
+ ],
+ "cast": {
+  "assets": {
+   "hex-sit-crown": [
+    "orange"
+   ],
+   "hex-stand-shades": [
+    "orange"
+   ],
+   "hex-wave-party": [
+    "orange"
+   ],
+   "hex-cheer-headband": [
+    "orange"
+   ],
+   "hex-loaf-mug": [
+    "orange"
+   ],
+   "hex-sleep-space": [
+    "orange"
+   ],
+   "hex-peek-dots": [
+    "orange"
+   ],
+   "hex-run-burst": [
+    "orange"
+   ],
+   "hex-face-happy-disco": [
+    "orange"
+   ],
+   "hex-face-wink-specs": [
+    "orange"
+   ],
+   "hex-face-grumpy-kraft": [
+    "orange"
+   ],
+   "hex-face-heart-sky": [
+    "orange"
+   ],
+   "hex-char-astronaut": [
+    "orange"
+   ],
+   "hex-char-wizard": [
+    "orange"
+   ],
+   "hex-char-hacker": [
+    "orange"
+   ],
+   "hex-char-chef": [
+    "orange"
+   ],
+   "hex-char-pointguard": [
+    "orange"
+   ],
+   "hex-char-king": [
+    "orange"
+   ],
+   "hex-char-discgolfer": [
+    "orange"
+   ],
+   "hex-char-santa": [
+    "orange"
+   ],
+   "hex-holiday-elf": [
+    "orange"
+   ],
+   "hex-holiday-reindeer": [
+    "orange"
+   ],
+   "hex-holiday-winter": [
+    "orange"
+   ],
+   "hex-holiday-newyear": [
+    "orange"
+   ],
+   "hex-holiday-santa-night": [
+    "orange"
+   ],
+   "hex-plain-sit": [
+    "orange"
+   ],
+   "header-holidays": [
+    "orange"
+   ],
+   "header-sudo-meow": [
+    "orange"
+   ],
+   "header-to-the-stars": [
+    "orange"
+   ],
+   "header-ship-it": [
+    "orange"
+   ],
+   "header-night-owls": [
+    "orange"
+   ],
+   "header-touch-grass": [
+    "orange"
+   ],
+   "header-small-step": [
+    "orange"
+   ],
+   "header-thank-you": [
+    "orange"
+   ],
+   "header-works-on-mine": [
+    "orange"
+   ],
+   "header-good-night": [
+    "orange"
+   ],
+   "header-merry-bright": [
+    "orange"
+   ],
+   "header-new-year": [
+    "orange"
+   ],
+   "header-cozy-winter": [
+    "orange"
+   ],
+   "gif-hacker-small": [
+    "orange"
+   ],
+   "gif-high-five-once": [
+    "orange"
+   ],
+   "gif-tree-small": [
+    "orange"
+   ],
+   "gif-fireside-small": [
+    "orange"
+   ],
+   "gif-menorah-small": [
+    "orange"
+   ],
+   "gif-fireside": [
+    "orange"
+   ],
+   "gif-hacker": [
+    "orange"
+   ],
+   "gif-menorah-thanks": [
+    "orange"
+   ],
+   "gif-menorah": [
+    "orange"
+   ],
+   "gif-nap": [
+    "orange"
+   ],
+   "gif-pounce": [
+    "orange"
+   ],
+   "gif-tree": [
+    "orange"
+   ],
+   "gif-walk": [
+    "orange"
+   ]
+  },
+  "skits": {
+   "cat-yarn": [
+    "orange"
+   ],
+   "parade": [
+    "orange",
+    "frog",
+    "robot",
+    "mushroom",
+    "penguin",
+    "snail"
+   ],
+   "saucer": [
+    "orange"
+   ],
+   "fishing": [
+    "orange"
+   ],
+   "xmas-tree": [
+    "orange"
+   ],
+   "xmas-fireside": [
+    "orange"
+   ],
+   "menorah": [
+    "orange"
+   ],
+   "menorah-thanks": [
+    "orange"
+   ]
+  },
+  "sheets": {
+   "saucer-beam": [
+    "orange"
+   ],
+   "xmas-tree-rise": [
+    "orange"
+   ],
+   "xmas-tree-topple": [
+    "orange"
+   ],
+   "xmas-tree-sink": [
+    "orange"
+   ],
+   "xmas-fireside-rise": [
+    "orange"
+   ],
+   "xmas-fireside": [
+    "orange"
+   ],
+   "xmas-fireside-sink": [
+    "orange"
+   ],
+   "menorah-rise": [
+    "orange"
+   ],
+   "menorah-light": [
+    "orange"
+   ],
+   "menorah-glow": [
+    "orange"
+   ],
+   "menorah-sink": [
+    "orange"
+   ],
+   "menorah-thanks-rise": [
+    "orange"
+   ],
+   "menorah-thanks-light": [
+    "orange"
+   ],
+   "menorah-thanks-glow": [
+    "orange"
+   ],
+   "menorah-thanks-sink": [
+    "orange"
+   ]
+  }
+ },
+ "unclassified": []
+}
