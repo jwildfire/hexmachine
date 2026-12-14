@@ -1240,6 +1240,25 @@
    "on": "any"
   },
   {
+   "id": "hex-plain-sit",
+   "type": "hex",
+   "name": "Plain Orange",
+   "alt": "Orange sitting, on a plain hex.",
+   "public": true,
+   "file": "stickers/plain-sit.png",
+   "width": 256,
+   "height": 290,
+   "bytes": 54595,
+   "sha256": "714897dc8c35001eee111294d375a37c1ba8250b6f2d89ed52841751101e0bea",
+   "added": "2026-12-13",
+   "tags": [
+    "hex",
+    "plain",
+    "sit"
+   ],
+   "on": "any"
+  },
+  {
    "id": "header-holidays",
    "type": "header",
    "name": "Happy holidays",

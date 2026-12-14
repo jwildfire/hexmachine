@@ -26,7 +26,7 @@
     pface: [["normal", "Normal"], ["happy", "Happy"], ["wink", "Wink"], ["sleepy", "Sleepy"], ["surprised", "Surprised"], ["grumpy", "Grumpy"], ["tongue", "Tongue out"], ["heart", "Heart eyes"]],
     bg: [["kraft", "Kraft orange"], ["matrix", "Code rain"], ["burst", "Sunburst"], ["disco", "Disco hexes"],
          ["space", "Deep space"], ["sky", "Carolina sky"], ["blueprint", "Blueprint"], ["rainbow", "Rainbow"],
-         ["confetti", "Confetti"], ["dots", "Comic dots"], ["court", "Hardwood"], ["grass", "Disc golf"]],
+         ["confetti", "Confetti"], ["dots", "Comic dots"], ["court", "Hardwood"], ["grass", "Disc golf"], ["plain", "Plain cream"]],
     hat: [["none", "None"], ["antenna", "Bot antenna"], ["party", "Party hat"], ["crown", "Crown"], ["cap", "Flat cap"],
           ["wizard", "Wizard hat"], ["halo", "Halo"], ["chef", "Chef hat"], ["headband", "Headband"]],
     eyes: [["none", "None"], ["shades", "Shades"], ["monocle", "Monocle"], ["specs", "Round specs"], ["visor", "Laser visor"], ["hearts", "Heart eyes"]],
@@ -83,6 +83,7 @@
 
   // ---------- backgrounds ----------
   var BG = {
+    plain: function (c) { c.fillStyle = "#fbeed9"; c.fillRect(0, 0, W, H); },
     kraft: function (c, r) {
       c.fillStyle = "#d98a2b"; c.fillRect(0, 0, W, H);
       for (var i = 0; i < 900; i++) { c.fillStyle = r() < .5 ? "rgba(255,225,170,.10)" : "rgba(120,60,10,.10)"; c.fillRect(r() * W, r() * H, 1 + r() * 26, 1.5); }
