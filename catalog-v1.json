@@ -4,7 +4,7 @@
  "name": "orange",
  "title": "Orange the cat",
  "home": "https://jwildfire.github.io/hexmachine/",
- "updated": "2026-12-13",
+ "updated": "2026-12-14",
  "credit": "Orange the cat, from the Hex Machine",
  "license": "MIT",
  "types": {
@@ -1518,10 +1518,10 @@
    "alt": "Orange in a hoodie, typing at an old computer.",
    "public": true,
    "file": "gifs/hacker-small.gif",
-   "width": 504,
+   "width": 163,
    "height": 135,
-   "bytes": 79418,
-   "sha256": "f1a51dfa7a6000f9f9261bafb35c157d8d660ad830ebb229ac03d5a100827c6b",
+   "bytes": 75902,
+   "sha256": "cbc052ef62930f77e585b586496fa99de6897c7d064d6052c6a31abbb8602c74",
    "frames": 8,
    "ms": 800,
    "loop": true,
@@ -1535,16 +1535,17 @@
    "id": "gif-high-five-once",
    "type": "footer",
    "name": "High five, once",
-   "alt": "Orange at an old computer gives a high five, one time.",
+   "alt": "A second orange cat walks up to Orange at his old computer and the two share a high five, one time.",
    "public": true,
    "file": "gifs/high-five-once.gif",
    "width": 504,
    "height": 135,
-   "bytes": 955731,
-   "sha256": "cd2aa0b0b2445accedcdc5428bcf2e00e0608ee612301bdd4cc3cb99cd8a3ef1",
-   "frames": 76,
-   "ms": 11030,
+   "bytes": 389970,
+   "sha256": "d84a1d6909fee785f2b9d17903a76b4c0a2141038400c61c7339282414b837dc",
+   "frames": 28,
+   "ms": 5510,
    "loop": false,
+   "still": "gifs/high-five-once-still.png",
    "added": "2026-12-13",
    "tags": [
     "footer",
@@ -1561,8 +1562,8 @@
    "file": "gifs/tree-small.gif",
    "width": 210,
    "height": 135,
-   "bytes": 73730,
-   "sha256": "a816d6358b6117723560a40b265d4ecb755752bdb8884427f20ed35166a283ab",
+   "bytes": 76223,
+   "sha256": "eec225b6b36ed6ce553759bb488c5d9f6a78b282fcf12faad13c79d8dac6db30",
    "frames": 9,
    "ms": 7630,
    "loop": true,
@@ -1583,8 +1584,8 @@
    "file": "gifs/fireside-small.gif",
    "width": 265,
    "height": 135,
-   "bytes": 149687,
-   "sha256": "bbec7c0f177e77af0d1b2abe8a71c7ca4a3b250d9cfb33b94366d931aa136edc",
+   "bytes": 131495,
+   "sha256": "d42107ea4efc2ff3a573679e026d72ef80d9dba33f56ab04ddbf626e5e2c2fd2",
    "frames": 8,
    "ms": 1130,
    "loop": true,
@@ -1605,8 +1606,8 @@
    "file": "gifs/menorah-small.gif",
    "width": 293,
    "height": 135,
-   "bytes": 174154,
-   "sha256": "052e2270cfa1f0aa3880526968567001fb5970f4aae412b60d4b8bdb81a360de",
+   "bytes": 158683,
+   "sha256": "c9ee89b9b1e1eeb8cc12dbf90b8d5332ce25ca0d4af08f777062d621e7aef37b",
    "frames": 12,
    "ms": 8550,
    "loop": true,
@@ -1635,9 +1636,20 @@
    "added": "2026-12-13",
    "tags": [
     "scene",
-    "holiday"
+    "holiday",
+    "christmas"
    ],
-   "on": "any"
+   "on": "any",
+   "dark": {
+    "file": "gifs/fireside-dark.gif",
+    "width": 672,
+    "height": 378,
+    "bytes": 589547,
+    "sha256": "3b56090d428377cd4a0feb0781c08f946334bc82b89c6d4d71bf38a7be0cadab",
+    "frames": 8,
+    "ms": 1130,
+    "loop": true
+   }
   },
   {
    "id": "gif-hacker",
@@ -1676,7 +1688,8 @@
    "added": "2026-12-13",
    "tags": [
     "scene",
-    "holiday"
+    "holiday",
+    "hanukkah"
    ],
    "on": "any"
   },
@@ -1689,15 +1702,16 @@
    "file": "gifs/menorah.gif",
    "width": 500,
    "height": 240,
-   "bytes": 352839,
-   "sha256": "0ba7cd9c9660e910fd0381cbf5e07a7bf51f4841e2915cf273e46441cb842c25",
+   "bytes": 316135,
+   "sha256": "3418f65c8128bcdd51d0c2679c33989154716a15453c17d40019508ffa71d693",
    "frames": 12,
    "ms": 8550,
    "loop": true,
    "added": "2026-12-13",
    "tags": [
     "scene",
-    "holiday"
+    "holiday",
+    "hanukkah"
    ],
    "on": "any"
   },
@@ -1710,8 +1724,8 @@
    "file": "gifs/nap.gif",
    "width": 281,
    "height": 165,
-   "bytes": 155189,
-   "sha256": "f68bc50b71ddb8039970145a75d4a65219e2439f19f3d9aad0c201c6266ca5f2",
+   "bytes": 149360,
+   "sha256": "ea9caf445f33e8f55fd502fee19adb10b77c6aa23cd965260077cc20be6e5a9f",
    "frames": 8,
    "ms": 4000,
    "loop": true,
@@ -1750,15 +1764,16 @@
    "file": "gifs/tree.gif",
    "width": 590,
    "height": 320,
-   "bytes": 276782,
-   "sha256": "41b19661dc258896bba8f746e656efd8fc4cb0f4c82eb546b7191262bd0a9c35",
+   "bytes": 270333,
+   "sha256": "58de6685a39d17c04df7fe1bcdc0ff049ffc768b577e26a85f1065d05ebee899",
    "frames": 9,
    "ms": 7630,
    "loop": true,
    "added": "2026-12-13",
    "tags": [
     "scene",
-    "holiday"
+    "holiday",
+    "christmas"
    ],
    "on": "any"
   },
@@ -1829,15 +1844,15 @@
    "name": "Rolling yarn",
    "alt": "A ball of yarn rolling along.",
    "file": "skits/yarn-roll.png",
-   "width": 360,
+   "width": 720,
    "height": 96,
    "cellWidth": 90,
    "cellHeight": 96,
-   "frames": 4,
-   "fps": 8,
+   "frames": 8,
+   "fps": 20,
    "loop": true,
-   "bytes": 11388,
-   "sha256": "ae83d5b6140618ef4b64567b5d452324d5d1861daf986efae2d7e88aedf2b648",
+   "bytes": 21798,
+   "sha256": "54c459f2ca06c8f4b0990ba4212543825dbd6ffbf304d37090e5be1ab55f97f7",
    "added": "2026-12-13",
    "tags": [
     "yarn",
@@ -1849,15 +1864,15 @@
    "name": "Parade frog",
    "alt": "A frog marching in a parade.",
    "file": "skits/parade-frog.png",
-   "width": 224,
+   "width": 324,
    "height": 96,
-   "cellWidth": 56,
+   "cellWidth": 54,
    "cellHeight": 96,
-   "frames": 4,
-   "fps": 6,
+   "frames": 6,
+   "fps": 8,
    "loop": true,
-   "bytes": 6768,
-   "sha256": "2905a6f5c7a6c122f46ad81b2bc4655a0129751adfdabe52d8c6487ae98f15e3",
+   "bytes": 7763,
+   "sha256": "6866f201a303b3fbdfadd0e03f5c4663c04340e9d8e7c7bc0a2f3db1b1aa0392",
    "added": "2026-12-13",
    "tags": [
     "parade"
@@ -1985,15 +2000,15 @@
    "name": "Orange casting",
    "alt": "Orange the cat casting a fishing line.",
    "file": "skits/fisher-cast.png",
-   "width": 408,
-   "height": 96,
-   "cellWidth": 102,
-   "cellHeight": 96,
+   "width": 880,
+   "height": 104,
+   "cellWidth": 220,
+   "cellHeight": 104,
    "frames": 4,
    "fps": 4,
    "loop": true,
-   "bytes": 6084,
-   "sha256": "cfe6c63e660830ff49879484ee9db3a001311d277dfab881d5b93fe602363574",
+   "bytes": 16297,
+   "sha256": "6b96fdb39c50f4a4edc948731061c7cc3394827ad8b22a4328203e404d873b2b",
    "added": "2026-12-13",
    "tags": [
     "orange",
@@ -2005,15 +2020,15 @@
    "name": "Orange fishing",
    "alt": "Orange the cat sitting with a fishing rod, waiting.",
    "file": "skits/fisher-idle.png",
-   "width": 408,
-   "height": 96,
-   "cellWidth": 102,
-   "cellHeight": 96,
+   "width": 880,
+   "height": 104,
+   "cellWidth": 220,
+   "cellHeight": 104,
    "frames": 4,
    "fps": 3,
    "loop": true,
-   "bytes": 5138,
-   "sha256": "de4438479eaa80b856a4d1aaac4e4ec72daaebdb478623964c456bc5ed67aed4",
+   "bytes": 12507,
+   "sha256": "b11a3d3eb4b34541371a6ff36c39363b55bcf33070013dbb8777efa13582ca10",
    "added": "2026-12-13",
    "tags": [
     "orange",
@@ -2039,6 +2054,412 @@
     "fishing",
     "plays-once"
    ]
+  },
+  {
+   "id": "orange-march",
+   "name": "Orange, drum major",
+   "alt": "Orange the cat marching upright in a red band jacket and a white hat, with a golden baton.",
+   "file": "skits/orange-march.png",
+   "width": 640,
+   "height": 96,
+   "cellWidth": 80,
+   "cellHeight": 96,
+   "frames": 8,
+   "fps": 8,
+   "loop": true,
+   "bytes": 19523,
+   "sha256": "928dbf3a4acf4bc153701c7cce63a07dfb592b5dff5a5508253d1e1aec49360b",
+   "added": "2026-12-14",
+   "tags": [
+    "orange",
+    "parade"
+   ]
+  },
+  {
+   "id": "orange-look-up",
+   "name": "Orange looking up",
+   "alt": "Orange the cat standing still and looking up at the sky.",
+   "file": "skits/orange-look-up.png",
+   "width": 1078,
+   "height": 104,
+   "cellWidth": 154,
+   "cellHeight": 104,
+   "frames": 7,
+   "fps": 5,
+   "loop": true,
+   "bytes": 10711,
+   "sha256": "42829d1e14170aabb2517f1a33bac666ce2f063781f7a2c823ddd2fe1c3d64b4",
+   "added": "2026-12-14",
+   "tags": [
+    "orange"
+   ]
+  },
+  {
+   "id": "orange-lift",
+   "name": "Orange lifted",
+   "alt": "Orange the cat, startled, floats up into the air and is gone.",
+   "file": "skits/orange-lift.png",
+   "width": 2028,
+   "height": 204,
+   "cellWidth": 156,
+   "cellHeight": 204,
+   "frames": 13,
+   "fps": 7,
+   "loop": false,
+   "bytes": 51005,
+   "sha256": "d71e29b002568120bb83eaa9301d63b4d748baf97efc870534b1df94e1cec21a",
+   "added": "2026-12-14",
+   "tags": [
+    "orange",
+    "space",
+    "plays-once"
+   ]
+  },
+  {
+   "id": "saucer-beam-only",
+   "name": "Beam of light",
+   "alt": "A pale yellow beam of light opens, shimmers and closes.",
+   "file": "skits/saucer-beam-only.png",
+   "width": 1860,
+   "height": 88,
+   "cellWidth": 124,
+   "cellHeight": 88,
+   "frames": 15,
+   "fps": 7,
+   "loop": false,
+   "bytes": 23008,
+   "sha256": "332988f0e53a98df699c7400bce22cd5f740db0123940a2335c88e974d28d896",
+   "added": "2026-12-14",
+   "tags": [
+    "saucer",
+    "space",
+    "plays-once"
+   ]
+  },
+  {
+   "id": "fish-leap",
+   "name": "Fish leap",
+   "alt": "A fish leaps out of the water in an arc and dives back in with a splash.",
+   "file": "skits/fish-leap.png",
+   "width": 1680,
+   "height": 132,
+   "cellWidth": 120,
+   "cellHeight": 132,
+   "frames": 14,
+   "fps": 9,
+   "loop": false,
+   "bytes": 9144,
+   "sha256": "dca0a2cff9b4bf43ba37429b65bbafb206b9420ca683855013a015bbe0a69991",
+   "added": "2026-12-14",
+   "tags": [
+    "fishing",
+    "plays-once"
+   ]
+  },
+  {
+   "id": "xmas-tree-rise",
+   "name": "By the Christmas tree, rising",
+   "alt": "Orange the cat by a Christmas tree, rising into view.",
+   "file": "skits/xmas-tree-rise.png",
+   "width": 1308,
+   "height": 132,
+   "cellWidth": 218,
+   "cellHeight": 132,
+   "frames": 6,
+   "fps": 12,
+   "loop": false,
+   "bytes": 12552,
+   "sha256": "1dece0a3fb2d3466c70eda5a578563308c7152ff7764405fb2b9d06c2a7dfa99",
+   "added": "2026-12-14",
+   "tags": [
+    "orange",
+    "holiday",
+    "christmas",
+    "plays-once"
+   ]
+  },
+  {
+   "id": "xmas-tree-topple",
+   "name": "The tree topples",
+   "alt": "Orange the cat tugs an ornament and the Christmas tree falls on top of him.",
+   "file": "skits/xmas-tree-topple.png",
+   "width": 1962,
+   "height": 132,
+   "cellWidth": 218,
+   "cellHeight": 132,
+   "frames": 9,
+   "fps": 5,
+   "loop": false,
+   "bytes": 48964,
+   "sha256": "14ccee7ce0531954fd4bf22e094b2cb8171dcb5f0da11e4d7070cb664081ea94",
+   "added": "2026-12-14",
+   "tags": [
+    "orange",
+    "holiday",
+    "christmas",
+    "plays-once"
+   ]
+  },
+  {
+   "id": "xmas-tree-sink",
+   "name": "By the Christmas tree, sinking",
+   "alt": "Orange the cat under the fallen Christmas tree, sinking out of view.",
+   "file": "skits/xmas-tree-sink.png",
+   "width": 1744,
+   "height": 132,
+   "cellWidth": 218,
+   "cellHeight": 132,
+   "frames": 8,
+   "fps": 8,
+   "loop": false,
+   "bytes": 18170,
+   "sha256": "858738985fed6f5eb7baa878b404578b98b9e54b2eb9d56a02ba9862b5b548e6",
+   "added": "2026-12-14",
+   "tags": [
+    "orange",
+    "holiday",
+    "christmas",
+    "plays-once"
+   ]
+  },
+  {
+   "id": "xmas-fireside-rise",
+   "name": "Fireside, rising",
+   "alt": "Orange the cat asleep by a brick fireplace with three stockings, rising into view.",
+   "file": "skits/xmas-fireside-rise.png",
+   "width": 1512,
+   "height": 112,
+   "cellWidth": 252,
+   "cellHeight": 112,
+   "frames": 6,
+   "fps": 12,
+   "loop": false,
+   "bytes": 22815,
+   "sha256": "46418684988769cc7e85f65748baf861fa4eac7889b01f8fc6747d3d2da8b4e3",
+   "added": "2026-12-14",
+   "tags": [
+    "orange",
+    "holiday",
+    "christmas",
+    "plays-once"
+   ]
+  },
+  {
+   "id": "xmas-fireside",
+   "name": "Fireside",
+   "alt": "Orange the cat asleep by a brick fireplace with three stockings while the fire flickers.",
+   "file": "skits/xmas-fireside.png",
+   "width": 2016,
+   "height": 112,
+   "cellWidth": 252,
+   "cellHeight": 112,
+   "frames": 8,
+   "fps": 7,
+   "loop": true,
+   "bytes": 46706,
+   "sha256": "a388aee5f88b1d5a71b7fe42e2011da40435f44b92f8f82c1ac2a2cea6799a60",
+   "added": "2026-12-14",
+   "tags": [
+    "orange",
+    "holiday",
+    "christmas"
+   ]
+  },
+  {
+   "id": "xmas-fireside-sink",
+   "name": "Fireside, sinking",
+   "alt": "Orange the cat asleep by a brick fireplace with three stockings, sinking out of view.",
+   "file": "skits/xmas-fireside-sink.png",
+   "width": 1260,
+   "height": 112,
+   "cellWidth": 252,
+   "cellHeight": 112,
+   "frames": 5,
+   "fps": 10,
+   "loop": false,
+   "bytes": 21343,
+   "sha256": "cd5444a2ebb26096960f8ac6eee2b2458f61b51733263ba113b368ec9e498e01",
+   "added": "2026-12-14",
+   "tags": [
+    "orange",
+    "holiday",
+    "christmas",
+    "plays-once"
+   ]
+  },
+  {
+   "id": "menorah-rise",
+   "name": "Menorah, rising",
+   "alt": "Orange the cat by a menorah, rising into view.",
+   "file": "skits/menorah-rise.png",
+   "width": 1248,
+   "height": 92,
+   "cellWidth": 208,
+   "cellHeight": 92,
+   "frames": 6,
+   "fps": 12,
+   "loop": false,
+   "bytes": 8053,
+   "sha256": "175618ef1499327d8edbef5a8f101934f302deee0f55a093d831a5b0226ba27f",
+   "added": "2026-12-14",
+   "tags": [
+    "orange",
+    "holiday",
+    "hanukkah",
+    "plays-once"
+   ]
+  },
+  {
+   "id": "menorah-light",
+   "name": "Menorah, lighting",
+   "alt": "Orange the cat lights the candles of a menorah.",
+   "file": "skits/menorah-light.png",
+   "width": 1248,
+   "height": 92,
+   "cellWidth": 208,
+   "cellHeight": 92,
+   "frames": 6,
+   "fps": 2,
+   "loop": false,
+   "bytes": 34488,
+   "sha256": "13ea8110eceb6511aff6af944ed39b1e11fac6c2eb9f61a3653e6513364d1359",
+   "added": "2026-12-14",
+   "tags": [
+    "orange",
+    "holiday",
+    "hanukkah",
+    "plays-once"
+   ]
+  },
+  {
+   "id": "menorah-glow",
+   "name": "Menorah, glowing",
+   "alt": "Orange the cat by a menorah, all its candles flickering.",
+   "file": "skits/menorah-glow.png",
+   "width": 416,
+   "height": 92,
+   "cellWidth": 208,
+   "cellHeight": 92,
+   "frames": 2,
+   "fps": 2,
+   "loop": true,
+   "bytes": 12329,
+   "sha256": "92b4b4e6a11daf6125ea62c23516607755c4eb69e3430aa45c79b861c68adbcf",
+   "added": "2026-12-14",
+   "tags": [
+    "orange",
+    "holiday",
+    "hanukkah"
+   ]
+  },
+  {
+   "id": "menorah-sink",
+   "name": "Menorah, sinking",
+   "alt": "Orange the cat by a menorah, sinking out of view.",
+   "file": "skits/menorah-sink.png",
+   "width": 1040,
+   "height": 92,
+   "cellWidth": 208,
+   "cellHeight": 92,
+   "frames": 5,
+   "fps": 10,
+   "loop": false,
+   "bytes": 7062,
+   "sha256": "30ea79c8bd71dc40b932b27b465baaf9453f2813c45c967c31feb8cc6b08f363",
+   "added": "2026-12-14",
+   "tags": [
+    "orange",
+    "holiday",
+    "hanukkah",
+    "plays-once"
+   ]
+  },
+  {
+   "id": "menorah-thanks-rise",
+   "name": "Menorah, with thanks, rising",
+   "alt": "Orange the cat by a menorah, under a pink neon sign that says thanks, rising into view.",
+   "file": "skits/menorah-thanks-rise.png",
+   "width": 1248,
+   "height": 128,
+   "cellWidth": 208,
+   "cellHeight": 128,
+   "frames": 6,
+   "fps": 12,
+   "loop": false,
+   "bytes": 15559,
+   "sha256": "bba22d1b3c0ccf66c7763c39057b89f6b4c47ef7cb0aabf0d4275fab97529753",
+   "added": "2026-12-14",
+   "tags": [
+    "orange",
+    "holiday",
+    "hanukkah",
+    "plays-once"
+   ]
+  },
+  {
+   "id": "menorah-thanks-light",
+   "name": "Menorah, with thanks, lighting",
+   "alt": "Orange the cat lights the candles of a menorah under a pink neon sign that says thanks.",
+   "file": "skits/menorah-thanks-light.png",
+   "width": 1040,
+   "height": 128,
+   "cellWidth": 208,
+   "cellHeight": 128,
+   "frames": 5,
+   "fps": 2,
+   "loop": false,
+   "bytes": 38287,
+   "sha256": "a07e33f3dafc573dc79321e81f6ac2810a9644ad3f50eb8a6a2ac23f2f352bcf",
+   "added": "2026-12-14",
+   "tags": [
+    "orange",
+    "holiday",
+    "hanukkah",
+    "plays-once"
+   ]
+  },
+  {
+   "id": "menorah-thanks-glow",
+   "name": "Menorah, with thanks, glowing",
+   "alt": "Orange the cat by a menorah, under a pink neon sign that says thanks, all its candles flickering.",
+   "file": "skits/menorah-thanks-glow.png",
+   "width": 416,
+   "height": 128,
+   "cellWidth": 208,
+   "cellHeight": 128,
+   "frames": 2,
+   "fps": 2,
+   "loop": true,
+   "bytes": 16525,
+   "sha256": "1742c88a41b5fcc7d4d5d93bd3833b25d1e7db8958c211cb21d912ba071272ec",
+   "added": "2026-12-14",
+   "tags": [
+    "orange",
+    "holiday",
+    "hanukkah"
+   ]
+  },
+  {
+   "id": "menorah-thanks-sink",
+   "name": "Menorah, with thanks, sinking",
+   "alt": "Orange the cat by a menorah, under a pink neon sign that says thanks, sinking out of view.",
+   "file": "skits/menorah-thanks-sink.png",
+   "width": 1040,
+   "height": 128,
+   "cellWidth": 208,
+   "cellHeight": 128,
+   "frames": 5,
+   "fps": 10,
+   "loop": false,
+   "bytes": 14436,
+   "sha256": "a0d89ebb3c765016cd7405ab93e61030982f750e203d5e43036127b66d60ff29",
+   "added": "2026-12-14",
+   "tags": [
+    "orange",
+    "holiday",
+    "hanukkah",
+    "plays-once"
+   ]
   }
  ],
  "skits": [
@@ -2062,9 +2483,9 @@
      "steps": [
       {
        "do": "move",
-       "from": -0.2,
-       "to": 1.2,
-       "ms": 7000
+       "from": -0.08,
+       "to": 1.08,
+       "ms": 5800
       }
      ]
     },
@@ -2085,26 +2506,38 @@
    "id": "parade",
    "format": 1,
    "name": "Parade",
-   "alt": "A frog leads a little parade: a robot, a mushroom, a penguin and a snail march behind it.",
+   "alt": "Orange the cat leads a little parade with a golden baton: a frog with a flag, a robot, a mushroom, a penguin and a snail march behind him.",
    "direction": "random",
-   "maxMs": 24000,
+   "maxMs": 32000,
    "tags": [
+    "orange",
     "parade"
    ],
    "actors": [
+    {
+     "id": "orange",
+     "sheet": "orange-march",
+     "height": 48,
+     "z": 6,
+     "steps": [
+      {
+       "do": "move",
+       "from": -0.05,
+       "to": 1.05,
+       "ms": 17000
+      }
+     ]
+    },
     {
      "id": "frog",
      "sheet": "parade-frog",
      "height": 48,
      "z": 5,
-     "steps": [
-      {
-       "do": "move",
-       "from": -0.2,
-       "to": 1.2,
-       "ms": 16000
-      }
-     ]
+     "follow": {
+      "actor": "orange",
+      "gap": 46
+     },
+     "steps": []
     },
     {
      "id": "robot",
@@ -2113,7 +2546,7 @@
      "z": 4,
      "follow": {
       "actor": "frog",
-      "gap": 44
+      "gap": 42
      },
      "steps": []
     },
@@ -2124,7 +2557,7 @@
      "z": 3,
      "follow": {
       "actor": "robot",
-      "gap": 44
+      "gap": 42
      },
      "steps": []
     },
@@ -2135,7 +2568,7 @@
      "z": 2,
      "follow": {
       "actor": "mushroom",
-      "gap": 44
+      "gap": 42
      },
      "steps": []
     },
@@ -2156,49 +2589,80 @@
    "id": "saucer",
    "format": 1,
    "name": "Flying saucer",
-   "alt": "A flying saucer flies in, stops, beams Orange the cat up, and flies off.",
+   "alt": "Orange the cat strolls in and looks up. A flying saucer stops over him, lifts him up in its beam and flies off.",
    "direction": "random",
-   "maxMs": 9000,
+   "maxMs": 12000,
    "tags": [
+    "orange",
     "saucer",
     "space"
    ],
    "actors": [
     {
-     "id": "saucer",
-     "sheet": "saucer",
-     "height": 48,
-     "lift": 54,
+     "id": "cat",
+     "sheet": "orange-walk",
+     "height": 36,
      "z": 1,
      "steps": [
       {
        "do": "move",
-       "from": -0.2,
-       "to": 0.5,
-       "ms": 2500
+       "from": -0.08,
+       "to": 0.4,
+       "ms": 4600
+      },
+      {
+       "do": "sheet",
+       "sheet": "orange-look-up"
       },
       {
        "do": "hold",
-       "ms": 2000
+       "ms": 1500
+      },
+      {
+       "do": "sheet",
+       "sheet": "orange-lift"
+      },
+      {
+       "do": "once"
+      }
+     ]
+    },
+    {
+     "id": "saucer",
+     "sheet": "saucer",
+     "height": 40,
+     "lift": 38,
+     "z": 2,
+     "delay": 3200,
+     "steps": [
+      {
+       "do": "move",
+       "from": -0.15,
+       "to": 0.4,
+       "ms": 1800
+      },
+      {
+       "do": "hold",
+       "ms": 3300
       },
       {
        "do": "move",
-       "from": 0.5,
-       "to": 1.2,
-       "ms": 2500
+       "from": 0.4,
+       "to": 1.15,
+       "ms": 1700
       }
      ]
     },
     {
      "id": "beam",
-     "sheet": "saucer-beam",
-     "height": 102,
-     "z": 2,
+     "sheet": "saucer-beam-only",
+     "height": 44,
+     "z": 0,
      "attach": {
       "actor": "saucer",
       "dx": 0,
-      "dy": -54,
-      "ms": 2700
+      "dy": -38,
+      "ms": 2500
      },
      "steps": [
       {
@@ -2212,9 +2676,9 @@
    "id": "fishing",
    "format": 1,
    "name": "Gone fishing",
-   "alt": "Orange the cat casts a fishing line and waits; a fish jumps out of the water near the line.",
+   "alt": "Orange the cat trots in, casts a fishing line and waits. A fish jumps right past the float, and he trots off again.",
    "direction": "random",
-   "maxMs": 8000,
+   "maxMs": 16000,
    "tags": [
     "orange",
     "fishing"
@@ -2222,11 +2686,20 @@
    "actors": [
     {
      "id": "fisher",
-     "sheet": "fisher-cast",
-     "height": 48,
-     "x": 0.35,
+     "sheet": "orange-run",
+     "height": 36,
      "z": 1,
      "steps": [
+      {
+       "do": "move",
+       "from": -0.08,
+       "to": 0.35,
+       "ms": 2600
+      },
+      {
+       "do": "sheet",
+       "sheet": "fisher-cast"
+      },
       {
        "do": "once"
       },
@@ -2236,24 +2709,227 @@
       },
       {
        "do": "hold",
-       "ms": 5000
+       "ms": 6000
+      },
+      {
+       "do": "sheet",
+       "sheet": "orange-run"
+      },
+      {
+       "do": "move",
+       "from": 0.35,
+       "to": 1.08,
+       "ms": 4200
       }
      ]
     },
     {
      "id": "fish",
-     "sheet": "fish-jump",
-     "height": 56,
+     "sheet": "fish-leap",
+     "height": 47,
      "z": 2,
      "attach": {
       "actor": "fisher",
-      "dx": 40,
+      "dx": 27,
       "dy": 0,
-      "ms": 2000
+      "ms": 5600
      },
      "steps": [
       {
        "do": "once"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "xmas-tree",
+   "format": 1,
+   "name": "By the Christmas tree",
+   "alt": "Orange the cat sits by a Christmas tree, tugs one ornament, and ends up under the tree.",
+   "direction": "random",
+   "maxMs": 10000,
+   "tags": [
+    "orange",
+    "holiday",
+    "christmas"
+   ],
+   "actors": [
+    {
+     "id": "scene",
+     "sheet": "xmas-tree-rise",
+     "height": 88,
+     "x": 0.35,
+     "z": 1,
+     "steps": [
+      {
+       "do": "hold",
+       "ms": 1400
+      },
+      {
+       "do": "sheet",
+       "sheet": "xmas-tree-topple"
+      },
+      {
+       "do": "hold",
+       "ms": 3800
+      },
+      {
+       "do": "sheet",
+       "sheet": "xmas-tree-sink"
+      },
+      {
+       "do": "hold",
+       "ms": 1000
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "xmas-fireside",
+   "format": 1,
+   "name": "Fireside",
+   "alt": "Orange the cat sleeps by a brick fireplace with a garland and three stockings while the fire flickers.",
+   "direction": "random",
+   "maxMs": 10000,
+   "tags": [
+    "orange",
+    "holiday",
+    "christmas"
+   ],
+   "actors": [
+    {
+     "id": "scene",
+     "sheet": "xmas-fireside-rise",
+     "height": 76,
+     "x": 0.6,
+     "z": 1,
+     "steps": [
+      {
+       "do": "hold",
+       "ms": 900
+      },
+      {
+       "do": "sheet",
+       "sheet": "xmas-fireside"
+      },
+      {
+       "do": "hold",
+       "ms": 5700
+      },
+      {
+       "do": "sheet",
+       "sheet": "xmas-fireside-sink"
+      },
+      {
+       "do": "hold",
+       "ms": 500
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "menorah",
+   "format": 1,
+   "name": "Lighting the menorah",
+   "alt": "Orange the cat lights the candles of a menorah and sits back to watch them.",
+   "direction": "ltr",
+   "maxMs": 10000,
+   "tags": [
+    "orange",
+    "holiday",
+    "hanukkah"
+   ],
+   "actors": [
+    {
+     "id": "scene",
+     "sheet": "menorah-rise",
+     "height": 62,
+     "x": 0.4,
+     "z": 1,
+     "steps": [
+      {
+       "do": "hold",
+       "ms": 1300
+      },
+      {
+       "do": "sheet",
+       "sheet": "menorah-light"
+      },
+      {
+       "do": "hold",
+       "ms": 3000
+      },
+      {
+       "do": "sheet",
+       "sheet": "menorah-glow"
+      },
+      {
+       "do": "hold",
+       "ms": 3000
+      },
+      {
+       "do": "sheet",
+       "sheet": "menorah-sink"
+      },
+      {
+       "do": "hold",
+       "ms": 500
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "menorah-thanks",
+   "format": 1,
+   "name": "Menorah, with thanks",
+   "alt": "Orange the cat lights the candles of a menorah under a pink neon sign that says thanks.",
+   "direction": "ltr",
+   "maxMs": 10000,
+   "tags": [
+    "orange",
+    "holiday",
+    "hanukkah",
+    "thanks"
+   ],
+   "actors": [
+    {
+     "id": "scene",
+     "sheet": "menorah-thanks-rise",
+     "height": 86,
+     "x": 0.55,
+     "z": 1,
+     "steps": [
+      {
+       "do": "hold",
+       "ms": 1300
+      },
+      {
+       "do": "sheet",
+       "sheet": "menorah-thanks-light"
+      },
+      {
+       "do": "hold",
+       "ms": 2500
+      },
+      {
+       "do": "sheet",
+       "sheet": "menorah-thanks-glow"
+      },
+      {
+       "do": "hold",
+       "ms": 3500
+      },
+      {
+       "do": "sheet",
+       "sheet": "menorah-thanks-sink"
+      },
+      {
+       "do": "hold",
+       "ms": 500
       }
      ]
     }
