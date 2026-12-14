@@ -1259,6 +1259,25 @@
    "on": "any"
   },
   {
+   "id": "hex-plain-rainbow",
+   "type": "hex",
+   "name": "Plain rainbow",
+   "alt": "A plain rainbow hex.",
+   "public": true,
+   "file": "stickers/plain-rainbow.png",
+   "width": 256,
+   "height": 290,
+   "bytes": 29298,
+   "sha256": "af4d0f69e1420430fabc4930d1de831e59fdc388a8e03dd856b25557232d0c59",
+   "added": "2026-12-13",
+   "tags": [
+    "hex",
+    "plain",
+    "rainbow"
+   ],
+   "on": "any"
+  },
+  {
    "id": "header-holidays",
    "type": "header",
    "name": "Happy holidays",

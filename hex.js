@@ -569,8 +569,8 @@
     var hop = (a.hop || 0) * 9, sway = (a.sway || 0) * 10;
     var ox = CX - 150 * FIG_K + sway, floor = (FIG_DY[frame] === undefined ? -22 : FIG_DY[frame]), oy = floor - hop;
     var pose = f.pose || "sit", sw = SHADOW[pose];
-    if (!bare && sw) { g.save(); g.fillStyle = "rgba(0,0,0,.2)"; g.beginPath(); g.ellipse(CX + sway, floor + 287 * FIG_K - 4, sw - hop * .6, 16 - hop * .1, 0, 0, 7); g.fill(); g.restore(); }
-    var im = SPR[f.file];
+    if (!bare && sw && !st.nofig) { g.save(); g.fillStyle = "rgba(0,0,0,.2)"; g.beginPath(); g.ellipse(CX + sway, floor + 287 * FIG_K - 4, sw - hop * .6, 16 - hop * .1, 0, 0, 7); g.fill(); g.restore(); }
+    var im = st.nofig ? null : SPR[f.file];    // nofig: a recipe key with no builder row, for pictures without the cat
     if (im) { g.save(); g.imageSmoothingEnabled = false; g.drawImage(im, ox, oy, 300 * FIG_K, 330 * FIG_K); g.restore(); }
     var A = im && f.at && FA[f.at];
     if (A) {
