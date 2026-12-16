@@ -1,0 +1,180 @@
+{
+ "format": "hexmachine-backgrounds",
+ "version": 1,
+ "name": "example",
+ "title": "Example backgrounds",
+ "home": "https://example.org/hexmachine/",
+ "updated": "2026-12-15",
+ "credit": "Made-up test data",
+ "license": "MIT",
+ "engines": [
+  "quilt",
+  "fall",
+  "spin"
+ ],
+ "pictures": [
+  {
+   "id": "test-snow-tile",
+   "name": "Test snow tile",
+   "alt": "A made-up repeating tile of small snowflakes.",
+   "fit": "tile",
+   "light": {
+    "file": "backgrounds/test-snow-light.png",
+    "width": 128,
+    "height": 128,
+    "bytes": 2048,
+    "sha256": "1111111111111111111111111111111111111111111111111111111111111111"
+   },
+   "dark": {
+    "file": "backgrounds/test-snow-dark.png",
+    "width": 128,
+    "height": 128,
+    "bytes": 2100,
+    "sha256": "2222222222222222222222222222222222222222222222222222222222222222"
+   },
+   "drift": {
+    "x": 4,
+    "y": 12
+   },
+   "layer": {
+    "light": {
+     "file": "backgrounds/test-snow-near-light.png",
+     "width": 256,
+     "height": 256,
+     "bytes": 3000,
+     "sha256": "3333333333333333333333333333333333333333333333333333333333333333"
+    },
+    "dark": {
+     "file": "backgrounds/test-snow-near-dark.png",
+     "width": 256,
+     "height": 256,
+     "bytes": 3100,
+     "sha256": "4444444444444444444444444444444444444444444444444444444444444444"
+    },
+    "drift": {
+     "x": 8,
+     "y": 30
+    }
+   },
+   "tags": [
+    "winter",
+    "snow"
+   ],
+   "months": [
+    1,
+    2,
+    12
+   ],
+   "added": "2026-12-15"
+  },
+  {
+   "id": "test-hills",
+   "name": "Test hills",
+   "alt": "A made-up wide scene of rolling hills under a plain sky.",
+   "fit": "cover",
+   "light": {
+    "file": "backgrounds/test-hills-light.png",
+    "width": 1280,
+    "height": 720,
+    "bytes": 40000,
+    "sha256": "5555555555555555555555555555555555555555555555555555555555555555"
+   },
+   "dark": {
+    "file": "backgrounds/test-hills-dark.png",
+    "width": 1280,
+    "height": 720,
+    "bytes": 38000,
+    "sha256": "6666666666666666666666666666666666666666666666666666666666666666"
+   },
+   "tags": [],
+   "added": "2026-12-15"
+  }
+ ],
+ "recipes": [
+  {
+   "id": "test-quilt",
+   "name": "Test quilt",
+   "alt": "A made-up quilt of two-color squares.",
+   "engine": "quilt",
+   "light": {
+    "colors": [
+     "#ffffff",
+     "#cc0000",
+     "#00aa00"
+    ]
+   },
+   "dark": {
+    "colors": [
+     "#000000",
+     "#cc0000",
+     "#00aa00"
+    ]
+   },
+   "speed": 2,
+   "density": 5,
+   "pattern": [
+    "1122",
+    "1122",
+    "22..",
+    "22.."
+   ],
+   "tags": [
+    "quilt"
+   ],
+   "months": [
+    12
+   ],
+   "added": "2026-12-15"
+  },
+  {
+   "id": "test-spin",
+   "name": "Test spin",
+   "alt": "A made-up pinwheel of stripes turning slowly.",
+   "engine": "spin",
+   "light": {
+    "colors": [
+     "#fafafa",
+     "#3366ff"
+    ]
+   },
+   "dark": {
+    "colors": [
+     "#101010",
+     "#3366ff"
+    ]
+   },
+   "speed": 1,
+   "density": 10,
+   "tags": [],
+   "added": "2026-12-15"
+  },
+  {
+   "id": "test-fall",
+   "name": "Test fall",
+   "alt": "A made-up scatter of small dots rising slowly.",
+   "engine": "fall",
+   "light": {
+    "colors": [
+     "#f0f0f0",
+     "#cc6600"
+    ]
+   },
+   "dark": {
+    "colors": [
+     "#202020",
+     "#cc6600"
+    ]
+   },
+   "speed": 3,
+   "density": 4,
+   "direction": "up",
+   "pattern": [
+    ".1.",
+    "111",
+    ".1."
+   ],
+   "tags": [],
+   "added": "2026-12-15"
+  }
+ ]
+}

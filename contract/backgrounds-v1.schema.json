@@ -1,0 +1,388 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "backgrounds-v1.schema.json",
+ "title": "Hex Machine backgrounds, version 1",
+ "description": "The backgrounds file (backgrounds-v1.json): picture backgrounds (light and dark PNGs) and recipes, plain data for drawing engines the reader keeps. contract/validate-backgrounds.py is the oracle and checks all of this without a schema library, plus what a schema cannot say (noted in descriptions): keys come in the order listed here; a recipe's engine is one of the document's own engines; pattern rows are all the same length and each digit is below the color count; light and dark of a picture (and of its layer) are the same size, and a cover's layer is the cover's size; a tile is at most 512x512 and a cover at most 1280x720; no picture file is named twice anywhere in the document; ids are one set across pictures and recipes and are not object-key names (constructor, prototype, __proto__, then and the like); with --root, each PNG is re-measured. A key given twice in one object, NaN and Infinity are refused. The document is at most 65536 bytes; the validator does not read a bigger one and the build does not write one.",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "format",
+  "version",
+  "name",
+  "title",
+  "home",
+  "updated",
+  "credit",
+  "license",
+  "engines",
+  "pictures",
+  "recipes"
+ ],
+ "properties": {
+  "format": {
+   "const": "hexmachine-backgrounds"
+  },
+  "version": {
+   "const": 1
+  },
+  "name": {
+   "type": "string",
+   "pattern": "^[a-z0-9][a-z0-9-]{0,31}$",
+   "description": "The catalog's name."
+  },
+  "title": {
+   "type": "string",
+   "minLength": 1,
+   "maxLength": 80,
+   "pattern": "^[^<>/\\\\@\uff20\\x00-\\x1f\\x7f]*$"
+  },
+  "home": {
+   "type": "string",
+   "pattern": "^https://[^\\s\"'<>@\uff20\\\\]{1,192}$"
+  },
+  "updated": {
+   "type": "string",
+   "pattern": "^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])$",
+   "description": "The catalog's updated."
+  },
+  "credit": {
+   "type": "string",
+   "minLength": 1,
+   "maxLength": 120,
+   "pattern": "^[^<>/\\\\@\uff20\\x00-\\x1f\\x7f]*$"
+  },
+  "license": {
+   "type": "string",
+   "minLength": 1,
+   "maxLength": 40,
+   "pattern": "^[^<>/\\\\@\uff20\\x00-\\x1f\\x7f]*$"
+  },
+  "engines": {
+   "type": "array",
+   "minItems": 1,
+   "maxItems": 12,
+   "uniqueItems": true,
+   "items": {
+    "type": "string",
+    "pattern": "^[a-z][a-z-]{0,19}$"
+   },
+   "description": "The drawing engines a recipe may name. This list is the only place they are written; a reader skips a recipe whose engine it does not have."
+  },
+  "pictures": {
+   "type": "array",
+   "maxItems": 64,
+   "items": {
+    "$ref": "#/$defs/picture"
+   }
+  },
+  "recipes": {
+   "type": "array",
+   "maxItems": 128,
+   "items": {
+    "$ref": "#/$defs/recipe"
+   }
+  }
+ },
+ "$defs": {
+  "id": {
+   "type": "string",
+   "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+  },
+  "tag": {
+   "type": "string",
+   "pattern": "^[a-z0-9][a-z0-9-]{0,23}$"
+  },
+  "file": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "file",
+    "width",
+    "height",
+    "bytes",
+    "sha256"
+   ],
+   "description": "One PNG, measured by the builder. The validator, given --root, opens it and checks: PNG magic, only the chunks IHDR, PLTE, tRNS, IDAT and IEND, at most 1572864 bytes, and width, height, bytes and sha256 equal to the file's.",
+   "properties": {
+    "file": {
+     "type": "string",
+     "pattern": "^backgrounds/[a-z0-9][a-z0-9._-]{0,59}\\.png$",
+     "description": "backgrounds/ and a bare lower case PNG name; no second folder and no '..' in the name."
+    },
+    "width": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 1280,
+     "description": "At most 512 for a tile, 1280 for a cover."
+    },
+    "height": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 720,
+     "description": "At most 512 for a tile, 720 for a cover."
+    },
+    "bytes": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 1572864
+    },
+    "sha256": {
+     "type": "string",
+     "pattern": "^[0-9a-f]{64}$"
+    }
+   }
+  },
+  "drift": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "x",
+    "y"
+   ],
+   "description": "A slow steady movement in pixels a second; x and y are not both 0 (leave drift out instead).",
+   "properties": {
+    "x": {
+     "type": "integer",
+     "minimum": -60,
+     "maximum": 60
+    },
+    "y": {
+     "type": "integer",
+     "minimum": -60,
+     "maximum": 60
+    }
+   },
+   "not": {
+    "properties": {
+     "x": {
+      "const": 0
+     },
+     "y": {
+      "const": 0
+     }
+    }
+   }
+  },
+  "colors": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "colors"
+   ],
+   "properties": {
+    "colors": {
+     "type": "array",
+     "minItems": 2,
+     "maxItems": 8,
+     "items": {
+      "type": "string",
+      "pattern": "^#[0-9a-f]{6}$"
+     },
+     "description": "Colors in lower case #rrggbb. colors[0] is the ground the engine fills first; the rest are the colors it draws with. Light and dark have the same number of colors, and a color at one index in light stands for the same part as in dark."
+    }
+   }
+  },
+  "picture": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "id",
+    "name",
+    "alt",
+    "fit",
+    "light",
+    "dark",
+    "tags",
+    "added"
+   ],
+   "description": "A picture background: a repeating tile or a full scene, with a light and a dark file.",
+   "properties": {
+    "id": {
+     "$ref": "#/$defs/id"
+    },
+    "name": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 40,
+     "pattern": "^[^<>/\\\\@\uff20\\x00-\\x1f\\x7f]*$"
+    },
+    "alt": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 120,
+     "pattern": "^[^<>/\\\\@\uff20\\x00-\\x1f\\x7f]*$"
+    },
+    "fit": {
+     "enum": [
+      "tile",
+      "cover"
+     ],
+     "description": "tile: repeats in both directions (at most 512x512). cover: one picture scaled to cover the page (at most 1280x720)."
+    },
+    "light": {
+     "$ref": "#/$defs/file"
+    },
+    "dark": {
+     "$ref": "#/$defs/file"
+    },
+    "drift": {
+     "$ref": "#/$defs/drift"
+    },
+    "layer": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "light",
+      "dark"
+     ],
+     "description": "A second picture drawn over the first, for depth, with the same fit.",
+     "properties": {
+      "light": {
+       "$ref": "#/$defs/file"
+      },
+      "dark": {
+       "$ref": "#/$defs/file"
+      },
+      "drift": {
+       "$ref": "#/$defs/drift"
+      }
+     }
+    },
+    "tags": {
+     "type": "array",
+     "maxItems": 8,
+     "uniqueItems": true,
+     "items": {
+      "$ref": "#/$defs/tag"
+     }
+    },
+    "months": {
+     "type": "array",
+     "minItems": 1,
+     "maxItems": 12,
+     "uniqueItems": true,
+     "items": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 12
+     },
+     "description": "Months it belongs to, sorted, each once. Left out: any month (shown when picked)."
+    },
+    "added": {
+     "type": "string",
+     "pattern": "^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])$"
+    }
+   }
+  },
+  "recipe": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "id",
+    "name",
+    "alt",
+    "engine",
+    "light",
+    "dark",
+    "speed",
+    "density",
+    "tags",
+    "added"
+   ],
+   "description": "A look for one of the reader's drawing engines, as data only.",
+   "properties": {
+    "id": {
+     "$ref": "#/$defs/id"
+    },
+    "name": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 40,
+     "pattern": "^[^<>/\\\\@\uff20\\x00-\\x1f\\x7f]*$"
+    },
+    "alt": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 120,
+     "pattern": "^[^<>/\\\\@\uff20\\x00-\\x1f\\x7f]*$"
+    },
+    "engine": {
+     "type": "string",
+     "pattern": "^[a-z][a-z-]{0,19}$",
+     "description": "One of the document's engines."
+    },
+    "light": {
+     "$ref": "#/$defs/colors"
+    },
+    "dark": {
+     "$ref": "#/$defs/colors"
+    },
+    "speed": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 10,
+     "description": "0 still, 10 fastest. The scale is relative, 0 to 10, where 5 is the engine's normal; it is not a unit."
+    },
+    "density": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 10,
+     "description": "0 sparse, 10 full. The scale is relative, 0 to 10, where 5 is the engine's normal; it is not a unit."
+    },
+    "direction": {
+     "enum": [
+      "down",
+      "up"
+     ],
+     "description": "Which way the shapes travel. Applies to the fall engine only (any other engine with a direction is refused, which the validator checks); when absent a reader treats it as down."
+    },
+    "pattern": {
+     "type": "array",
+     "minItems": 1,
+     "maxItems": 16,
+     "items": {
+      "type": "string",
+      "pattern": "^[0-7.]{1,16}$"
+     },
+     "description": "A small pixel motif (a quilt block, a leaf, a snowflake), top row first. Each character is a digit, the index of a color in colors, or '.' for empty. All rows are the same length."
+    },
+    "tags": {
+     "type": "array",
+     "maxItems": 8,
+     "uniqueItems": true,
+     "items": {
+      "$ref": "#/$defs/tag"
+     }
+    },
+    "months": {
+     "type": "array",
+     "minItems": 1,
+     "maxItems": 12,
+     "uniqueItems": true,
+     "items": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 12
+     },
+     "description": "Months it belongs to, sorted, each once. Left out: any month (shown when picked)."
+    },
+    "added": {
+     "type": "string",
+     "pattern": "^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])$"
+    }
+   },
+   "if": {
+    "required": [
+     "direction"
+    ]
+   },
+   "then": {
+    "properties": {
+     "engine": {
+      "const": "fall"
+     }
+    }
+   }
+  }
+ }
+}

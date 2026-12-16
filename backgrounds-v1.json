@@ -1,0 +1,831 @@
+{
+ "format": "hexmachine-backgrounds",
+ "version": 1,
+ "name": "orange",
+ "title": "Orange the cat",
+ "home": "https://jwildfire.github.io/hexmachine/",
+ "updated": "2026-12-15",
+ "credit": "Orange the cat, from the Hex Machine",
+ "license": "MIT",
+ "engines": [
+  "quilt",
+  "fall",
+  "warp",
+  "spin",
+  "weave",
+  "plasma"
+ ],
+ "pictures": [
+  {
+   "id": "orange-grove",
+   "name": "Orange Grove",
+   "alt": "Rolling green hills with orange trees and a winding path; clouds drift slowly across the sky.",
+   "fit": "cover",
+   "light": {
+    "file": "backgrounds/orange-grove-light.png",
+    "width": 1280,
+    "height": 720,
+    "bytes": 5394,
+    "sha256": "a5b1ca010b082dbaf290bd827f7d9c56b86403f0dbe6da0016a9979967f082bb"
+   },
+   "dark": {
+    "file": "backgrounds/orange-grove-dark.png",
+    "width": 1280,
+    "height": 720,
+    "bytes": 5201,
+    "sha256": "3fb7c0f7219a023839af9a1d86e8cb5cec2ce99a62e1223a5dc6cae68a86d9e0"
+   },
+   "layer": {
+    "light": {
+     "file": "backgrounds/orange-grove-clouds-light.png",
+     "width": 1280,
+     "height": 720,
+     "bytes": 2655,
+     "sha256": "f0f10627a30f1a7285d55125ffc0387af4d536161bb0946a35d1fe8e7827f47d"
+    },
+    "dark": {
+     "file": "backgrounds/orange-grove-clouds-dark.png",
+     "width": 1280,
+     "height": 720,
+     "bytes": 2623,
+     "sha256": "4e5b72bc9272709186bfffda4f01bcb306e36cdb22ef3faa0aeecbd42b31ac67"
+    },
+    "drift": {
+     "x": 4,
+     "y": 0
+    }
+   },
+   "tags": [
+    "scene",
+    "hills",
+    "calm"
+   ],
+   "added": "2026-12-15"
+  },
+  {
+   "id": "rooftops",
+   "name": "Rooftops",
+   "alt": "Red tiled roofs and chimneys under a wide evening sky; at night the windows glow.",
+   "fit": "cover",
+   "light": {
+    "file": "backgrounds/rooftops-light.png",
+    "width": 1280,
+    "height": 720,
+    "bytes": 70717,
+    "sha256": "b9f1977c9c1622070d556b875811f81d188aceb9d053fdf4020b2a81cb64b7fb"
+   },
+   "dark": {
+    "file": "backgrounds/rooftops-dark.png",
+    "width": 1280,
+    "height": 720,
+    "bytes": 52445,
+    "sha256": "5ab2385adb4553321a95428b374ba76f3272efc31fff337a3a8b728bdd18493e"
+   },
+   "tags": [
+    "scene",
+    "town",
+    "calm"
+   ],
+   "added": "2026-12-15"
+  },
+  {
+   "id": "paw-prints",
+   "name": "Paw Prints",
+   "alt": "A repeating pattern of small paw prints that slides slowly across the page.",
+   "fit": "tile",
+   "light": {
+    "file": "backgrounds/paw-prints-light.png",
+    "width": 512,
+    "height": 512,
+    "bytes": 3971,
+    "sha256": "d660f23208e3ec6d0103bb8637c7c2fc521bd335ce0d089cc0a31ff0fe61d9e3"
+   },
+   "dark": {
+    "file": "backgrounds/paw-prints-dark.png",
+    "width": 512,
+    "height": 512,
+    "bytes": 3824,
+    "sha256": "8bd9b07994fee4e2e88ab1f2680f39705941e7e254e95cc8eabe98286fa40044"
+   },
+   "drift": {
+    "x": 6,
+    "y": 3
+   },
+   "tags": [
+    "pattern",
+    "paws",
+    "calm"
+   ],
+   "added": "2026-12-15"
+  }
+ ],
+ "recipes": [
+  {
+   "id": "leaf-storm",
+   "name": "Leaf Storm",
+   "alt": "Orange and gold leaves tumble down on the wind, with the odd purple one.",
+   "engine": "fall",
+   "light": {
+    "colors": [
+     "#fff3e0",
+     "#db5406",
+     "#f9b224",
+     "#c434f4",
+     "#5a2a14"
+    ]
+   },
+   "dark": {
+    "colors": [
+     "#1c0b26",
+     "#db5406",
+     "#f9b224",
+     "#c434f4",
+     "#28100a"
+    ]
+   },
+   "speed": 5,
+   "density": 6,
+   "pattern": [
+    "...11...",
+    "..1221..",
+    ".122221.",
+    ".124421.",
+    "..1421..",
+    "...41...",
+    "...4....",
+    "...4...."
+   ],
+   "tags": [
+    "autumn",
+    "seasonal",
+    "leaves"
+   ],
+   "months": [
+    11
+   ],
+   "added": "2026-12-15"
+  },
+  {
+   "id": "turkey-disco",
+   "name": "Turkey Disco",
+   "alt": "Rainbow tail feathers fan out over slowly turning disco rays.",
+   "engine": "spin",
+   "light": {
+    "colors": [
+     "#fbe9d7",
+     "#f2c9a8",
+     "#f98510",
+     "#10f985",
+     "#8510f9",
+     "#7a4a21"
+    ]
+   },
+   "dark": {
+    "colors": [
+     "#150a22",
+     "#6b2b0f",
+     "#f98510",
+     "#10f985",
+     "#8510f9",
+     "#7a4a21"
+    ]
+   },
+   "speed": 3,
+   "density": 5,
+   "tags": [
+    "autumn",
+    "seasonal",
+    "thanksgiving"
+   ],
+   "months": [
+    11
+   ],
+   "added": "2026-12-15"
+  },
+  {
+   "id": "pie-hypnosis",
+   "name": "Pie Hypnosis",
+   "alt": "Rings of pie slices turn in opposite directions around a dollop of cream.",
+   "engine": "spin",
+   "light": {
+    "colors": [
+     "#fdf1dc",
+     "#f5740a",
+     "#f6e3b4",
+     "#8c3617",
+     "#c98b3a",
+     "#fffdf6"
+    ]
+   },
+   "dark": {
+    "colors": [
+     "#2a1206",
+     "#f5740a",
+     "#f6e3b4",
+     "#8c3617",
+     "#c98b3a",
+     "#fffdf6"
+    ]
+   },
+   "speed": 3,
+   "density": 8,
+   "tags": [
+    "autumn",
+    "seasonal",
+    "thanksgiving"
+   ],
+   "months": [
+    11
+   ],
+   "added": "2026-12-15"
+  },
+  {
+   "id": "plaid-melt",
+   "name": "Plaid Melt",
+   "alt": "A red flannel plaid whose bands wave and slide like warm wax.",
+   "engine": "weave",
+   "light": {
+    "colors": [
+     "#e8a598",
+     "#7fb89a",
+     "#f9bf1f",
+     "#fff8e7",
+     "#c48ad8"
+    ]
+   },
+   "dark": {
+    "colors": [
+     "#952518",
+     "#104129",
+     "#f9bf1f",
+     "#fff8e7",
+     "#9b22c3"
+    ]
+   },
+   "speed": 3,
+   "density": 5,
+   "pattern": [
+    "11.2.3.4"
+   ],
+   "tags": [
+    "autumn",
+    "seasonal",
+    "plaid"
+   ],
+   "months": [
+    11
+   ],
+   "added": "2026-12-15"
+  },
+  {
+   "id": "gourd-warp",
+   "name": "Gourd Warp",
+   "alt": "Orange gourds fly out of a glowing tunnel toward you.",
+   "engine": "warp",
+   "light": {
+    "colors": [
+     "#fdf0e2",
+     "#d15705",
+     "#f97d10",
+     "#9e05d1",
+     "#3d7a2a"
+    ]
+   },
+   "dark": {
+    "colors": [
+     "#160a1e",
+     "#d15705",
+     "#f97d10",
+     "#9e05d1",
+     "#3d7a2a"
+    ]
+   },
+   "speed": 4,
+   "density": 4,
+   "pattern": [
+    "...4...",
+    "...4...",
+    ".11211.",
+    "1122211",
+    "1122211",
+    "1122211",
+    ".11211."
+   ],
+   "tags": [
+    "autumn",
+    "seasonal",
+    "gourds"
+   ],
+   "months": [
+    11
+   ],
+   "added": "2026-12-15"
+  },
+  {
+   "id": "cranberry-sauce",
+   "name": "Cranberry Sauce",
+   "alt": "Soft glowing blobs of cranberry, gold and plum drift and blend.",
+   "engine": "plasma",
+   "light": {
+    "colors": [
+     "#fde8ee",
+     "#e1093f",
+     "#e1a009",
+     "#e109e1",
+     "#e15909"
+    ]
+   },
+   "dark": {
+    "colors": [
+     "#1a0410",
+     "#e1093f",
+     "#e1a009",
+     "#e109e1",
+     "#e15909"
+    ]
+   },
+   "speed": 2,
+   "density": 6,
+   "tags": [
+    "autumn",
+    "seasonal",
+    "thanksgiving"
+   ],
+   "months": [
+    11
+   ],
+   "added": "2026-12-15"
+  },
+  {
+   "id": "blizzard-warp",
+   "name": "Blizzard Warp",
+   "alt": "Icy snowflakes rush out of the dark toward you.",
+   "engine": "warp",
+   "light": {
+    "colors": [
+     "#e6eefc",
+     "#2b8fb3",
+     "#5a4fc4",
+     "#2b9c7a"
+    ]
+   },
+   "dark": {
+    "colors": [
+     "#060a22",
+     "#8be7f9",
+     "#9d8bf9",
+     "#8bf9d4"
+    ]
+   },
+   "speed": 6,
+   "density": 8,
+   "pattern": [
+    "1..1..1",
+    ".1.1.1.",
+    "..111..",
+    "1111111",
+    "..111..",
+    ".1.1.1.",
+    "1..1..1"
+   ],
+   "tags": [
+    "winter",
+    "seasonal",
+    "snow"
+   ],
+   "added": "2026-12-15"
+  },
+  {
+   "id": "twinkle-wires",
+   "name": "Twinkle Wires",
+   "alt": "Strings of colored lights sway across a starry night sky.",
+   "engine": "weave",
+   "light": {
+    "colors": [
+     "#eef3fb",
+     "#0e3b22",
+     "#ff3333",
+     "#33ff33",
+     "#ffd633",
+     "#3399ff",
+     "#ff33ff",
+     "#9aa9c4"
+    ]
+   },
+   "dark": {
+    "colors": [
+     "#071028",
+     "#0e3b22",
+     "#ff3333",
+     "#33ff33",
+     "#ffd633",
+     "#3399ff",
+     "#ff33ff",
+     "#cfe3ff"
+    ]
+   },
+   "speed": 3,
+   "density": 5,
+   "pattern": [
+    ".1.",
+    "111",
+    "222",
+    "222",
+    ".2."
+   ],
+   "tags": [
+    "winter",
+    "seasonal",
+    "lights"
+   ],
+   "added": "2026-12-15"
+  },
+  {
+   "id": "candy-cane-swirl",
+   "name": "Candy Cane Swirl",
+   "alt": "Red and green candy stripes twist around the middle of the page.",
+   "engine": "spin",
+   "light": {
+    "colors": [
+     "#fffdf6",
+     "#e5062b",
+     "#0b8e44"
+    ]
+   },
+   "dark": {
+    "colors": [
+     "#2a0a10",
+     "#e5062b",
+     "#0b8e44"
+    ]
+   },
+   "speed": 3,
+   "density": 4,
+   "tags": [
+    "winter",
+    "seasonal",
+    "candy"
+   ],
+   "added": "2026-12-15"
+  },
+  {
+   "id": "kaleidoflake",
+   "name": "Kaleidoflake",
+   "alt": "Glowing lines draw a slowly growing six-sided snowflake.",
+   "engine": "spin",
+   "light": {
+    "colors": [
+     "#eef2fb",
+     "#1f8fb8",
+     "#6a3fc4",
+     "#1f9a5a"
+    ]
+   },
+   "dark": {
+    "colors": [
+     "#050818",
+     "#6ad7fb",
+     "#a66afb",
+     "#6afb9a"
+    ]
+   },
+   "speed": 2,
+   "density": 3,
+   "tags": [
+    "winter",
+    "seasonal",
+    "snow"
+   ],
+   "added": "2026-12-15"
+  },
+  {
+   "id": "aurora-pines",
+   "name": "Aurora Pines",
+   "alt": "Northern lights ripple over a snowy row of dark pine trees.",
+   "engine": "plasma",
+   "light": {
+    "colors": [
+     "#dfe8f7",
+     "#34f474",
+     "#34f4c4",
+     "#d434f4",
+     "#34d4f4",
+     "#1d2a3a",
+     "#ffffff"
+    ]
+   },
+   "dark": {
+    "colors": [
+     "#030615",
+     "#34f474",
+     "#34f4c4",
+     "#d434f4",
+     "#34d4f4",
+     "#04080f",
+     "#f4f8ff"
+    ]
+   },
+   "speed": 2,
+   "density": 5,
+   "pattern": [
+    "...5...",
+    "..555..",
+    ".55555.",
+    "..555..",
+    ".55555.",
+    "5555555",
+    "...5..."
+   ],
+   "tags": [
+    "winter",
+    "seasonal",
+    "aurora"
+   ],
+   "added": "2026-12-15"
+  },
+  {
+   "id": "ornament-drift",
+   "name": "Ornament Drift",
+   "alt": "Shiny round ornaments on gold caps float slowly up a green stripe.",
+   "engine": "fall",
+   "light": {
+    "colors": [
+     "#e3f2e8",
+     "#f50a0a",
+     "#0af50a",
+     "#f5c60a",
+     "#0aa7f5",
+     "#f50af5",
+     "#e0b73a",
+     "#fffdf6"
+    ]
+   },
+   "dark": {
+    "colors": [
+     "#07301f",
+     "#f50a0a",
+     "#0af50a",
+     "#f5c60a",
+     "#0aa7f5",
+     "#f50af5",
+     "#e0b73a",
+     "#fffdf6"
+    ]
+   },
+   "speed": 2,
+   "density": 4,
+   "direction": "up",
+   "pattern": [
+    "..66..",
+    ".1111.",
+    "117111",
+    "111111",
+    "111111",
+    ".1111."
+   ],
+   "tags": [
+    "winter",
+    "seasonal",
+    "ornaments"
+   ],
+   "added": "2026-12-15"
+  },
+  {
+   "id": "quilt-stars",
+   "name": "Quilt: Sawtooth Stars",
+   "alt": "A slowly drifting quilt of red and green sawtooth stars on cream.",
+   "engine": "quilt",
+   "light": {
+    "colors": [
+     "#faeed1",
+     "#c61028",
+     "#15793f",
+     "#faeed1",
+     "#f6be23",
+     "#16325a"
+    ]
+   },
+   "dark": {
+    "colors": [
+     "#0e392b",
+     "#c61028",
+     "#15793f",
+     "#faeed1",
+     "#f6be23",
+     "#16325a"
+    ]
+   },
+   "speed": 2,
+   "density": 5,
+   "pattern": [
+    "22311322",
+    "22311322",
+    "33111133",
+    "11144111",
+    "11144111",
+    "33111133",
+    "22311322",
+    "22311322"
+   ],
+   "tags": [
+    "quilt",
+    "seasonal",
+    "christmas"
+   ],
+   "months": [
+    12
+   ],
+   "added": "2026-12-15"
+  },
+  {
+   "id": "quilt-cabin",
+   "name": "Quilt: Log Cabin",
+   "alt": "A slowly drifting log cabin quilt, dark logs on one side and light on the other.",
+   "engine": "quilt",
+   "light": {
+    "colors": [
+     "#faeed1",
+     "#c61028",
+     "#15793f",
+     "#faeed1",
+     "#f6be23",
+     "#16325a"
+    ]
+   },
+   "dark": {
+    "colors": [
+     "#0e392b",
+     "#c61028",
+     "#15793f",
+     "#faeed1",
+     "#f6be23",
+     "#16325a"
+    ]
+   },
+   "speed": 2,
+   "density": 5,
+   "pattern": [
+    "11111113",
+    "22222233",
+    "21111433",
+    "21144433",
+    "21144433",
+    "21333333",
+    "23333333",
+    "33333333"
+   ],
+   "tags": [
+    "quilt",
+    "seasonal",
+    "christmas"
+   ],
+   "months": [
+    12
+   ],
+   "added": "2026-12-15"
+  },
+  {
+   "id": "quilt-pinwheels",
+   "name": "Quilt: Pinwheels",
+   "alt": "A quilt of red and green pinwheels that turn as it drifts.",
+   "engine": "quilt",
+   "light": {
+    "colors": [
+     "#faeed1",
+     "#c61028",
+     "#15793f",
+     "#faeed1",
+     "#f6be23",
+     "#16325a"
+    ]
+   },
+   "dark": {
+    "colors": [
+     "#0e392b",
+     "#c61028",
+     "#15793f",
+     "#faeed1",
+     "#f6be23",
+     "#16325a"
+    ]
+   },
+   "speed": 3,
+   "density": 5,
+   "pattern": [
+    "13334444",
+    "11334443",
+    "11134433",
+    "11113333",
+    "33332222",
+    "33422111",
+    "34422211",
+    "44442221"
+   ],
+   "tags": [
+    "quilt",
+    "seasonal",
+    "christmas"
+   ],
+   "months": [
+    12
+   ],
+   "added": "2026-12-15"
+  },
+  {
+   "id": "quilt-geese",
+   "name": "Quilt: Flying Geese",
+   "alt": "A quilt of red and gold triangles, rows sliding past each other.",
+   "engine": "quilt",
+   "light": {
+    "colors": [
+     "#faeed1",
+     "#c61028",
+     "#15793f",
+     "#faeed1",
+     "#f6be23",
+     "#16325a"
+    ]
+   },
+   "dark": {
+    "colors": [
+     "#0e392b",
+     "#c61028",
+     "#15793f",
+     "#faeed1",
+     "#f6be23",
+     "#16325a"
+    ]
+   },
+   "speed": 3,
+   "density": 5,
+   "pattern": [
+    "33311333",
+    "33111133",
+    "31111113",
+    "11111111",
+    "33344333",
+    "33444433",
+    "34444443",
+    "44444444"
+   ],
+   "tags": [
+    "quilt",
+    "seasonal",
+    "christmas"
+   ],
+   "months": [
+    12
+   ],
+   "added": "2026-12-15"
+  },
+  {
+   "id": "quilt-trees",
+   "name": "Quilt: Tree Farm",
+   "alt": "A quilt of green trees with twinkling lights on navy, between red and gold crosses.",
+   "engine": "quilt",
+   "light": {
+    "colors": [
+     "#faeed1",
+     "#c61028",
+     "#15793f",
+     "#faeed1",
+     "#f6be23",
+     "#16325a",
+     "#6b4423"
+    ]
+   },
+   "dark": {
+    "colors": [
+     "#0e392b",
+     "#c61028",
+     "#15793f",
+     "#faeed1",
+     "#f6be23",
+     "#16325a",
+     "#6b4423"
+    ]
+   },
+   "speed": 2,
+   "density": 5,
+   "pattern": [
+    "55544555",
+    "55522555",
+    "55212255",
+    "52222425",
+    "55242255",
+    "52222215",
+    "22222222",
+    "55566555"
+   ],
+   "tags": [
+    "quilt",
+    "seasonal",
+    "christmas"
+   ],
+   "months": [
+    12
+   ],
+   "added": "2026-12-15"
+  }
+ ]
+}
