@@ -5,7 +5,7 @@
 <title>Orange Hex Machine</title>
 <script>
 // Old addresses: the sticker of the day (#daily) and the animations (#animations) live in the original builder now.
-// The query string travels along, so ?weirdmode=weird and ?weirdmode-src=local still apply there.
+// The query string travels along, so ?weirdmode=weird still applies there.
 (function () {
   function fwd() { var h = location.hash; if (h === "#daily" || h === "#animations") { location.replace("builder.html" + location.search + h); return true; } return false; }
   fwd(); window.addEventListener("hashchange", fwd);
