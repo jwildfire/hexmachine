@@ -375,7 +375,7 @@ def main(argv):
         return 1
     try:
         doc = json.loads(raw.decode("utf-8"), object_pairs_hook=no_duplicate_keys)
-        cat = json.loads(craw.decode("utf-8"))
+        cat = json.loads(craw.decode("utf-8"), object_pairs_hook=no_duplicate_keys)
     except Exception as e:
         print("not JSON: " + str(e))
         return 1

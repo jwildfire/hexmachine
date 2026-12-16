@@ -32,3 +32,8 @@
 @media (max-width: 600px) {
   .demo-stage.party-stage { height: auto; aspect-ratio: 1 / 1; }
 }
+/* While the pictures load, the stage shows a quiet caption (the script removes data-loading before it starts). */
+.demo-stage[data-loading] { position: relative; }
+.demo-stage[data-loading]::before { content: "Loading…"; position: absolute; inset: 0; display: flex; align-items: center;
+  justify-content: center; color: var(--ink, #1f2328); font-size: 1rem; pointer-events: none; }
+.demo-stage.party-stage[data-loading]::before { color: #fbf3e6; }   /* the party stage is dark in every look */

@@ -153,6 +153,7 @@ python3 -I contract/validate-frames.py frames-v1.json --root .
 ```
 
 - `--root` makes the validator open every picture and re-measure its type, size, bytes and sha256.
+- The folder you give with `--root` is your own choice. Inside it the validator refuses a picture folder or picture file that is a symbolic link, and it does not test the root folder itself.
 - `validate-catalog.py` also accepts `--strict`, which refuses unknown fields in sheets and skits.
 - `validate-characters.py` never opens a picture. It checks the characters file against the catalog it names.
 - `contract/` also holds a JSON Schema for each file and small sample files (`fixture-*.json`) to test a reader against.
@@ -172,6 +173,7 @@ Tags (`v0.1.0`, `v0.2.0`, and so on) mean the catalog. `v1` in a file name means
 | v0.5.0 | The rebuilt site (Library, a page per character, Builder, About, Archive), the stage script and two demos. |
 | v0.6.0 | Frame data and the Aseprite script. |
 | v0.6.1 | Stricter validators (no symbolic links, no repeated keys, plain errors for broken input) and a site icon. No picture or data file changed. |
+| v0.6.2 | A loading caption on the demo stages, four cats to start on a narrow screen, and one more validator refusal. No picture or data file changed. |
 
 ## License and credit
 

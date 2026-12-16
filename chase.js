@@ -328,8 +328,10 @@
       document.addEventListener("visibilitychange", function () { if (document.hidden) game.dot.on = false; });
 
       apply(readSettings(lib, location.search), false);
+      canvas.parentNode.removeAttribute("data-loading");
       stage.start();
     }).catch(function () {
+      canvas.parentNode.removeAttribute("data-loading");
       status.textContent = "The characters could not be loaded. Try reloading the page.";
     });
   }

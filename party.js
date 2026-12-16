@@ -83,6 +83,8 @@
       banner: { text: cleanBanner, def: BANNER_DEF }
     };
   }
+  // How many cats to start with: fewer on a narrow stage (a phone). An address with a valid n still wins.
+  function defaultCount(width) { return width < 480 ? 4 : 7; }
   function readSettings(lib, search) { return HexStage.readSettings(search, settingsSpec(lib)); }
 
   // ---------------------------------------------------------------------------------------------------------------
@@ -458,6 +460,7 @@
       var stage = HexStage.createStage(canvas, lib, { targetHeight: 600, floor: FLOOR, smooth: true });
       stage.setScheme("dark");   // the party is always at night
       var party = new Party(stage, lib), spec = settingsSpec(lib), cur = null;
+      spec.n.def = defaultCount(canvas.clientWidth);   // so the address stays plain until the visitor picks another count
 
       var counts = [];
       for (var c = spec.n.min; c <= spec.n.max; c++) counts.push([c, String(c)]);
@@ -510,14 +513,16 @@
         party.burst(p.x, p.y, a ? 14 : 28);
       };
 
-      apply(readSettings(lib, location.search), false);
+      apply(HexStage.readSettings(location.search, spec), false);   // spec.n.def is the screen-sized start
+      canvas.parentNode.removeAttribute("data-loading");
       stage.start();
     }).catch(function () {
+      canvas.parentNode.removeAttribute("data-loading");
       status.textContent = "The party could not be loaded. Try reloading the page.";
     });
   }
 
-  root.HexParty = { settingsSpec: settingsSpec, readSettings: readSettings, cleanBanner: cleanBanner, bannerOrDefault: bannerOrDefault,
+  root.HexParty = { defaultCount: defaultCount, settingsSpec: settingsSpec, readSettings: readSettings, cleanBanner: cleanBanner, bannerOrDefault: bannerOrDefault,
     costumes: costumes, assign: assign, randomMix: randomMix, Party: Party, TEMPOS: TEMPOS, COMMON: COMMON, LEN: LEN };
   if (typeof document !== "undefined" && document.getElementById) {
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);

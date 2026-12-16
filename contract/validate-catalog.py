@@ -7,6 +7,8 @@ Checks the document against the contract. With --root, also opens every file the
 names under DIR and checks its type, size, dimensions, sha256 and GIF timing.
 Sheets and skits (top-level "sheets", "skits", "limits"; see catalog-v1.schema.json) are checked
 too when present; --strict also refuses unknown fields in them (the builder always uses it).
+The folder given with --root is your own choice; inside it the validator refuses a picture folder or picture file that is a
+symbolic link, and it does not test the root folder itself.
 Standard library only. Exit 0 when valid, 1 when not (one line per problem), 2 on bad usage.
 This file is the oracle: hexmachine's `build-catalog.py --validate-export` must accept and
 refuse exactly what this accepts and refuses.
