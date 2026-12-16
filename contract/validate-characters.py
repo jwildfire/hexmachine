@@ -37,6 +37,7 @@ STATES = (
     "rise", "light", "glow", "topple", "sink",                                # scene pieces
     "pounce", "type",                                                         # v0.3, appended (the order is stable)
     "dance",
+    "reach",                                                                  # v0.7, appended
 )
 PLAYS = ("still", "loop", "once")
 SCALES = ("small", "large")

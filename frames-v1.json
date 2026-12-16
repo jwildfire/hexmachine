@@ -4,12 +4,12 @@
  "name": "orange",
  "title": "Orange the cat",
  "home": "https://jwildfire.github.io/hexmachine/",
- "updated": "2026-12-15",
+ "updated": "2026-12-16",
  "credit": "Orange the cat, from the Hex Machine",
  "license": "MIT",
  "catalog": {
   "file": "catalog-v1.json",
-  "sha256": "e5465ea1b19ee1012d38c196bf3b0e581650bfa39a65dd5b6964362a79aaaf1e"
+  "sha256": "31686e896c816bee85b843e8d1a945bd9e6b19d8cbd9f32726fa5628d0ea8874"
  },
  "frames": [
   {
@@ -193,6 +193,12 @@
    "sha256": "0161673f3804f8e7188b892fad8644523c7056c79c8a8de2c4083a40a24b6568"
   },
   {
+   "sheet": "orange-dance-small",
+   "file": "skits/orange-dance-small.frames.json",
+   "bytes": 2969,
+   "sha256": "fdac2376783e01fb6ca4855c339cb3b49158fc15589241686639b1ece8e92c9e"
+  },
+  {
    "sheet": "orange-dance-winter",
    "file": "skits/orange-dance-winter.frames.json",
    "bytes": 2659,
@@ -227,6 +233,12 @@
    "file": "skits/orange-pounce.frames.json",
    "bytes": 3877,
    "sha256": "173a6506b63a80a410d049a85cc788da1e6f0e55a85fb3a35f584be4d0b0e458"
+  },
+  {
+   "sheet": "orange-reach",
+   "file": "skits/orange-reach.frames.json",
+   "bytes": 3544,
+   "sha256": "1c92f27badcc80ba083c8b0f1f6e83deb22d5015980f7d7ef046ab6de4c25663"
   },
   {
    "sheet": "orange-run",

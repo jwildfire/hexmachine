@@ -4,12 +4,12 @@
  "name": "orange",
  "title": "Orange the cat",
  "home": "https://jwildfire.github.io/hexmachine/",
- "updated": "2026-12-15",
+ "updated": "2026-12-16",
  "credit": "Orange the cat, from the Hex Machine",
  "license": "MIT",
  "catalog": {
   "file": "catalog-v1.json",
-  "sha256": "e5465ea1b19ee1012d38c196bf3b0e581650bfa39a65dd5b6964362a79aaaf1e"
+  "sha256": "31686e896c816bee85b843e8d1a945bd9e6b19d8cbd9f32726fa5628d0ea8874"
  },
  "states": [
   "sit",
@@ -40,7 +40,8 @@
   "sink",
   "pounce",
   "type",
-  "dance"
+  "dance",
+  "reach"
  ],
  "characters": [
   {
@@ -556,6 +557,33 @@
      "feet": [
       49,
       122
+     ]
+    },
+    {
+     "state": "reach",
+     "look": "plain",
+     "sheet": "orange-reach",
+     "play": "once",
+     "scale": "small",
+     "faces": "right",
+     "travels": false,
+     "then": "sit",
+     "feet": [
+      49,
+      122
+     ]
+    },
+    {
+     "state": "dance",
+     "look": "plain",
+     "sheet": "orange-dance-small",
+     "play": "loop",
+     "scale": "small",
+     "faces": "right",
+     "travels": false,
+     "feet": [
+      85,
+      157
      ]
     },
     {

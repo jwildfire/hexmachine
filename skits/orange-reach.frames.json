@@ -1,0 +1,255 @@
+{
+ "frames": [
+  {
+   "filename": "orange-reach 0.png",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 140,
+    "h": 123
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 140,
+    "h": 123
+   },
+   "sourceSize": {
+    "w": 140,
+    "h": 123
+   },
+   "duration": 125
+  },
+  {
+   "filename": "orange-reach 1.png",
+   "frame": {
+    "x": 140,
+    "y": 0,
+    "w": 140,
+    "h": 123
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 140,
+    "h": 123
+   },
+   "sourceSize": {
+    "w": 140,
+    "h": 123
+   },
+   "duration": 125
+  },
+  {
+   "filename": "orange-reach 2.png",
+   "frame": {
+    "x": 280,
+    "y": 0,
+    "w": 140,
+    "h": 123
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 140,
+    "h": 123
+   },
+   "sourceSize": {
+    "w": 140,
+    "h": 123
+   },
+   "duration": 125
+  },
+  {
+   "filename": "orange-reach 3.png",
+   "frame": {
+    "x": 420,
+    "y": 0,
+    "w": 140,
+    "h": 123
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 140,
+    "h": 123
+   },
+   "sourceSize": {
+    "w": 140,
+    "h": 123
+   },
+   "duration": 125
+  },
+  {
+   "filename": "orange-reach 4.png",
+   "frame": {
+    "x": 560,
+    "y": 0,
+    "w": 140,
+    "h": 123
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 140,
+    "h": 123
+   },
+   "sourceSize": {
+    "w": 140,
+    "h": 123
+   },
+   "duration": 125
+  },
+  {
+   "filename": "orange-reach 5.png",
+   "frame": {
+    "x": 700,
+    "y": 0,
+    "w": 140,
+    "h": 123
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 140,
+    "h": 123
+   },
+   "sourceSize": {
+    "w": 140,
+    "h": 123
+   },
+   "duration": 125
+  },
+  {
+   "filename": "orange-reach 6.png",
+   "frame": {
+    "x": 840,
+    "y": 0,
+    "w": 140,
+    "h": 123
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 140,
+    "h": 123
+   },
+   "sourceSize": {
+    "w": 140,
+    "h": 123
+   },
+   "duration": 125
+  },
+  {
+   "filename": "orange-reach 7.png",
+   "frame": {
+    "x": 980,
+    "y": 0,
+    "w": 140,
+    "h": 123
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 140,
+    "h": 123
+   },
+   "sourceSize": {
+    "w": 140,
+    "h": 123
+   },
+   "duration": 125
+  },
+  {
+   "filename": "orange-reach 8.png",
+   "frame": {
+    "x": 1120,
+    "y": 0,
+    "w": 140,
+    "h": 123
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 140,
+    "h": 123
+   },
+   "sourceSize": {
+    "w": 140,
+    "h": 123
+   },
+   "duration": 125
+  },
+  {
+   "filename": "orange-reach 9.png",
+   "frame": {
+    "x": 1260,
+    "y": 0,
+    "w": 140,
+    "h": 123
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 140,
+    "h": 123
+   },
+   "sourceSize": {
+    "w": 140,
+    "h": 123
+   },
+   "duration": 125
+  }
+ ],
+ "meta": {
+  "image": "orange-reach.png",
+  "size": {
+   "w": 1400,
+   "h": 123
+  },
+  "frameTags": [
+   {
+    "name": "reach",
+    "from": 0,
+    "to": 9,
+    "direction": "forward"
+   }
+  ],
+  "slices": [
+   {
+    "name": "feet",
+    "keys": [
+     {
+      "frame": 0,
+      "bounds": {
+       "x": 49,
+       "y": 122,
+       "w": 1,
+       "h": 1
+      }
+     }
+    ]
+   }
+  ]
+ }
+}

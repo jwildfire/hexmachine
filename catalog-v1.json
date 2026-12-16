@@ -4,7 +4,7 @@
  "name": "orange",
  "title": "Orange the cat",
  "home": "https://jwildfire.github.io/hexmachine/",
- "updated": "2026-12-15",
+ "updated": "2026-12-16",
  "credit": "Orange the cat, from the Hex Machine",
  "license": "MIT",
  "types": {
@@ -2522,6 +2522,47 @@
     "orange",
     "wave",
     "plays-once"
+   ]
+  },
+  {
+   "id": "orange-reach",
+   "name": "Orange reaching",
+   "alt": "Orange the cat sitting, reaching one front paw out to press a button.",
+   "file": "skits/orange-reach.png",
+   "width": 1400,
+   "height": 123,
+   "cellWidth": 140,
+   "cellHeight": 123,
+   "frames": 10,
+   "fps": 8,
+   "loop": false,
+   "bytes": 45689,
+   "sha256": "6c2e8e3a6fa6ca7b2c3fae7bf7333f0cbf546a55c2bf98b0c30ef7ccc045a504",
+   "added": "2026-12-16",
+   "tags": [
+    "orange",
+    "reach",
+    "plays-once"
+   ]
+  },
+  {
+   "id": "orange-dance-small",
+   "name": "Orange dancing, small",
+   "alt": "Orange the cat on his hind legs, bouncing and pumping his front paws in the air.",
+   "file": "skits/orange-dance-small.png",
+   "width": 1248,
+   "height": 158,
+   "cellWidth": 156,
+   "cellHeight": 158,
+   "frames": 8,
+   "fps": 8,
+   "loop": true,
+   "bytes": 58638,
+   "sha256": "13c08ca83ddbda64559f227365075ffce2a63c150c8b838947bc455910dcc722",
+   "added": "2026-12-16",
+   "tags": [
+    "orange",
+    "dance"
    ]
   },
   {
