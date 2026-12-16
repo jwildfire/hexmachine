@@ -40,7 +40,7 @@ body { font:400 15.5px/1.5 var(--sans) }
 .site-foot a, .site-foot a:visited { color:var(--ink) }
 .site-foot a:hover { color:var(--accent) }
 .site-foot .note { margin:0 0 0 auto }
-html[data-weirdmode="weird"] .site-foot { padding-bottom:72px }         /* room for the floating Normal | Weird switch */
+.site-foot { padding-bottom:72px }         /* room for the floating Normal | Weird switch, which floats in every look */
 
 /* ---------- page layout ---------- */
 .site-main { max-width:1240px; width:100%; margin:0 auto; padding:18px 16px 48px }

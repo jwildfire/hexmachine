@@ -71,14 +71,46 @@ def is_int(v, lo, hi):
     return isinstance(v, int) and not isinstance(v, bool) and lo <= v <= hi
 
 
+def label(v):
+    """An id for a message: as it is when it is a good id, else quoted (so nothing odd reaches the output)."""
+    return v if isinstance(v, str) and ID.match(v) else repr(v)
+
+
+def key_text(k):
+    """A key for a message: as it is when plain, else quoted."""
+    return k if isinstance(k, str) and re.match(r"^[A-Za-z0-9_-]{1,40}$", k) else repr(k)
+
+
+def read_under(root, rel):
+    """(bytes, None) of the file rel (folder/name) under root, or (None, why) when it is a link or cannot be read."""
+    folder = os.path.join(root, rel.split("/")[0])
+    full = os.path.join(root, *rel.split("/"))
+    if os.path.islink(folder) or os.path.islink(full):
+        return None, "the folder or the file is a symbolic link: " + rel
+    if not os.path.isfile(full):
+        return None, "not found under root: " + rel
+    try:
+        with open(full, "rb") as fh:
+            return fh.read(), None
+    except OSError as e:
+        return None, "cannot read %s: %s" % (rel, e.strerror or "unreadable")
+
+
 def png_info(b):
-    if b[:8] != b"\x89PNG\r\n\x1a\n" or b[12:16] != b"IHDR":
+    if len(b) < 24 or b[:8] != b"\x89PNG\r\n\x1a\n" or b[12:16] != b"IHDR":
         return None
     w, h = struct.unpack(">II", b[16:24])
     return {"width": w, "height": h}
 
 
 def gif_info(b):
+    try:
+        return gif_info_raw(b)
+    except (IndexError, struct.error):      # a cut-off or garbled file is not a GIF
+        return None
+
+
+def gif_info_raw(b):
     if b[:6] not in (b"GIF87a", b"GIF89a"):
         return None
     w, h = struct.unpack("<HH", b[6:10])
@@ -145,11 +177,10 @@ def check_file_fields(where, d, errs, root, still_dims=None):
         if not path_ok(d["still"], ".png"):
             errs.append(where + ": still is not an allowed .png path")
     if root:
-        full = os.path.join(root, f)
-        if not os.path.isfile(full):
-            errs.append(where + ": file not found under root: " + f)
+        b, why = read_under(root, f)
+        if b is None:
+            errs.append(where + ": file " + why)
             return
-        b = open(full, "rb").read()
         info = png_info(b) if f.endswith(".png") else gif_info(b)
         if info is None:
             errs.append(where + ": file content does not match its extension")
@@ -161,15 +192,16 @@ def check_file_fields(where, d, errs, root, still_dims=None):
         for k in ("frames", "ms", "loop"):
             if k in d and k not in want:
                 errs.append(where + ": " + k + " given but the file is not animated")
-        if "still" in d:
-            sp = os.path.join(root, d["still"])
-            si = png_info(open(sp, "rb").read()) if os.path.isfile(sp) else None
+        if "still" in d and path_ok(d["still"], ".png"):
+            sb, _ = read_under(root, d["still"])
+            si = png_info(sb) if sb is not None else None
             if si is None or si["width"] != info["width"] or si["height"] != info["height"]:
                 errs.append(where + ": still missing, not a PNG, or not the same size")
 
 
 def is_num(v, lo, hi):
-    return isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v) and lo <= v <= hi
+    return isinstance(v, (int, float)) and not isinstance(v, bool) and (isinstance(v, int) or math.isfinite(v)) \
+        and lo <= v <= hi
 
 
 def unsafe_strings(v, path, skip=()):
@@ -181,7 +213,7 @@ def unsafe_strings(v, path, skip=()):
     elif isinstance(v, dict):
         for k, x in v.items():
             if not (path == "" and k in skip):
-                out.extend(unsafe_strings(x, (path + "." if path else "") + str(k)))
+                out.extend(unsafe_strings(x, (path + "." if path else "") + key_text(k)))
     elif isinstance(v, list):
         for i, x in enumerate(v):
             out.extend(unsafe_strings(x, path + "[" + str(i) + "]"))
@@ -204,7 +236,7 @@ def check_limits(doc, errs, strict):
     if strict:
         for k in lim:
             if k not in LIMITS:
-                errs.append("document: limits: unknown field " + k)
+                errs.append("document: limits: unknown field " + key_text(k))
 
 
 def check_sheets(sheets, errs, root, strict):
@@ -214,7 +246,7 @@ def check_sheets(sheets, errs, root, strict):
         errs.append("document: sheets must be a list of at most " + str(L["maxSheets"]))
         return out
     for n, s in enumerate(sheets):
-        where = "sheet " + str(n) + " (" + str(s.get("id") if isinstance(s, dict) else "?") + ")"
+        where = "sheet " + str(n) + " (" + (label(s.get("id")) if isinstance(s, dict) else "?") + ")"
         if not isinstance(s, dict):
             errs.append(where + ": not an object")
             continue
@@ -222,7 +254,7 @@ def check_sheets(sheets, errs, root, strict):
         if strict:
             for k in s:
                 if k not in SHEET_KEYS:
-                    errs.append(where + ": unknown field " + k)
+                    errs.append(where + ": unknown field " + key_text(k))
         if not isinstance(s.get("id"), str) or not ID.match(s["id"]):
             errs.append(where + ": id")
         elif s["id"] in out:
@@ -257,14 +289,11 @@ def check_sheets(sheets, errs, root, strict):
         if not tags_ok(s.get("tags", [])):
             errs.append(where + ": tags")
         if root and f:
-            full = os.path.join(root, f)
-            info = None
-            if os.path.isfile(full):
-                with open(full, "rb") as fh:
-                    b = fh.read()
-                info = png_info(b)
+            b, why = read_under(root, f)
+            info = png_info(b) if b is not None else None
             if info is None:
-                errs.append(where + ": file missing under root or not a PNG: " + f)
+                errs.append(where + ": file " + why if b is None and not why.startswith("not found")
+                            else where + ": file missing under root or not a PNG: " + f)
             else:
                 for k, v in dict(info, bytes=len(b), sha256=hashlib.sha256(b).hexdigest()).items():
                     if s.get(k) != v:
@@ -284,14 +313,14 @@ def check_skits(skits, sheets, errs, strict):
         return
     seen = set()
     for n, k in enumerate(skits):
-        where = "skit " + str(n) + " (" + str(k.get("id") if isinstance(k, dict) else "?") + ")"
+        where = "skit " + str(n) + " (" + (label(k.get("id")) if isinstance(k, dict) else "?") + ")"
         if not isinstance(k, dict):
             errs.append(where + ": not an object")
             continue
         if strict:
             for x in k:
                 if x not in SKIT_KEYS:
-                    errs.append(where + ": unknown field " + x)
+                    errs.append(where + ": unknown field " + key_text(x))
         if not isinstance(k.get("id"), str) or not ID.match(k["id"]):
             errs.append(where + ": id")
         elif k["id"] in seen:
@@ -321,7 +350,7 @@ def check_skits(skits, sheets, errs, strict):
         ids = [a.get("id") for a in actors if isinstance(a, dict)]
         links, good = {}, True
         for m, a in enumerate(actors):
-            aw = where + " actor " + str(m) + " (" + str(a.get("id") if isinstance(a, dict) else "?") + ")"
+            aw = where + " actor " + str(m) + " (" + (label(a.get("id")) if isinstance(a, dict) else "?") + ")"
             if not isinstance(a, dict):
                 errs.append(aw + ": not an object")
                 good = False
@@ -330,12 +359,13 @@ def check_skits(skits, sheets, errs, strict):
             if strict:
                 for x in a:
                     if x not in ACTOR_KEYS:
-                        errs.append(aw + ": unknown field " + x)
-            if not isinstance(a.get("id"), str) or not ID.match(a["id"]) or len(a["id"]) > 32:
+                        errs.append(aw + ": unknown field " + key_text(x))
+            aid_ok = isinstance(a.get("id"), str) and bool(ID.match(a["id"])) and len(a["id"]) <= 32
+            if not aid_ok:
                 errs.append(aw + ": id")
             elif ids.count(a["id"]) > 1:
                 errs.append(aw + ": duplicate actor id")
-            if a.get("sheet") not in sheets:
+            if not isinstance(a.get("sheet"), str) or a["sheet"] not in sheets:
                 errs.append(aw + ": sheet " + repr(a.get("sheet")) + " is not a sheet of this catalog")
             if not is_num(a.get("height"), L["minHeight"], L["maxHeight"]):
                 errs.append(aw + ": height missing or out of range (" + str(L["minHeight"]) + " to " + str(L["maxHeight"]) + ")")
@@ -350,9 +380,9 @@ def check_skits(skits, sheets, errs, strict):
                 if not isinstance(f, dict) or (strict and set(f) - {"actor", "gap"}) or \
                         not is_num(f.get("gap"), 0, L["maxGap"]):
                     errs.append(aw + ": follow must be {\"actor\": id, \"gap\": 0 to " + str(L["maxGap"]) + "}")
-                elif f.get("actor") not in ids or f.get("actor") == a.get("id"):
+                elif not isinstance(f.get("actor"), str) or f["actor"] not in ids or f["actor"] == a.get("id"):
                     errs.append(aw + ": follow must name another actor of this skit")
-                else:
+                elif aid_ok:
                     links[a["id"]] = f["actor"]
             if "attach" in a:
                 t = a["attach"]
@@ -363,9 +393,9 @@ def check_skits(skits, sheets, errs, strict):
                 if not ok:
                     errs.append(aw + ": attach must be {\"actor\": id, \"dx\", \"dy\" (-" + str(L["maxOffset"]) + " to " +
                                 str(L["maxOffset"]) + "), and one of \"at\" (0 to 1) or \"ms\"}")
-                elif t.get("actor") not in ids or t.get("actor") == a.get("id"):
+                elif not isinstance(t.get("actor"), str) or t["actor"] not in ids or t["actor"] == a.get("id"):
                     errs.append(aw + ": attach must name another actor of this skit")
-                else:
+                elif aid_ok:
                     links[a["id"]] = t["actor"]
             steps = a.get("steps")
             if not isinstance(steps, list) or len(steps) > L["maxSteps"] or (not steps and "follow" not in a):
@@ -373,7 +403,7 @@ def check_skits(skits, sheets, errs, strict):
                 steps = []
             for i, s in enumerate(steps):
                 sw = aw + " step " + str(i)
-                if not isinstance(s, dict) or s.get("do") not in STEP_KEYS:
+                if not isinstance(s, dict) or not isinstance(s.get("do"), str) or s["do"] not in STEP_KEYS:
                     errs.append(sw + ": do must be move, hold, sheet or once")
                     continue
                 need = STEP_KEYS[s["do"]]
@@ -384,7 +414,7 @@ def check_skits(skits, sheets, errs, strict):
                     errs.append(sw + ": from and to must be " + str(L["minX"]) + " to " + str(L["maxX"]))
                 if s["do"] in ("move", "hold") and not is_int(s.get("ms"), 1, max_ms):
                     errs.append(sw + ": ms out of range (1 to " + str(max_ms) + ")")
-                if s["do"] == "sheet" and s.get("sheet") not in sheets:
+                if s["do"] == "sheet" and (not isinstance(s.get("sheet"), str) or s["sheet"] not in sheets):
                     errs.append(sw + ": sheet " + repr(s.get("sheet")) + " is not a sheet of this catalog")
             if "follow" not in a and "attach" not in a and "x" not in a and \
                     not any(isinstance(s, dict) and s.get("do") == "move" for s in steps):
@@ -452,7 +482,7 @@ def validate(doc, root=None, raw_len=0, strict=False):
         return ["document is not an object"]
     for k in doc:
         if k not in DOC_KEYS:
-            errs.append("document: unknown field " + k)
+            errs.append("document: unknown field " + key_text(k))
     if doc.get("format") != "weirdmode-catalog":
         errs.append("document: format must be weirdmode-catalog")
     if doc.get("version") != 1 or isinstance(doc.get("version"), bool):
@@ -478,13 +508,13 @@ def validate(doc, root=None, raw_len=0, strict=False):
         return errs + ["document: assets must be a list of 1 to 500"]
     seen, last_added = set(), ""
     for n, a in enumerate(assets):
-        where = "asset " + str(n) + " (" + str(a.get("id") if isinstance(a, dict) else "?") + ")"
+        where = "asset " + str(n) + " (" + (label(a.get("id")) if isinstance(a, dict) else "?") + ")"
         if not isinstance(a, dict):
             errs.append(where + ": not an object")
             continue
         for k in a:
             if k not in ASSET_KEYS:
-                errs.append(where + ": unknown field " + k)
+                errs.append(where + ": unknown field " + key_text(k))
         if not isinstance(a.get("id"), str) or not ID.match(a["id"]):
             errs.append(where + ": id")
         elif a["id"] in seen:
@@ -503,15 +533,13 @@ def validate(doc, root=None, raw_len=0, strict=False):
             errs.append(where + ": added")
         else:
             last_added = max(last_added, a["added"])
-        tags = a.get("tags", [])
-        if not isinstance(tags, list) or len(tags) > 8 or len(set(tags)) != len(tags) or \
-                not all(isinstance(t, str) and TAG.match(t) for t in tags):
+        if not tags_ok(a.get("tags", [])):
             errs.append(where + ": tags")
         if a.get("on", "any") not in ("any", "light", "dark"):
             errs.append(where + ": on")
         if "months" in a:
             m = a["months"]
-            if not isinstance(m, list) or not m or len(set(m)) != len(m) or not all(is_int(x, 1, 12) for x in m):
+            if not isinstance(m, list) or not m or not all(is_int(x, 1, 12) for x in m) or len(set(m)) != len(m):
                 errs.append(where + ": months")
         if "tile" in a and not isinstance(a["tile"], bool):
             errs.append(where + ": tile")
@@ -519,7 +547,8 @@ def validate(doc, root=None, raw_len=0, strict=False):
         if "crop" in a:
             c = a["crop"]
             ok = isinstance(c, list) and len(c) == 4 and all(is_int(x, 0, 4096) for x in c)
-            if not ok or not (c[0] < c[2] <= a.get("width", 0) and c[1] < c[3] <= a.get("height", 0)):
+            cw, ch = a.get("width"), a.get("height")
+            if not ok or (is_int(cw, 0, 4096) and is_int(ch, 0, 4096) and not (c[0] < c[2] <= cw and c[1] < c[3] <= ch)):
                 errs.append(where + ": crop")
         if "dark" in a:
             d = a["dark"]
@@ -528,7 +557,7 @@ def validate(doc, root=None, raw_len=0, strict=False):
             else:
                 for k in d:
                     if k not in DARK_KEYS:
-                        errs.append(where + ": dark: unknown field " + k)
+                        errs.append(where + ": dark: unknown field " + key_text(k))
                 if a.get("on", "any") == "dark":
                     errs.append(where + ": an asset with on=dark has no dark variant")
                 check_file_fields(where + " dark", d, errs, root)
@@ -547,6 +576,17 @@ def validate(doc, root=None, raw_len=0, strict=False):
     return errs
 
 
+def no_duplicate_keys(pairs):
+    keys = [k for k, _ in pairs]
+    if len(set(keys)) != len(keys):
+        raise ValueError("a key is given twice in one object")
+    return dict(pairs)
+
+
+def no_constant(name):
+    raise ValueError("%s is not JSON" % name)
+
+
 def main(argv):
     args, root, strict = list(argv[1:]), None, False
     if "--strict" in args:
@@ -558,9 +598,14 @@ def main(argv):
     if len(args) != 1:
         print(__doc__.strip().splitlines()[2].strip())
         return 2
-    raw = open(args[0], "rb").read()
     try:
-        doc = json.loads(raw.decode("utf-8"))
+        with open(args[0], "rb") as fh:
+            raw = fh.read()
+    except OSError as e:
+        print("cannot read the document: %s" % (e.strerror or "unreadable"))
+        return 1
+    try:
+        doc = json.loads(raw.decode("utf-8"), object_pairs_hook=no_duplicate_keys, parse_constant=no_constant)
     except Exception as e:
         print("not JSON: " + str(e))
         return 1

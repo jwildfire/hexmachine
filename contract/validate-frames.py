@@ -272,7 +272,7 @@ def validate(doc, root, raw_len=0, strict=True):
         sheet = sheets[sid]
         path = e["file"]
         if isinstance(path, str) and path in files:
-            errs.append(where + ": file %s is named by another entry" % path)
+            errs.append(where + ": file %r is named by another entry" % (path,))
             continue
         if isinstance(path, str):          # a list or object is not hashable: add only a string
             files.add(path)

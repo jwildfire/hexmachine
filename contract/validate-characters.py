@@ -53,6 +53,11 @@ OWNER_KEYS = ("id", "name", "alt", "clips")
 CLIP_KEYS = ("state", "look", "sheet", "asset", "play", "scale", "faces", "travels", "then", "feet", "stride")
 
 
+def key_text(k):
+    """A key for a message: as it is when plain, else quoted."""
+    return k if isinstance(k, str) and re.match(r"^[A-Za-z0-9_-]{1,40}$", k) else repr(k)
+
+
 def id_ok(v):
     return isinstance(v, str) and bool(ID.match(v)) and v not in TRAPS
 
@@ -82,9 +87,12 @@ def catalog_index(cat):
     """(sheets by id, assets by id, skit ids) of a catalog document; empty when it is not one."""
     if not isinstance(cat, dict):
         return {}, {}, set()
-    sheets = dict((s["id"], s) for s in cat.get("sheets") or [] if isinstance(s, dict) and isinstance(s.get("id"), str))
-    assets = dict((a["id"], a) for a in cat.get("assets") or [] if isinstance(a, dict) and isinstance(a.get("id"), str))
-    skits = set(k["id"] for k in cat.get("skits") or [] if isinstance(k, dict) and isinstance(k.get("id"), str))
+    def items(key):
+        v = cat.get(key)
+        return v if isinstance(v, list) else []
+    sheets = dict((s["id"], s) for s in items("sheets") if isinstance(s, dict) and isinstance(s.get("id"), str))
+    assets = dict((a["id"], a) for a in items("assets") if isinstance(a, dict) and isinstance(a.get("id"), str))
+    skits = set(k["id"] for k in items("skits") if isinstance(k, dict) and isinstance(k.get("id"), str))
     return sheets, assets, skits
 
 
@@ -117,7 +125,7 @@ def check_clip(where, c, sheets, assets, errs, states=None):
         return None
     for k in c:
         if k not in CLIP_KEYS:
-            errs.append(where + ": unknown field " + str(k))
+            errs.append(where + ": unknown field " + key_text(k))
     st, look = c.get("state"), c.get("look")
     st_ok = isinstance(st, str)
     if not st_ok:
@@ -199,7 +207,7 @@ def check_owners(kind, owners, sheets, assets, seen_ids, used, errs, states=None
             continue
         for k in o:
             if k not in OWNER_KEYS:
-                errs.append(where + ": unknown field " + str(k))
+                errs.append(where + ": unknown field " + key_text(k))
         oid = o.get("id")
         if not id_ok(oid):
             errs.append(where + ": id must be lower case letters, digits and dashes (64 at most), not an object-key name")
@@ -256,7 +264,7 @@ def validate(doc, catalog, catalog_raw=None, raw_len=0):
         return ["document is not an object"]
     for k in doc:
         if k not in DOC_KEYS:
-            errs.append("document: unknown field " + str(k))
+            errs.append("document: unknown field " + key_text(k))
     for k in DOC_KEYS:
         if k not in doc:
             errs.append("document: %s is missing" % k)
@@ -305,7 +313,8 @@ def validate(doc, catalog, catalog_raw=None, raw_len=0):
             errs.append(where + ": sheet %r is not in the catalog" % (u["sheet"],))
         elif u["sheet"] in used or u["sheet"] in unc_ids:
             errs.append(where + ": sheet %s is classified twice" % u["sheet"])
-        unc_ids.add(u["sheet"])
+        if isinstance(u["sheet"], str):
+            unc_ids.add(u["sheet"])
         if not id_ok(u["reason"]):
             errs.append(where + ": reason must be lower case words joined by dashes")
     for sid in sheets:
@@ -322,13 +331,13 @@ def validate(doc, catalog, catalog_raw=None, raw_len=0):
     lists = {"assets": assets, "skits": skits, "sheets": sheets}
     for kind, m in cast.items():
         if kind not in CAST_KINDS:
-            errs.append("cast: unknown kind %s (assets, skits or sheets)" % kind)
+            errs.append("cast: unknown kind %r (assets, skits or sheets)" % (kind,))
             continue
         if not isinstance(m, dict):
             errs.append("cast.%s: must be an object" % kind)
             continue
         for cid, who in m.items():
-            where = "cast.%s.%s" % (kind, cid)
+            where = "cast.%s.%s" % (kind, cid if id_ok(cid) else repr(cid))
             if not id_ok(cid):
                 errs.append(where + ": bad id (lower case, digits, dashes; not an object-key name)")
             elif cid not in lists[kind]:
@@ -339,7 +348,7 @@ def validate(doc, catalog, catalog_raw=None, raw_len=0):
                 errs.append(where + ": must be a list of 1 to %d different character ids" % MAX_CAST)
                 continue
             for c in who:
-                if c not in chars:
+                if not isinstance(c, str) or c not in chars:
                     errs.append(where + ": %r is not a character" % (c,))
     return errs
 
@@ -356,10 +365,14 @@ def main(argv):
     if len(args) != 2:
         print(__doc__.strip().splitlines()[2].strip())
         return 2
-    with open(args[0], "rb") as f:
-        raw = f.read()
-    with open(args[1], "rb") as f:
-        craw = f.read()
+    try:
+        with open(args[0], "rb") as f:
+            raw = f.read()
+        with open(args[1], "rb") as f:
+            craw = f.read()
+    except OSError as e:
+        print("cannot read a file: %s" % (e.strerror or "unreadable"))
+        return 1
     try:
         doc = json.loads(raw.decode("utf-8"), object_pairs_hook=no_duplicate_keys)
         cat = json.loads(craw.decode("utf-8"))

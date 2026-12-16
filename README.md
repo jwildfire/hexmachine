@@ -81,7 +81,9 @@ async function play(canvas, characterId, state) {
   const owner = [...chars.characters, ...chars.props].find((o) => o.id === characterId);
   const clip = owner && owner.clips.find((c) => c.state === state && c.look === "plain" && c.sheet);
   const sheet = clip && cat.sheets.find((s) => s.id === clip.sheet);
-  if (!sheet || !/^skits\/[a-z0-9._-]+$/.test(sheet.file)) return;  // only a sheet clip in skits/
+  const f = sheet && sheet.file;
+  // only a sheet picture in skits/: a bare name (letter or digit first, 64 characters at most), ending .png, no ".."
+  if (typeof f !== "string" || f.includes("..") || !f.endsWith(".png") || !/^skits\/[a-z0-9][a-z0-9._-]{0,63}$/.test(f)) return;
   const img = new Image();
   img.src = sheet.file;
   await img.decode();
@@ -157,7 +159,7 @@ python3 -I contract/validate-frames.py frames-v1.json --root .
 
 ## Versions
 
-Tags (`v0.1.0` to `v1.0.0`) mean the catalog. `v1` in a file name means the shape of that file. They are separate.
+Tags (`v0.1.0`, `v0.2.0`, and so on) mean the catalog. `v1` in a file name means the shape of that file. They are separate.
 
 | Release | What it added |
 |---|---|
@@ -169,6 +171,7 @@ Tags (`v0.1.0` to `v1.0.0`) mean the catalog. `v1` in a file name means the shap
 | v0.4.0 | Backgrounds. |
 | v0.5.0 | The rebuilt site (Library, a page per character, Builder, About, Archive), the stage script and two demos. |
 | v0.6.0 | Frame data and the Aseprite script. |
+| v0.6.1 | Stricter validators (no symbolic links, no repeated keys, plain errors for broken input) and a site icon. No picture or data file changed. |
 
 ## License and credit
 
