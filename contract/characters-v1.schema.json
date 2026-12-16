@@ -2,7 +2,7 @@
  "$schema": "https://json-schema.org/draft/2020-12/schema",
  "$id": "characters-v1.schema.json",
  "title": "Hex Machine characters, version 1",
- "description": "The characters file (characters-v1.json), read together with the catalog it names (catalog-v1.json). contract/validate-characters.py is the oracle and checks all of this without a schema library, plus what a schema cannot say (noted in descriptions): every sheet and asset id a clip names is in the catalog; the catalog's sha256 matches; play agrees with the catalog (an asset without frames is a still, a sheet is a loop when its loop is true, else once); within one owner, every state has a clip in look plain, and no two clips share state, look and scale; then names a state the same owner has; feet lie inside the picture's cell; each catalog picture is a clip at most once; every catalog sheet is a clip or unclassified, and every catalog asset of type character is a clip; character and prop ids are one set; cast ids are in the catalog and cast lists name characters only. A key given twice in one object is refused. The document is at most 65536 bytes.",
+ "description": "The characters file (characters-v1.json), read together with the catalog it names (catalog-v1.json). contract/validate-characters.py is the oracle and checks all of this without a schema library, plus what a schema cannot say (noted in descriptions): every sheet and asset id a clip names is in the catalog; the catalog's sha256 matches; play agrees with the catalog (an asset without frames is a still, a sheet is a loop when its loop is true, else once); within one owner, every state has a clip in look plain, and no two clips share state, look and scale; every clip's state and then is one of the document's states; then names a state the same owner has; feet lie inside the picture's cell; each catalog picture is a clip at most once; every catalog sheet is a clip or unclassified, and every catalog asset of type character is a clip; character and prop ids are one set; cast ids are in the catalog and cast lists name characters only. A key given twice in one object is refused. The document is at most 65536 bytes.",
  "type": "object",
  "additionalProperties": false,
  "required": [
@@ -80,35 +80,14 @@
    }
   },
   "states": {
-   "const": [
-    "sit",
-    "stand",
-    "wave",
-    "cheer",
-    "loaf",
-    "sleep",
-    "peek",
-    "jump",
-    "walk",
-    "run",
-    "march",
-    "cast",
-    "fish",
-    "look-up",
-    "lift",
-    "face",
-    "roll",
-    "hover",
-    "beam",
-    "shine",
-    "leap",
-    "rise",
-    "light",
-    "glow",
-    "topple",
-    "sink"
-   ],
-   "description": "The one shared list of state names (validate-characters.py, STATES), in its order. Every clip's state and then is one of these."
+   "type": "array",
+   "minItems": 1,
+   "maxItems": 64,
+   "uniqueItems": true,
+   "items": {
+    "$ref": "#/$defs/state"
+   },
+   "description": "The file's own list of state names, the authority for this file (a reader takes it as it is; order does not matter, and a new release may add words). Every clip's state and then is one of these (the validator checks that). This folder writes its build list (validate-characters.py, STATES), in that order."
   },
   "characters": {
    "type": "array",
@@ -296,34 +275,8 @@
    "description": "One catalog picture for one owner, one look, one state. The picture's file, size, frames, speed and checksum are the catalog's, never repeated here.",
    "properties": {
     "state": {
-     "enum": [
-      "sit",
-      "stand",
-      "wave",
-      "cheer",
-      "loaf",
-      "sleep",
-      "peek",
-      "jump",
-      "walk",
-      "run",
-      "march",
-      "cast",
-      "fish",
-      "look-up",
-      "lift",
-      "face",
-      "roll",
-      "hover",
-      "beam",
-      "shine",
-      "leap",
-      "rise",
-      "light",
-      "glow",
-      "topple",
-      "sink"
-     ]
+     "$ref": "#/$defs/state",
+     "description": "One of the file's states."
     },
     "look": {
      "type": "string",
@@ -383,35 +336,8 @@
      "description": "true: a cycle drawn in place, meant to be moved across the page while it plays."
     },
     "then": {
-     "enum": [
-      "sit",
-      "stand",
-      "wave",
-      "cheer",
-      "loaf",
-      "sleep",
-      "peek",
-      "jump",
-      "walk",
-      "run",
-      "march",
-      "cast",
-      "fish",
-      "look-up",
-      "lift",
-      "face",
-      "roll",
-      "hover",
-      "beam",
-      "shine",
-      "leap",
-      "rise",
-      "light",
-      "glow",
-      "topple",
-      "sink"
-     ],
-     "description": "Only on a clip that plays once: the state to fall into after it."
+     "$ref": "#/$defs/state",
+     "description": "Only on a clip that plays once: the state to fall into after it, one of the file's states and one the same owner has."
     },
     "feet": {
      "type": "array",
@@ -431,6 +357,30 @@
      "description": "Pixels one cycle carries the owner, only when travels. Absent until measured."
     }
    }
+  },
+  "state": {
+   "type": "string",
+   "pattern": "^[a-z0-9][a-z0-9-]{0,31}$",
+   "not": {
+    "enum": [
+     "__definegetter__",
+     "__definesetter__",
+     "__lookupgetter__",
+     "__lookupsetter__",
+     "__proto__",
+     "constructor",
+     "hasownproperty",
+     "isprototypeof",
+     "propertyisenumerable",
+     "prototype",
+     "then",
+     "tojson",
+     "tolocalestring",
+     "tostring",
+     "valueof"
+    ]
+   },
+   "description": "A state word: lower case letters, digits and dashes, 32 at most, never a name every JavaScript object already has."
   }
  }
 }

@@ -278,7 +278,7 @@
   }
  ],
  "limits": {
-  "maxSheets": 48,
+  "maxSheets": 64,
   "maxSheetBytes": 200000,
   "maxSheetWidth": 2048,
   "maxSheetHeight": 2048,

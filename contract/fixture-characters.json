@@ -9,7 +9,7 @@
  "license": "MIT",
  "catalog": {
   "file": "fixture-catalog.json",
-  "sha256": "b5a8e48311cc6c3bd0919594de8939c9b7f56781eb105b6487cef332013c4ba1"
+  "sha256": "1bd7a90f0ab8cda88cc2b5b01aeb4f68aa065ba252c57a7ba5f1f86120725fcf"
  },
  "states": [
   "sit",
@@ -37,7 +37,10 @@
   "light",
   "glow",
   "topple",
-  "sink"
+  "sink",
+  "pounce",
+  "type",
+  "dance"
  ],
  "characters": [
   {

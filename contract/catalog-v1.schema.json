@@ -86,7 +86,7 @@
   },
   "sheets": {
    "type": "array",
-   "maxItems": 48,
+   "maxItems": 64,
    "items": {
     "$ref": "#/$defs/sheet"
    }
@@ -708,7 +708,7 @@
    ],
    "properties": {
     "maxSheets": {
-     "const": 48
+     "const": 64
     },
     "maxSheetBytes": {
      "const": 200000

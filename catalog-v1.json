@@ -4,7 +4,7 @@
  "name": "orange",
  "title": "Orange the cat",
  "home": "https://jwildfire.github.io/hexmachine/",
- "updated": "2026-12-14",
+ "updated": "2026-12-15",
  "credit": "Orange the cat, from the Hex Machine",
  "license": "MIT",
  "types": {
@@ -2460,6 +2460,550 @@
     "hanukkah",
     "plays-once"
    ]
+  },
+  {
+   "id": "orange-sit",
+   "name": "Orange sitting",
+   "alt": "Orange the cat sitting, his tail tip twitching; he blinks and looks around.",
+   "file": "skits/orange-sit.png",
+   "width": 1972,
+   "height": 127,
+   "cellWidth": 116,
+   "cellHeight": 127,
+   "frames": 17,
+   "fps": 5,
+   "loop": true,
+   "bytes": 44754,
+   "sha256": "84c8df550a1b557fe93320c187a764de7e821fd9bad4932b92291d91db8a7eb2",
+   "added": "2026-12-15",
+   "tags": [
+    "orange",
+    "sit",
+    "idle"
+   ]
+  },
+  {
+   "id": "orange-stand",
+   "name": "Orange standing",
+   "alt": "Orange the cat standing on four legs, swaying his tail; he blinks and looks around.",
+   "file": "skits/orange-stand.png",
+   "width": 2002,
+   "height": 114,
+   "cellWidth": 182,
+   "cellHeight": 114,
+   "frames": 11,
+   "fps": 5,
+   "loop": true,
+   "bytes": 52505,
+   "sha256": "6f4838810c40e4575c2ff1a3dc95c7e8baabcd64e097d65af0008ce21798a249",
+   "added": "2026-12-15",
+   "tags": [
+    "orange",
+    "stand",
+    "idle"
+   ]
+  },
+  {
+   "id": "orange-wave",
+   "name": "Orange waving",
+   "alt": "Orange the cat sitting, raising a paw to wave hello.",
+   "file": "skits/orange-wave.png",
+   "width": 1518,
+   "height": 123,
+   "cellWidth": 138,
+   "cellHeight": 123,
+   "frames": 11,
+   "fps": 8,
+   "loop": false,
+   "bytes": 45135,
+   "sha256": "1ec5791b9eb28aec53e4a27e6b7f25882ec7a3d7bbb0716c00f9ffa78b0b112f",
+   "added": "2026-12-15",
+   "tags": [
+    "orange",
+    "wave",
+    "plays-once"
+   ]
+  },
+  {
+   "id": "orange-type",
+   "name": "Orange typing",
+   "alt": "Orange the cat sitting at a small laptop, typing with his paws.",
+   "file": "skits/orange-type.png",
+   "width": 1216,
+   "height": 123,
+   "cellWidth": 152,
+   "cellHeight": 123,
+   "frames": 8,
+   "fps": 8,
+   "loop": true,
+   "bytes": 51843,
+   "sha256": "efa7ec5e14a0ca525a54d9d7559dccd6fc30690937c69fad12440787ac766365",
+   "added": "2026-12-15",
+   "tags": [
+    "orange",
+    "laptop"
+   ]
+  },
+  {
+   "id": "orange-sleep",
+   "name": "Orange asleep",
+   "alt": "Orange the cat asleep in a loaf, breathing softly.",
+   "file": "skits/orange-sleep.png",
+   "width": 1056,
+   "height": 72,
+   "cellWidth": 132,
+   "cellHeight": 72,
+   "frames": 8,
+   "fps": 4,
+   "loop": true,
+   "bytes": 35789,
+   "sha256": "ce64d706757cf9390dc5cae482b28a1bc1dc2ebd76c577d7f09b734bb41c5931",
+   "added": "2026-12-15",
+   "tags": [
+    "orange",
+    "sleep",
+    "idle"
+   ]
+  },
+  {
+   "id": "orange-pounce",
+   "name": "Orange pouncing",
+   "alt": "Orange the cat crouches, wiggles, leaps, lands and sits.",
+   "file": "skits/orange-pounce.png",
+   "width": 2002,
+   "height": 126,
+   "cellWidth": 182,
+   "cellHeight": 126,
+   "frames": 11,
+   "fps": 8,
+   "loop": false,
+   "bytes": 58494,
+   "sha256": "68b0c24c739c25d39c96012fd6da74cda0febf7652059f6d6c68a9960a80b00f",
+   "added": "2026-12-15",
+   "tags": [
+    "orange",
+    "pounce",
+    "plays-once"
+   ]
+  },
+  {
+   "id": "frog-stand",
+   "name": "Frog standing",
+   "alt": "A frog standing with a rainbow flag rippling in the wind; it blinks.",
+   "file": "skits/frog-stand.png",
+   "width": 432,
+   "height": 92,
+   "cellWidth": 54,
+   "cellHeight": 92,
+   "frames": 8,
+   "fps": 6,
+   "loop": true,
+   "bytes": 9480,
+   "sha256": "c9543454c527e527f4eaaad7a90aba3dd5ffb18a6643e21fb26ed7c1bf416f3f",
+   "added": "2026-12-15",
+   "tags": [
+    "frog",
+    "stand",
+    "idle"
+   ]
+  },
+  {
+   "id": "frog-wave",
+   "name": "Frog waving",
+   "alt": "A frog holding a rainbow flag waves its free hand.",
+   "file": "skits/frog-wave.png",
+   "width": 638,
+   "height": 92,
+   "cellWidth": 58,
+   "cellHeight": 92,
+   "frames": 11,
+   "fps": 8,
+   "loop": false,
+   "bytes": 9525,
+   "sha256": "ac98d6a7122c007971b7d76d7a08da8970de39fb2331cd343916f2bbedd79a6a",
+   "added": "2026-12-15",
+   "tags": [
+    "frog",
+    "wave",
+    "plays-once"
+   ]
+  },
+  {
+   "id": "orange-dance-plain",
+   "name": "Orange dancing",
+   "alt": "Orange the cat dancing.",
+   "file": "skits/orange-dance-plain.png",
+   "width": 1400,
+   "height": 246,
+   "cellWidth": 200,
+   "cellHeight": 246,
+   "frames": 7,
+   "fps": 4,
+   "loop": true,
+   "bytes": 107649,
+   "sha256": "7f70b328529d8cf080bb1199391dca612baab22e7be6ecb982193ec4998c1447",
+   "added": "2026-12-15",
+   "tags": [
+    "orange",
+    "dance"
+   ]
+  },
+  {
+   "id": "orange-dance-astronaut",
+   "name": "Orange dancing, astronaut",
+   "alt": "Orange the cat dancing in an astronaut suit.",
+   "file": "skits/orange-dance-astronaut.png",
+   "width": 1484,
+   "height": 230,
+   "cellWidth": 212,
+   "cellHeight": 230,
+   "frames": 7,
+   "fps": 4,
+   "loop": true,
+   "bytes": 113063,
+   "sha256": "14a30e277b107df5ccb8ab581e6237f1e6839b7cdbf554fd482eb30deeff5949",
+   "added": "2026-12-15",
+   "tags": [
+    "orange",
+    "dance",
+    "astronaut"
+   ]
+  },
+  {
+   "id": "orange-dance-birthday",
+   "name": "Orange dancing, birthday",
+   "alt": "Orange the cat dancing in a birthday hat.",
+   "file": "skits/orange-dance-birthday.png",
+   "width": 1582,
+   "height": 259,
+   "cellWidth": 226,
+   "cellHeight": 259,
+   "frames": 7,
+   "fps": 4,
+   "loop": true,
+   "bytes": 114833,
+   "sha256": "54ca836a44b71ac556eb2ef9042fe3e96e6881b21d6962033b695c1b14419fff",
+   "added": "2026-12-15",
+   "tags": [
+    "orange",
+    "dance",
+    "birthday"
+   ]
+  },
+  {
+   "id": "orange-dance-chef",
+   "name": "Orange dancing, chef",
+   "alt": "Orange the cat dancing in a chef's hat and coat.",
+   "file": "skits/orange-dance-chef.png",
+   "width": 1526,
+   "height": 255,
+   "cellWidth": 218,
+   "cellHeight": 255,
+   "frames": 7,
+   "fps": 4,
+   "loop": true,
+   "bytes": 115624,
+   "sha256": "66eb258bcc82920e39be62c6c41aa3162b526bfd5727ecbddb0d7ba7ffde4ffe",
+   "added": "2026-12-15",
+   "tags": [
+    "orange",
+    "dance",
+    "chef"
+   ]
+  },
+  {
+   "id": "orange-dance-detective",
+   "name": "Orange dancing, detective",
+   "alt": "Orange the cat dancing in a detective's hat and coat.",
+   "file": "skits/orange-dance-detective.png",
+   "width": 1554,
+   "height": 238,
+   "cellWidth": 222,
+   "cellHeight": 238,
+   "frames": 7,
+   "fps": 4,
+   "loop": true,
+   "bytes": 128190,
+   "sha256": "07551f9ad3c249190105fcf7c089cfe7e67c1727ff46f1eaf6e618852adbc522",
+   "added": "2026-12-15",
+   "tags": [
+    "orange",
+    "dance",
+    "detective"
+   ]
+  },
+  {
+   "id": "orange-dance-discgolfer",
+   "name": "Orange dancing, disc golfer",
+   "alt": "Orange the cat dancing in disc golf gear.",
+   "file": "skits/orange-dance-discgolfer.png",
+   "width": 1512,
+   "height": 242,
+   "cellWidth": 216,
+   "cellHeight": 242,
+   "frames": 7,
+   "fps": 4,
+   "loop": true,
+   "bytes": 113981,
+   "sha256": "692ad6cf579b7dd3d90bf59925e4ebe9af504127c9935f13407296babe98cdec",
+   "added": "2026-12-15",
+   "tags": [
+    "orange",
+    "dance",
+    "discgolfer"
+   ]
+  },
+  {
+   "id": "orange-dance-doctor",
+   "name": "Orange dancing, doctor",
+   "alt": "Orange the cat dancing in a doctor's coat.",
+   "file": "skits/orange-dance-doctor.png",
+   "width": 1610,
+   "height": 220,
+   "cellWidth": 230,
+   "cellHeight": 220,
+   "frames": 7,
+   "fps": 4,
+   "loop": true,
+   "bytes": 114061,
+   "sha256": "07b311efa65def8763ff81db0e1d3ff09f384d7ea7460a8855f670e282d4e9af",
+   "added": "2026-12-15",
+   "tags": [
+    "orange",
+    "dance",
+    "doctor"
+   ]
+  },
+  {
+   "id": "orange-dance-elf",
+   "name": "Orange dancing, elf",
+   "alt": "Orange the cat dancing in an elf costume.",
+   "file": "skits/orange-dance-elf.png",
+   "width": 1512,
+   "height": 246,
+   "cellWidth": 216,
+   "cellHeight": 246,
+   "frames": 7,
+   "fps": 4,
+   "loop": true,
+   "bytes": 112404,
+   "sha256": "be067bcfe6aac904f6739bbda55712ca40f5ae9194700b316c034bd309a3ab3b",
+   "added": "2026-12-15",
+   "tags": [
+    "orange",
+    "dance",
+    "elf"
+   ]
+  },
+  {
+   "id": "orange-dance-hacker",
+   "name": "Orange dancing, hacker",
+   "alt": "Orange the cat dancing in a hoodie.",
+   "file": "skits/orange-dance-hacker.png",
+   "width": 1680,
+   "height": 230,
+   "cellWidth": 240,
+   "cellHeight": 230,
+   "frames": 7,
+   "fps": 4,
+   "loop": true,
+   "bytes": 107891,
+   "sha256": "8dd0f6c18b0d46a9e0ba1e68eb564312f352f490340377afafd4a55a83aa78de",
+   "added": "2026-12-15",
+   "tags": [
+    "orange",
+    "dance",
+    "hacker"
+   ]
+  },
+  {
+   "id": "orange-dance-hero",
+   "name": "Orange dancing, hero",
+   "alt": "Orange the cat dancing in a superhero cape and mask.",
+   "file": "skits/orange-dance-hero.png",
+   "width": 1652,
+   "height": 235,
+   "cellWidth": 236,
+   "cellHeight": 235,
+   "frames": 7,
+   "fps": 4,
+   "loop": true,
+   "bytes": 115861,
+   "sha256": "11e2e40414d11d71e78f1b9f641333c6586af7ec5332a6b3dafa54e1a21de09e",
+   "added": "2026-12-15",
+   "tags": [
+    "orange",
+    "dance",
+    "hero"
+   ]
+  },
+  {
+   "id": "orange-dance-king",
+   "name": "Orange dancing, king",
+   "alt": "Orange the cat dancing in a crown and robe.",
+   "file": "skits/orange-dance-king.png",
+   "width": 1582,
+   "height": 244,
+   "cellWidth": 226,
+   "cellHeight": 244,
+   "frames": 7,
+   "fps": 4,
+   "loop": true,
+   "bytes": 137543,
+   "sha256": "d177cf8955eece0fb73a2159e499e2226c85f6381498b92adc48b7ef0390abde",
+   "added": "2026-12-15",
+   "tags": [
+    "orange",
+    "dance",
+    "king"
+   ]
+  },
+  {
+   "id": "orange-dance-newyear",
+   "name": "Orange dancing, New Year",
+   "alt": "Orange the cat dancing in a party hat, with a sparkler.",
+   "file": "skits/orange-dance-newyear.png",
+   "width": 1498,
+   "height": 248,
+   "cellWidth": 214,
+   "cellHeight": 248,
+   "frames": 7,
+   "fps": 4,
+   "loop": true,
+   "bytes": 119393,
+   "sha256": "97ceae30b215af977847973505be9fcf06d4b3bbd3b802980f2caef216c0a536",
+   "added": "2026-12-15",
+   "tags": [
+    "orange",
+    "dance",
+    "newyear"
+   ]
+  },
+  {
+   "id": "orange-dance-pirate",
+   "name": "Orange dancing, pirate",
+   "alt": "Orange the cat dancing in a pirate costume.",
+   "file": "skits/orange-dance-pirate.png",
+   "width": 1652,
+   "height": 244,
+   "cellWidth": 236,
+   "cellHeight": 244,
+   "frames": 7,
+   "fps": 4,
+   "loop": true,
+   "bytes": 124174,
+   "sha256": "21fbd202ddcbeca3f70771d7ff601a034a8d122ec13d7da7a19c83a71ab9d1b1",
+   "added": "2026-12-15",
+   "tags": [
+    "orange",
+    "dance",
+    "pirate"
+   ]
+  },
+  {
+   "id": "orange-dance-pointguard",
+   "name": "Orange dancing, point guard",
+   "alt": "Orange the cat dancing in a basketball jersey.",
+   "file": "skits/orange-dance-pointguard.png",
+   "width": 1554,
+   "height": 244,
+   "cellWidth": 222,
+   "cellHeight": 244,
+   "frames": 7,
+   "fps": 4,
+   "loop": true,
+   "bytes": 107012,
+   "sha256": "2282c09f68e4795bb4a143186616cf0e9f6f0aaaa227230b56e237a1ad32e0e2",
+   "added": "2026-12-15",
+   "tags": [
+    "orange",
+    "dance",
+    "pointguard"
+   ]
+  },
+  {
+   "id": "orange-dance-reindeer",
+   "name": "Orange dancing, reindeer",
+   "alt": "Orange the cat dancing in reindeer antlers.",
+   "file": "skits/orange-dance-reindeer.png",
+   "width": 1442,
+   "height": 251,
+   "cellWidth": 206,
+   "cellHeight": 251,
+   "frames": 7,
+   "fps": 4,
+   "loop": true,
+   "bytes": 109097,
+   "sha256": "d947ac3c83f8d026a98bd4f93af8c75c72f0f9ac067e8fc1469c6dcbd61787c6",
+   "added": "2026-12-15",
+   "tags": [
+    "orange",
+    "dance",
+    "reindeer"
+   ]
+  },
+  {
+   "id": "orange-dance-santa",
+   "name": "Orange dancing, santa",
+   "alt": "Orange the cat dancing in a Santa hat.",
+   "file": "skits/orange-dance-santa.png",
+   "width": 1554,
+   "height": 236,
+   "cellWidth": 222,
+   "cellHeight": 236,
+   "frames": 7,
+   "fps": 4,
+   "loop": true,
+   "bytes": 116628,
+   "sha256": "e9f2c629c3dd534d9625be47dc6cb82c4d2dceed33bbe6b2c42f1ba42941f319",
+   "added": "2026-12-15",
+   "tags": [
+    "orange",
+    "dance",
+    "santa"
+   ]
+  },
+  {
+   "id": "orange-dance-winter",
+   "name": "Orange dancing, winter",
+   "alt": "Orange the cat dancing in winter clothes.",
+   "file": "skits/orange-dance-winter.png",
+   "width": 1498,
+   "height": 240,
+   "cellWidth": 214,
+   "cellHeight": 240,
+   "frames": 7,
+   "fps": 4,
+   "loop": true,
+   "bytes": 106799,
+   "sha256": "e07d039ff5768651ae82df7ee2456c5d7f2c2ffe42bc837bb990884ab006f366",
+   "added": "2026-12-15",
+   "tags": [
+    "orange",
+    "dance",
+    "winter"
+   ]
+  },
+  {
+   "id": "orange-dance-wizard",
+   "name": "Orange dancing, wizard",
+   "alt": "Orange the cat dancing in a wizard's hat and robe.",
+   "file": "skits/orange-dance-wizard.png",
+   "width": 1596,
+   "height": 255,
+   "cellWidth": 228,
+   "cellHeight": 255,
+   "frames": 7,
+   "fps": 4,
+   "loop": true,
+   "bytes": 120231,
+   "sha256": "cdcd895bc05cb84f6c3cf5b752056d68eec8cc8684196cc0b3f28780f4131453",
+   "added": "2026-12-15",
+   "tags": [
+    "orange",
+    "dance",
+    "wizard"
+   ]
   }
  ],
  "skits": [
@@ -2937,7 +3481,7 @@
   }
  ],
  "limits": {
-  "maxSheets": 48,
+  "maxSheets": 64,
   "maxSheetBytes": 200000,
   "maxSheetWidth": 2048,
   "maxSheetHeight": 2048,

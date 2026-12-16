@@ -4,12 +4,12 @@
  "name": "orange",
  "title": "Orange the cat",
  "home": "https://jwildfire.github.io/hexmachine/",
- "updated": "2026-12-14",
+ "updated": "2026-12-15",
  "credit": "Orange the cat, from the Hex Machine",
  "license": "MIT",
  "catalog": {
   "file": "catalog-v1.json",
-  "sha256": "def610820adb8ff78d8d7a8828316c26a4b9c8e6c1acef1744f2e3f5b7c47064"
+  "sha256": "e5465ea1b19ee1012d38c196bf3b0e581650bfa39a65dd5b6964362a79aaaf1e"
  },
  "states": [
   "sit",
@@ -37,7 +37,10 @@
   "light",
   "glow",
   "topple",
-  "sink"
+  "sink",
+  "pounce",
+  "type",
+  "dance"
  ],
  "characters": [
   {
@@ -441,7 +444,8 @@
      "feet": [
       92,
       95
-     ]
+     ],
+     "stride": 92
     },
     {
      "state": "run",
@@ -485,7 +489,8 @@
      "feet": [
       39,
       95
-     ]
+     ],
+     "stride": 37
     },
     {
      "state": "look-up",
@@ -512,6 +517,320 @@
       91,
       203
      ]
+    },
+    {
+     "state": "sit",
+     "look": "plain",
+     "sheet": "orange-sit",
+     "play": "loop",
+     "scale": "small",
+     "faces": "right",
+     "travels": false,
+     "feet": [
+      50,
+      126
+     ]
+    },
+    {
+     "state": "stand",
+     "look": "plain",
+     "sheet": "orange-stand",
+     "play": "loop",
+     "scale": "small",
+     "faces": "right",
+     "travels": false,
+     "feet": [
+      103,
+      113
+     ]
+    },
+    {
+     "state": "wave",
+     "look": "plain",
+     "sheet": "orange-wave",
+     "play": "once",
+     "scale": "small",
+     "faces": "right",
+     "travels": false,
+     "then": "sit",
+     "feet": [
+      49,
+      122
+     ]
+    },
+    {
+     "state": "type",
+     "look": "plain",
+     "sheet": "orange-type",
+     "play": "loop",
+     "scale": "small",
+     "faces": "right",
+     "travels": false,
+     "feet": [
+      71,
+      122
+     ]
+    },
+    {
+     "state": "sleep",
+     "look": "plain",
+     "sheet": "orange-sleep",
+     "play": "loop",
+     "scale": "small",
+     "faces": "right",
+     "travels": false,
+     "feet": [
+      60,
+      71
+     ]
+    },
+    {
+     "state": "pounce",
+     "look": "plain",
+     "sheet": "orange-pounce",
+     "play": "once",
+     "scale": "small",
+     "faces": "right",
+     "travels": false,
+     "then": "sit",
+     "feet": [
+      109,
+      125
+     ]
+    },
+    {
+     "state": "dance",
+     "look": "plain",
+     "sheet": "orange-dance-plain",
+     "play": "loop",
+     "scale": "large",
+     "faces": "right",
+     "travels": false,
+     "feet": [
+      105,
+      245
+     ]
+    },
+    {
+     "state": "dance",
+     "look": "astronaut",
+     "sheet": "orange-dance-astronaut",
+     "play": "loop",
+     "scale": "large",
+     "faces": "right",
+     "travels": false,
+     "feet": [
+      113,
+      229
+     ]
+    },
+    {
+     "state": "dance",
+     "look": "birthday",
+     "sheet": "orange-dance-birthday",
+     "play": "loop",
+     "scale": "large",
+     "faces": "right",
+     "travels": false,
+     "feet": [
+      124,
+      258
+     ]
+    },
+    {
+     "state": "dance",
+     "look": "chef",
+     "sheet": "orange-dance-chef",
+     "play": "loop",
+     "scale": "large",
+     "faces": "right",
+     "travels": false,
+     "feet": [
+      115,
+      254
+     ]
+    },
+    {
+     "state": "dance",
+     "look": "detective",
+     "sheet": "orange-dance-detective",
+     "play": "loop",
+     "scale": "large",
+     "faces": "right",
+     "travels": false,
+     "feet": [
+      90,
+      237
+     ]
+    },
+    {
+     "state": "dance",
+     "look": "discgolfer",
+     "sheet": "orange-dance-discgolfer",
+     "play": "loop",
+     "scale": "large",
+     "faces": "right",
+     "travels": false,
+     "feet": [
+      137,
+      241
+     ]
+    },
+    {
+     "state": "dance",
+     "look": "doctor",
+     "sheet": "orange-dance-doctor",
+     "play": "loop",
+     "scale": "large",
+     "faces": "right",
+     "travels": false,
+     "feet": [
+      89,
+      219
+     ]
+    },
+    {
+     "state": "dance",
+     "look": "elf",
+     "sheet": "orange-dance-elf",
+     "play": "loop",
+     "scale": "large",
+     "faces": "right",
+     "travels": false,
+     "feet": [
+      94,
+      245
+     ]
+    },
+    {
+     "state": "dance",
+     "look": "hacker",
+     "sheet": "orange-dance-hacker",
+     "play": "loop",
+     "scale": "large",
+     "faces": "right",
+     "travels": false,
+     "feet": [
+      107,
+      229
+     ]
+    },
+    {
+     "state": "dance",
+     "look": "hero",
+     "sheet": "orange-dance-hero",
+     "play": "loop",
+     "scale": "large",
+     "faces": "right",
+     "travels": false,
+     "feet": [
+      105,
+      234
+     ]
+    },
+    {
+     "state": "dance",
+     "look": "king",
+     "sheet": "orange-dance-king",
+     "play": "loop",
+     "scale": "large",
+     "faces": "right",
+     "travels": false,
+     "feet": [
+      112,
+      243
+     ]
+    },
+    {
+     "state": "dance",
+     "look": "newyear",
+     "sheet": "orange-dance-newyear",
+     "play": "loop",
+     "scale": "large",
+     "faces": "right",
+     "travels": false,
+     "feet": [
+      102,
+      247
+     ]
+    },
+    {
+     "state": "dance",
+     "look": "pirate",
+     "sheet": "orange-dance-pirate",
+     "play": "loop",
+     "scale": "large",
+     "faces": "right",
+     "travels": false,
+     "feet": [
+      102,
+      243
+     ]
+    },
+    {
+     "state": "dance",
+     "look": "pointguard",
+     "sheet": "orange-dance-pointguard",
+     "play": "loop",
+     "scale": "large",
+     "faces": "right",
+     "travels": false,
+     "feet": [
+      111,
+      243
+     ]
+    },
+    {
+     "state": "dance",
+     "look": "reindeer",
+     "sheet": "orange-dance-reindeer",
+     "play": "loop",
+     "scale": "large",
+     "faces": "right",
+     "travels": false,
+     "feet": [
+      113,
+      250
+     ]
+    },
+    {
+     "state": "dance",
+     "look": "santa",
+     "sheet": "orange-dance-santa",
+     "play": "loop",
+     "scale": "large",
+     "faces": "right",
+     "travels": false,
+     "feet": [
+      121,
+      235
+     ]
+    },
+    {
+     "state": "dance",
+     "look": "winter",
+     "sheet": "orange-dance-winter",
+     "play": "loop",
+     "scale": "large",
+     "faces": "right",
+     "travels": false,
+     "feet": [
+      117,
+      239
+     ]
+    },
+    {
+     "state": "dance",
+     "look": "wizard",
+     "sheet": "orange-dance-wizard",
+     "play": "loop",
+     "scale": "large",
+     "faces": "right",
+     "travels": false,
+     "feet": [
+      103,
+      254
+     ]
     }
    ]
   },
@@ -531,6 +850,34 @@
      "feet": [
       24,
       95
+     ],
+     "stride": 36
+    },
+    {
+     "state": "stand",
+     "look": "plain",
+     "sheet": "frog-stand",
+     "play": "loop",
+     "scale": "small",
+     "faces": "right",
+     "travels": false,
+     "feet": [
+      26,
+      91
+     ]
+    },
+    {
+     "state": "wave",
+     "look": "plain",
+     "sheet": "frog-wave",
+     "play": "once",
+     "scale": "small",
+     "faces": "right",
+     "travels": false,
+     "then": "stand",
+     "feet": [
+      29,
+      91
      ]
     }
    ]
@@ -628,7 +975,8 @@
      "sheet": "yarn-roll",
      "play": "loop",
      "scale": "small",
-     "travels": true
+     "travels": true,
+     "stride": 195
     }
    ]
   },
