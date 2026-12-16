@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demos - Hex Machine</title>
+<link rel="stylesheet" href="vendor/rainbow-hex/rainbow-hex.css">
+<link rel="stylesheet" href="site.css">
+<script src="weirdmode-load.js" data-panel=".site-head, main"></script>
+<style>
+  body { --dept:var(--spec-0) }
+  .demo { padding:22px 22px 20px; border-radius:18px; overflow:hidden }
+  .demo::before { content:""; position:absolute; inset:0 0 auto 0; height:4px; background:var(--c) }
+  .demo h3 { font-size:30px; display:flex; align-items:center; gap:10px }
+  .demo h3::before { content:""; width:.7em; aspect-ratio:.866; background:var(--c); clip-path:var(--hexclip); flex:none }
+  .demo .go { font:500 13px/1.2 var(--mono); color:var(--accent); margin-top:6px }
+  .demo.chase { --c:var(--spec-0) } .demo.party { --c:var(--spec-5) }
+  .demos { grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); margin-top:14px }
+</style>
+<body>
+<header class="site-head">
+  <a class="site-brand" href="index.html">Hex Machine</a>
+  <nav class="site-nav" aria-label="Site">
+    <a href="index.html">Home</a><a href="library.html">Library</a><a href="builder.html">Builder</a><a href="demos.html" aria-current="page">Demos</a><a href="about.html">About</a>
+  </nav>
+</header>
+<main class="site-main" id="main">
+  <h1>Demos</h1>
+  <p class="lede">Small pages that put the characters to work, played from the same catalog files any site can read.</p>
+  <div class="site-cards demos">
+    <a class="site-card demo chase" href="chase.html"><h3>Laser pointer</h3><p>Orange chases a dot around the page. Move it and watch him go.</p><span class="go">Play &rarr;</span></a>
+    <a class="site-card demo party" href="party.html"><h3>Dance party</h3><p>Orange and friends dance together.</p><span class="go">Play &rarr;</span></a>
+  </div>
+</main>
+<footer class="site-foot">
+  <div class="in">
+    <nav aria-label="More">
+      <a href="archive.html">Archive</a><a href="https://github.com/jwildfire/hexmachine">GitHub repository</a><a href="https://github.com/jwildfire/hexmachine/blob/main/LICENSE">License (MIT)</a>
+    </nav>
+    <p class="note">Orange is a real cat. He was not consulted.</p>
+  </div>
+</footer>
+</html>

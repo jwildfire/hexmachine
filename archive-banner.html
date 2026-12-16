@@ -3,6 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Orange Banner Maker</title>
+<link rel="stylesheet" href="site.css">
 <style>
   :root { --bg:#fbf6ee; --fg:#2a1a0f; --card:#fff; --line:#e4d8c6; --accent:#e8862a; --blue:#7bafd4; --muted:#7a6a5a; }
   @media (prefers-color-scheme: dark) {
@@ -36,6 +37,12 @@
   #png img { max-width:100%; height:auto; image-rendering:pixelated; border-radius:6px; -webkit-touch-callout:default }
   a { color:var(--accent) }
 </style>
+<header class="site-head">
+  <a class="site-brand" href="index.html">Hex Machine</a>
+  <nav class="site-nav" aria-label="Site">
+    <a href="index.html">Home</a><a href="library.html">Library</a><a href="builder.html">Builder</a><a href="demos.html">Demos</a><a href="about.html">About</a>
+  </nav>
+</header>
 <div class="wrap">
   <h1><span>Orange Banner Maker</span></h1>
   <p class="sub">A wide header picture: Orange and friends in a pixel scene, with your words. <a href="index.html">Back to the sticker machine</a></p>
@@ -63,6 +70,14 @@
     </div>
   </div>
 </div>
+<footer class="site-foot">
+  <div class="in">
+    <nav aria-label="More">
+      <a href="archive.html">Archive</a><a href="https://github.com/jwildfire/hexmachine">GitHub repository</a><a href="https://github.com/jwildfire/hexmachine/blob/main/LICENSE">License (MIT)</a>
+    </nav>
+    <p class="note">Orange is a real cat. He was not consulted.</p>
+  </div>
+</footer>
 <script src="banner.js"></script>
 <script>
 (function () {

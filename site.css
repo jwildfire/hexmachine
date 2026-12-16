@@ -1,0 +1,82 @@
+/* site.css: the look every Hex Machine page shares (header, footer, layout, cards, buttons).
+   Load it after vendor/rainbow-hex/rainbow-hex.css: every color here is one of that theme's tokens,
+   so light and dark follow the system. Page-only styles stay in each page or in gallery.css. */
+
+/* Fallback tokens, only for a page that does not load the theme (archive-banner.html). :where() has no weight,
+   so the theme's own values, and a page's own :root values, always win over these. */
+:where(:root) { --bg:#fafaf8; --rail:#f3f4f1; --card:#ffffff; --ink:#1f2328; --soft:#5b6470; --rule:#e4e6e3; --accent:#6c3270; --accent-deep:#522456;
+  --accent-soft:rgba(108,50,112,.12); --shadow:rgba(31,35,40,.12); --sans:system-ui,sans-serif; --serif:Georgia,serif; --mono:ui-monospace,Menlo,monospace;
+  --spec-0:#d87972; --spec-1:#c78a3b; --spec-2:#77a95b; --spec-3:#00afa9; --spec-4:#519fdd; --spec-5:#988bdd; --spec-6:#c67bb6;
+  --spec:linear-gradient(90deg,var(--spec-0),var(--spec-1),var(--spec-2),var(--spec-3),var(--spec-4),var(--spec-5),var(--spec-6));
+  --hexclip:polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%) }
+@media (prefers-color-scheme:dark) { :where(:root) { --bg:#14161a; --rail:#1a1d22; --card:#1d2026; --ink:#e7e9ec; --soft:#a9b1bb; --rule:#2e333a;
+  --accent:#d6a5d9; --accent-deep:#edcbef; --accent-soft:rgba(214,165,217,.14); --shadow:rgba(0,0,0,.45) } }
+
+:root { --on-accent:var(--bg); --weirdmode-panel-padding:14px; --weirdmode-panel-radius:14px }
+body { font:400 15.5px/1.5 var(--sans) }
+.crisp, canvas.pixel, img.pixel { image-rendering:pixelated }
+[hidden] { display:none !important }
+.skip { position:absolute; left:-9999px; top:0 }
+.skip:focus { left:12px; top:8px; z-index:100; background:var(--card); padding:8px 12px; border-radius:8px; border:1px solid var(--accent) }
+:focus-visible { outline:3px solid var(--accent); outline-offset:2px }
+
+/* ---------- the header ---------- */
+.site-head { display:flex; flex-wrap:wrap; align-items:center; gap:8px 20px; max-width:1240px; width:100%; margin:0 auto; padding:14px 16px 12px; position:relative }
+.site-head::after { content:""; position:absolute; left:16px; right:16px; bottom:0; height:9px; background:var(--spec);
+  -webkit-mask:var(--hex) repeat-x left top / auto 9px; mask:var(--hex) repeat-x left top / auto 9px; opacity:.85 }
+.site-brand, .site-brand:visited { display:inline-flex; align-items:center; gap:10px; font:400 26px/1 var(--serif); color:var(--ink); text-decoration:none; margin-right:auto; padding:4px 0 }
+.site-brand::before { content:""; width:.8em; aspect-ratio:.866; flex:none; clip-path:var(--hexclip);
+  background:conic-gradient(from 210deg, var(--spec-0), var(--spec-1), var(--spec-2), var(--spec-3), var(--spec-4), var(--spec-5), var(--spec-6), var(--spec-0)) }
+.site-brand:hover { color:var(--accent) }
+.site-nav { display:flex; flex-wrap:wrap; gap:6px }
+.site-nav a, .site-nav a:visited { font:500 13px/1.2 var(--mono); color:var(--ink); text-decoration:none; border:1px solid var(--rule); background:var(--card); border-radius:999px; padding:7px 12px; white-space:nowrap }
+.site-nav a:hover { border-color:var(--accent); color:var(--accent) }
+.site-nav a[aria-current="page"] { background:var(--accent); border-color:var(--accent); color:var(--on-accent); font-weight:600 }
+
+/* ---------- the footer ---------- */
+.site-foot { margin-top:32px; border-top:1px solid var(--rule); background:var(--rail); color:var(--soft); font:400 13px/1.5 var(--mono) }
+.site-foot .in { max-width:1240px; margin:0 auto; padding:16px 16px 22px; display:flex; flex-wrap:wrap; gap:8px 22px; align-items:center }
+.site-foot nav { display:flex; flex-wrap:wrap; gap:4px 18px }
+.site-foot a, .site-foot a:visited { color:var(--ink) }
+.site-foot a:hover { color:var(--accent) }
+.site-foot .note { margin:0 0 0 auto }
+html[data-weirdmode="weird"] .site-foot { padding-bottom:72px }         /* room for the floating Normal | Weird switch */
+
+/* ---------- page layout ---------- */
+.site-main { max-width:1240px; width:100%; margin:0 auto; padding:18px 16px 48px }
+.site-main.narrow { max-width:860px }
+.site-main h1 { font-size:clamp(30px,5vw,44px); margin:6px 0 6px; line-height:1.05 }
+.lede { color:var(--soft); font-size:17px; max-width:680px; margin:0 0 14px }
+.site-main h2 { font-size:26px; margin:28px 0 8px; display:flex; align-items:center; gap:8px }
+.site-main h2::before { content:""; width:14px; aspect-ratio:.866; background:var(--c, var(--dept)); clip-path:var(--hexclip); flex:none }
+.site-main h3 { font-size:19px; margin:18px 0 6px }
+.count { display:inline-block; min-width:1.6em; text-align:center; font:500 11.5px/1.4 var(--mono); color:var(--ink); background:var(--accent-soft); border-radius:999px; padding:1px 7px; margin-left:4px; vertical-align:middle }
+.blurb { color:var(--soft); font-size:14px; margin:0 0 10px }
+
+/* ---------- cards and buttons ---------- */
+.site-cards { display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:14px }
+.site-card { display:flex; flex-direction:column; gap:6px; background:var(--card); border:1px solid var(--rule); border-radius:14px; padding:14px 16px; min-width:0; color:var(--ink); text-decoration:none; position:relative }
+a.site-card, a.site-card:visited { color:var(--ink) }
+a.site-card:hover { border-color:var(--accent); box-shadow:0 8px 20px var(--shadow); transform:translateY(-2px) }
+a.site-card { transition:transform .12s ease, border-color .12s ease, box-shadow .12s ease }
+.site-card h3 { margin:0; font-size:22px }
+.site-card p { margin:0; color:var(--soft) }
+.site-btn, .site-btn:visited { display:inline-flex; align-items:center; gap:6px; font:500 13px/1.1 var(--mono); color:var(--ink); background:var(--card); border:1px solid var(--rule); border-radius:999px; padding:8px 14px; cursor:pointer; text-decoration:none }
+.site-btn:hover { border-color:var(--accent); color:var(--accent) }
+.site-btn.primary { background:var(--accent); border-color:var(--accent); color:var(--on-accent); font-weight:600 }
+.site-btn.primary:hover { background:var(--accent-deep); border-color:var(--accent-deep); color:var(--on-accent) }
+.site-btn.on { border-color:var(--accent); color:var(--accent); box-shadow:inset 0 0 0 1px var(--accent); font-weight:600 }
+.site-btn.sm { font-size:12px; padding:6px 11px }
+.site-btn:disabled { opacity:.45; cursor:default }
+
+@media (max-width:640px) {
+  .site-head { padding:10px 12px 12px }
+  .site-head::after { left:12px; right:12px }
+  .site-brand { font-size:22px }
+  .site-nav { gap:4px; width:100% }
+  .site-nav a { padding:6px 9px; font-size:12px }
+  .site-main { padding:12px 12px 40px }
+  .site-foot .in { padding:14px 12px 20px }
+  .site-foot .note { margin:0 }
+}
+@media (prefers-reduced-motion: reduce) { a.site-card, a.site-card:hover { transition:none; transform:none } }

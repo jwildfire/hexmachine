@@ -2,107 +2,194 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Orange Hex Machine: the original builder</title>
+<title>Builder - Hex Machine</title>
+<script>
+// Old addresses: the sticker of the day (#daily) and the animations (#animations) live in the archived builder.
+// The query string travels along, so ?weirdmode=weird still applies there.
+(function () {
+  function fwd() { var h = location.hash; if (h === "#daily" || h === "#animations") { location.replace("archive-builder.html" + location.search + h); return true; } return false; }
+  fwd(); window.addEventListener("hashchange", fwd);
+})();
+</script>
 <link rel="stylesheet" href="vendor/rainbow-hex/rainbow-hex.css">
-<script src="weirdmode-load.js" data-panel=".wrap"></script>
+<link rel="stylesheet" href="site.css">
+<script src="weirdmode-load.js" data-panel=".site-head, .bhead, #picker"></script>
 <style>
-  /* Normal mode is the rainbow hex theme (vendor/rainbow-hex): every color below is one of its tokens.
-     Light and dark follow the system. --line, --muted and --fg are the names animations.js and hex.js use. */
-  :root { --fg:var(--ink); --line:var(--rule); --muted:var(--soft); --on-accent:var(--bg); --weirdmode-panel-radius:14px }
-  body { font:400 15px/1.45 var(--sans) }
-  .wrap { max-width:980px; margin:0 auto; padding:18px 16px 40px }
-  .head { display:flex; align-items:center; justify-content:space-between; gap:12px }
-  h1 { font-size:34px; margin:0 0 2px; line-height:1.1; display:flex; align-items:center; gap:10px }
-  h1 .hexmark { --size:.8em }
-  .sub { color:var(--soft); margin:0 0 6px }
-  hr.hexline { margin:8px 0 16px }
-  .grid { display:grid; grid-template-columns:minmax(0,380px) minmax(0,1fr); gap:22px; align-items:start }
-  @media (max-width:760px) { .grid { grid-template-columns:1fr } }
-  .stage { position:sticky; top:10px; text-align:center }
-  @media (max-width:760px) { .stage { position:static } }
-  #c { width:100%; max-width:360px; height:auto; margin:0 auto; filter:drop-shadow(0 8px 14px var(--shadow)) }
-  #c:not([hidden]) { display:block }
-  #dance { margin-top:8px }
-  #out { width:100%; max-width:360px; height:auto; display:block; margin:0 auto; filter:drop-shadow(0 8px 14px var(--shadow)); cursor:pointer; -webkit-touch-callout:default }
-  #name { font:400 24px/1.15 var(--serif); margin:10px 0 2px; min-height:1.4em }
-  .hint { color:var(--soft); font-size:12.5px; margin:6px 0 0 }
-  .btns { display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-top:12px }
-  button { font:inherit; color:inherit; cursor:pointer; border:1px solid var(--rule); background:var(--card); border-radius:999px; padding:7px 13px }
-  button:hover { border-color:var(--accent); color:var(--accent) }
-  button.big { background:var(--accent); border-color:var(--accent); color:var(--on-accent); font-weight:600; padding:9px 18px }
-  button.big:hover { background:var(--accent-deep); border-color:var(--accent-deep); color:var(--on-accent) }
-  button.on { border-color:var(--accent); color:var(--accent); box-shadow:inset 0 0 0 1px var(--accent); font-weight:600 }
-  button:disabled { opacity:.4; cursor:default } button:disabled:hover { border-color:var(--rule); color:inherit }
-  fieldset { border:0; padding:0; margin:0 0 14px; min-width:0 }
-  legend { font:500 11.5px/1.2 var(--mono); letter-spacing:.08em; text-transform:uppercase; color:var(--soft); padding:0; margin-bottom:6px }
-  .chips { display:flex; flex-wrap:wrap; gap:6px }
-  input[type=text] { font:inherit; color:inherit; width:100%; max-width:280px; border:1px solid var(--rule); background:var(--card); border-radius:8px; padding:8px 10px }
-  input[type=text]:focus { outline:none; border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-soft) }
-  #kept { display:flex; flex-wrap:wrap; gap:8px; margin-top:6px }
-  #kept img { width:74px; height:auto; cursor:pointer; border-radius:6px }
-  #kept .k { position:relative }
-  #kept .k button { position:absolute; top:-6px; right:-6px; padding:0 6px; font-size:12px; line-height:18px }
-  .empty { color:var(--soft); font-size:13px }
-  .only-daily { display:none }
-  body.daily .only-daily { display:block }
-  body.daily .not-daily, body.daily #controls, body.daily .side { display:none }
-  body.daily .grid { grid-template-columns:1fr }
-  body.daily #out { cursor:default }
-  #out[hidden], #c[hidden] { display:none }
-  body.daily .btns.only-daily { display:flex }
-  #day { color:var(--soft); margin:0 0 10px }
+  body { --dept:var(--spec-6) }
+  .bhead { margin:0 0 12px }
+  .bhead h1 { margin:4px 0 2px }
+  .bhead .lede { margin:0 }
+  .layout { display:grid; grid-template-columns:400px minmax(0,1fr); gap:24px; align-items:start }
+  #bench { position:sticky; top:12px; max-height:calc(100vh - 84px); overflow:auto; background:var(--rail); border:1px solid var(--rule); border-radius:14px; padding:12px 14px 14px; box-shadow:0 14px 34px var(--shadow) }
+  #picker { min-width:0 }
 
-  /* Weird mode only: weirdmode's catalog slots, hidden in Normal and until a picture arrives. */
-  .wm-pic { display:block; width:72px; height:72px; object-fit:contain; flex:none }
-  .wm-foot { display:block; width:100%; max-width:504px; height:auto; max-height:240px; object-fit:contain; margin:28px auto 0 }
-  .wm-pic:not([data-weirdmode-asset]), .wm-foot:not([data-weirdmode-asset]) { display:none }
-  [hidden] { display:none !important }
-  html[data-weirdmode="weird"] body { padding-bottom:72px }          /* room for the floating switch */
-  html[data-weirdmode="weird"] hr.hexline { visibility:hidden }
-  html[data-weirdmode="weird"] .wrap { margin-top:16px; margin-bottom:16px }
-  @media (max-width:760px) { h1 { font-size:28px } .wm-pic { width:52px; height:52px } html[data-weirdmode="weird"] .wrap { margin:8px } }
+  /* the bench */
+  .benchtop { display:flex; align-items:center; gap:8px; margin-bottom:8px }
+  .benchtop .label { font:500 11.5px/1.2 var(--mono); letter-spacing:.08em; text-transform:uppercase; color:var(--soft); margin-right:auto }
+  .seg { display:inline-flex; background:var(--card); border:1px solid var(--rule); border-radius:999px; padding:2px }
+  .seg button { font:inherit; font-size:14px; color:var(--ink); background:none; border:0; border-radius:999px; padding:6px 14px; cursor:pointer }
+  .seg button.on { background:var(--accent); color:var(--on-accent); font-weight:600 }
+  .pv { border-radius:10px; background:repeating-conic-gradient(var(--card) 0 25%, var(--rail) 0 50%) 0 0/18px 18px; border:1px solid var(--rule); display:flex; align-items:center; justify-content:center; padding:8px; min-height:120px }
+  #hexpv { width:100%; max-width:300px; height:auto; display:block; filter:drop-shadow(0 8px 12px var(--shadow)) }
+  #hdrpv { width:100% }
+  #hdrpv canvas { border-radius:6px; box-shadow:0 6px 14px var(--shadow) }
+  #bname { font:400 22px/1.15 var(--serif); text-align:center; margin:8px 0 2px; min-height:1.3em }
+  .bhint { color:var(--soft); font-size:12.5px; text-align:center; margin:0 0 6px }
+  #figs { display:flex; flex-wrap:wrap; gap:6px; justify-content:center; margin:6px 0 }
+  .fchip { display:inline-flex; align-items:center; border:1px solid var(--rule); background:var(--card); border-radius:999px; overflow:hidden }
+  .fchip button { font:inherit; font-size:13px; color:var(--ink); background:none; border:0; cursor:pointer; padding:3px 8px 3px 4px; display:inline-flex; align-items:center; gap:4px }
+  .fchip button:hover { color:var(--accent) }
+  .fchip canvas { width:24px; height:24px; image-rendering:pixelated; object-fit:contain }
+  .fchip .fl { border-left:1px solid var(--rule); padding:3px 9px; font-size:12px }
+  .fchip .fl.on { background:var(--accent); color:var(--on-accent) }
+  .fchip input[type=range] { width:80px; margin:0 8px; accent-color:var(--accent) }
+  .btns { display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin:10px 0 4px }
+  #toolsbtn { display:none }
+  .tools fieldset { border:0; padding:0; margin:10px 0 0; min-width:0 }
+  .tools legend { font:500 11.5px/1.2 var(--mono); letter-spacing:.08em; text-transform:uppercase; color:var(--soft); padding:0; margin-bottom:6px }
+  .chips { display:flex; flex-wrap:wrap; gap:6px }
+  #words { font:inherit; color:inherit; width:100%; border:1px solid var(--rule); background:var(--card); border-radius:8px; padding:8px 10px }
+  #words:focus { outline:none; border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-soft) }
+  body.m-hex .only-header, body.m-header .only-hex { display:none !important }
+  #png { margin-top:10px; text-align:center }
+  #png img { max-width:100%; height:auto; border-radius:6px; -webkit-touch-callout:default }
+  #png p { color:var(--soft); font-size:12.5px; margin:0 0 6px }
+
+  /* the picker */
+  #jump { display:flex; flex-wrap:wrap; gap:6px; margin:0 0 4px }
+  #jump a { font:500 12.5px/1.2 var(--mono); color:var(--ink); text-decoration:none; border:1px solid var(--rule); background:var(--card); border-radius:999px; padding:5px 10px; white-space:nowrap }
+  #jump a:hover { border-color:var(--accent); color:var(--accent) }
+  section.sec { margin:18px 0 8px; scroll-margin-top:16px }
+  section.sec h2 { margin:0 0 2px; font-size:22px }
+  #pick-hexes { --c:var(--spec-6) } #pick-headers { --c:var(--spec-2) } #pick-characters { --c:var(--spec-1) } #pick-backgrounds { --c:var(--spec-4) }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(132px,1fr)); gap:12px }
+  .card { all:unset; box-sizing:border-box; cursor:pointer; display:flex; flex-direction:column; gap:6px; background:var(--card); border:1px solid var(--rule); border-radius:12px; padding:8px 8px 9px; position:relative; transition:transform .12s ease, border-color .12s ease, box-shadow .12s ease; min-width:0 }
+  .card:hover { border-color:var(--accent); transform:translateY(-2px); box-shadow:0 6px 16px var(--shadow) }
+  .card:focus-visible { outline:3px solid var(--accent); outline-offset:2px }
+  .card.sel { border-color:var(--accent); box-shadow:0 0 0 3px var(--accent), 0 8px 22px var(--accent-soft) }
+  .card.sel::after { content:"\2713"; position:absolute; top:-8px; right:-8px; width:24px; height:24px; border-radius:50%; background:var(--accent); color:var(--on-accent); font-weight:900; font-size:14px; line-height:24px; text-align:center; box-shadow:0 2px 6px var(--shadow) }
+  .thumb { display:flex; align-items:center; justify-content:center; aspect-ratio:1/1; border-radius:8px; overflow:hidden; background:var(--rail); position:relative }
+  .thumb > img, .thumb > canvas { max-width:100%; max-height:100%; width:auto; height:auto; display:block }
+  .wide { grid-column:span 2 }
+  .wide .thumb { aspect-ratio:auto; min-height:70px }
+  .wide .thumb > img, .wide .thumb > canvas { width:100% }
+  .nm { font-weight:600; font-size:14px; line-height:1.2; overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
+  .tg { font:400 11.5px/1.3 var(--mono); color:var(--soft); margin-top:-4px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
+  .wait { position:absolute; inset:auto 0 8px; text-align:center; color:var(--soft); font:400 12px/1.2 var(--mono) }
+  #toast { position:fixed; left:50%; bottom:18px; transform:translateX(-50%); background:var(--card); border:1px solid var(--accent); color:var(--ink); border-radius:999px; padding:8px 16px; font-size:14px; z-index:60; box-shadow:0 8px 20px var(--shadow); opacity:0; pointer-events:none; transition:opacity .2s }
+  #toast.show { opacity:1 }
+  html[data-weirdmode="weird"] #bench { box-shadow:0 14px 34px var(--shadow), 0 0 0 3px var(--accent-soft) }
+
+  /* phones and narrow windows: the bench sits on top and stays there */
+  @media (max-width:899px) {
+    .layout { display:block }
+    #bench { position:sticky; top:0; z-index:20; margin:0 -12px 10px; border-radius:0 0 14px 14px; border-width:0 0 1px; padding:6px 12px 8px; max-height:none; overflow:visible; box-shadow:0 10px 22px var(--shadow);
+             display:grid; grid-template-columns:120px minmax(0,1fr); grid-template-areas:"top top" "pv side" "figs figs" "tools tools" "png png"; column-gap:12px }
+    body.m-header #bench { grid-template-columns:minmax(0,1fr); grid-template-areas:"top" "pv" "figs" "side" "tools" "png" }
+    .benchtop { grid-area:top; margin-bottom:6px } .pv { grid-area:pv } .side { grid-area:side; align-self:center; min-width:0 } #figs { grid-area:figs } .tools { grid-area:tools } #png { grid-area:png }
+    .pv { min-height:0; padding:4px }
+    #hexpv { max-width:none; width:auto; max-height:124px }
+    #bname { font-size:19px; margin:0; text-align:left }
+    body.m-header #bname { text-align:center; margin-top:4px }
+    .side .bhint { display:none }
+    .btns { margin:6px 0 0; justify-content:flex-start; gap:6px }
+    body.m-header .btns { justify-content:center }
+    #toolsbtn { display:inline-flex }
+    .tools { display:none; max-height:50vh; overflow:auto }
+    #bench.open .tools { display:block }
+    #figs { flex-wrap:nowrap; overflow-x:auto; justify-content:flex-start; margin:4px 0 }
+    .fchip { flex:0 0 auto }
+    .grid { grid-template-columns:repeat(auto-fill,minmax(100px,1fr)); gap:9px }
+    .wide { grid-column:1 / -1 }
+    .nm { font-size:13px }
+    .card { padding:6px 6px 7px; border-radius:10px }
+    html[data-weirdmode="weird"] #bench { margin:0 0 12px }
+  }
+  @media (prefers-reduced-motion: reduce) { .card, .card:hover { transition:none; transform:none } }
 </style>
-<div class="wrap">
-  <div class="head">
-    <h1 data-weirdmode-title><span class="hexmark" aria-hidden="true"></span><span>Orange <span data-weirdmode-title-accent>Hex</span> Machine</span></h1>
-    <img class="wm-pic" alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-weirdmode-images="source:catalog:hex+character+legacy" data-weirdmode-only="weird" hidden>
+<body class="m-hex">
+<a class="skip" href="#picker">Skip to the pictures</a>
+<header class="site-head">
+  <a class="site-brand" href="index.html">Hex Machine</a>
+  <nav class="site-nav" aria-label="Site">
+    <a href="index.html">Home</a><a href="library.html">Library</a><a href="builder.html" aria-current="page">Builder</a><a href="demos.html">Demos</a><a href="about.html">About</a>
+  </nav>
+</header>
+<main class="site-main">
+  <div class="bhead">
+    <h1>Builder</h1>
+    <p class="lede">Make a hex sticker or a wide header from the pictures below, then save it as a PNG.</p>
   </div>
-  <p class="sub only-daily" id="day"></p>
-  <p class="sub not-daily"><span data-weirdmode-taglines="The original builder: pick a figure, a frame, a background and things for him to wear. | The original builder: more hats than any cat needs. | The original builder, where Orange tries on everything twice.">The original builder: pick a figure, a frame, a background and things for him to wear.</span> <a href="index.html">The gallery</a> is the new front page.</p>
-  <hr class="hexline">
-  <div class="grid">
-    <div class="stage">
-      <img id="out" alt="The Orange hex you are making" title="Click for a surprise">
-      <canvas id="c" width="600" height="680" hidden></canvas>
-      <div id="name"></div>
-      <button id="dance" hidden>Make him dance</button>
-      <div class="btns only-daily">
-        <button class="big" id="star" aria-pressed="false">&#9734; Keep this one</button>
-        <button id="savedaily">Save PNG</button>
+  <div class="layout">
+    <aside id="bench" aria-label="Workbench">
+      <div class="benchtop">
+        <span class="label">Make a</span>
+        <div class="seg" role="group" aria-label="What to make">
+          <button type="button" id="m-hex" class="on" aria-pressed="true">Hex</button>
+          <button type="button" id="m-header" aria-pressed="false">Header</button>
+        </div>
       </div>
-      <p class="hint only-daily"><a href="#">Make your own in the machine</a></p>
-      <div class="btns not-daily">
-        <button class="big" id="surprise">Surprise me</button>
-        <button id="save">Save PNG</button>
-        <button id="keep">Keep</button>
+      <div class="pv">
+        <canvas id="hexpv" class="only-hex" width="600" height="680" role="img" aria-label="The hex sticker you are making"></canvas>
+        <div id="hdrpv" class="only-header" role="img" aria-label="The header you are making"></div>
       </div>
-      <p class="hint not-daily" id="hint">If Save does nothing here, right-click (or press and hold) the picture and save it.</p>
-    </div>
-    <div class="side">
-      <p class="hint" style="margin:0 0 12px"><a href="index.html">&larr; Back to the gallery</a> &middot; <a href="#daily">See the Orange of the day</a> &middot; <a class="animlink" href="#animations">Animations</a> &middot; <a href="banner.html">Banners</a></p>
-      <div id="controls"></div>
-      <fieldset><legend>Words on the sticker</legend>
-        <input type="text" id="caption" maxlength="14" placeholder="v6, ship it, nope...">
-      </fieldset>
-      <fieldset><legend>Kept on this device</legend>
-        <div id="kept"></div>
-      </fieldset>
+      <div id="figs" class="only-header" aria-label="Figures in the header"></div>
+      <div class="side">
+        <div id="bname" aria-live="polite"></div>
+        <p class="bhint only-hex">Pick a hex, a character or a background below.</p>
+        <p class="bhint only-header">Pick a header to start from, then add characters (up to 4). Click a figure here to take it out.</p>
+        <div class="btns">
+          <button type="button" class="site-btn primary" id="wb-surprise">Surprise me</button>
+          <button type="button" class="site-btn" id="wb-save">Save PNG</button>
+          <button type="button" class="site-btn" id="toolsbtn" aria-expanded="false" aria-controls="tools">More</button>
+        </div>
+      </div>
+      <div class="tools" id="tools">
+        <fieldset><legend>Words</legend>
+          <input type="text" id="words" maxlength="14" autocomplete="off" placeholder="meow, ship it, v6..." aria-label="Words">
+        </fieldset>
+        <fieldset class="only-hex"><legend>Frame</legend><div class="chips" id="frames"></div></fieldset>
+        <fieldset class="only-hex"><legend>Border</legend><div class="chips" id="borders"></div></fieldset>
+        <fieldset><legend>Background</legend><div class="chips" id="bgonoff"></div></fieldset>
+        <fieldset class="only-header"><legend>Scene</legend><div class="chips" id="scene"></div></fieldset>
+        <fieldset class="only-header"><legend>Shape</legend><div class="chips" id="shape"></div></fieldset>
+        <fieldset class="only-header"><legend>Colors</legend><div class="chips" id="palette"></div></fieldset>
+        <fieldset class="only-header"><legend>Words go</legend><div class="chips" id="wordsAt"></div></fieldset>
+        <fieldset class="only-header"><legend>Figures</legend><div class="chips" id="placing"></div></fieldset>
+        <fieldset class="only-header"><legend>Live touches</legend><div class="chips" id="touches"></div>
+          <p class="bhint" style="text-align:left;margin-top:6px">They play here; the saved PNG is the still picture.</p></fieldset>
+      </div>
+      <div id="png" hidden><p id="pngnote">Your PNG. If no file was saved, press and hold (or right-click) the picture and save it.</p><img id="pngimg" alt="Your picture as a PNG"></div>
+    </aside>
+
+    <div id="picker">
+      <nav id="jump" aria-label="Picture groups"></nav>
     </div>
   </div>
-  <section id="anim" aria-label="Animations"></section>
-  <img class="wm-foot" alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-weirdmode-images="source:catalog:footer+scene" data-weirdmode-only="weird" hidden>
+</main>
+<footer class="site-foot">
+  <div class="in">
+    <nav aria-label="More">
+      <a href="archive.html">Archive</a><a href="https://github.com/jwildfire/hexmachine">GitHub repository</a><a href="https://github.com/jwildfire/hexmachine/blob/main/LICENSE">License (MIT)</a>
+    </nav>
+    <p class="note">Orange is a real cat. He was not consulted.</p>
+  </div>
+</footer>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<!-- The drawing engine (hex.js) was written for the older builder page and looks for these elements.
+     They stay hidden here; this page draws through window.orangeHex.draw and copies the picture out. -->
+<div id="engine" hidden aria-hidden="true">
+  <canvas id="c" width="600" height="680"></canvas><img id="out" alt=""><div id="name"></div><p id="day"></p>
+  <button type="button" id="dance" tabindex="-1"></button><button type="button" id="star" tabindex="-1"></button><button type="button" id="savedaily" tabindex="-1"></button>
+  <button type="button" id="surprise" tabindex="-1"></button><button type="button" id="save" tabindex="-1"></button><button type="button" id="keep" tabindex="-1"></button>
+  <div id="kept"></div><input id="caption" tabindex="-1"><div id="controls"></div>
 </div>
+
+<script src="catalog.js"></script>
+<script src="gallery-clips.js"></script>
 <script src="cat.js"></script>
 <script src="hex.js"></script>
-<script src="animations.js"></script>
+<script src="banner.js"></script>
+<script src="builder.js"></script>
 </html>

@@ -1,0 +1,34 @@
+/* Styles for the demo pages (chase.html, party.html). Colors come from the rainbow hex theme (its tokens) when it is loaded. */
+.demo { max-width: 72rem; margin: 0 auto; padding: 1rem; }
+.demo-lead, .demo-note, .demo-status { max-width: 46rem; }
+.demo-stage {
+  height: min(62vh, 560px); min-height: 240px;
+  border: 2px solid var(--rule, #3a2a1a); border-radius: 8px; overflow: hidden;
+  background: var(--card, #fbf3e6);
+}
+.demo-canvas {
+  display: block; touch-action: none; cursor: none;
+  image-rendering: pixelated; image-rendering: crisp-edges;
+}
+.demo-canvas:focus-visible { outline: 3px solid var(--accent, #db5406); outline-offset: -3px; }
+.demo-score { font-size: 1.25rem; margin: 0.5rem 0 0; }
+.demo-score output { font-weight: 600; }
+.demo-controls { display: flex; flex-wrap: wrap; gap: 0.75rem 1.25rem; align-items: end; margin: 1rem 0; }
+.demo-controls label { display: flex; flex-direction: column; gap: 0.25rem; }
+.demo-controls label[hidden] { display: none; }
+.demo-controls button { padding: 0.4rem 1rem; }
+@media (max-width: 600px) {
+  .demo-stage { height: 55vh; }
+  .demo-controls label { flex: 1 1 40%; }
+}
+/* The dance party (party.html): a wide stage (square on a phone), a pointer over the cats, a row of cat buttons. */
+.demo-stage.party-stage { height: auto; aspect-ratio: 16 / 9; max-height: 78vh; background: #0b0714; }
+.demo-canvas.party-canvas { cursor: pointer; image-rendering: auto; }
+.party-cats { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.6rem 0 0; }
+.party-cats button { font: inherit; font-size: 0.85rem; padding: 0.25rem 0.7rem; border-radius: 999px; cursor: pointer;
+  border: 1px solid var(--rule, #3a2a1a); background: var(--card, #fbf3e6); color: var(--ink, #1f2328); }
+.party-cats button:hover { border-color: var(--accent, #db5406); color: var(--accent, #db5406); }
+.party-cats button:focus-visible { outline: 3px solid var(--accent, #db5406); outline-offset: 2px; }
+@media (max-width: 600px) {
+  .demo-stage.party-stage { height: auto; aspect-ratio: 1 / 1; }
+}

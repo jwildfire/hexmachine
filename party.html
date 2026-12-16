@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dance party · Hex Machine</title>
+<link rel="stylesheet" href="vendor/rainbow-hex/rainbow-hex.css">
+<script src="weirdmode-load.js" data-panel="main"></script>
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="demos.css">
+<body>
+<header class="site-head">
+  <a class="site-brand" href="index.html">Hex Machine</a>
+  <nav class="site-nav" aria-label="Site">
+    <a href="index.html">Home</a><a href="library.html">Library</a><a href="builder.html">Builder</a><a href="demos.html" aria-current="page">Demos</a><a href="about.html">About</a>
+  </nav>
+</header>
+<main class="demo">
+  <h1>Dance party</h1>
+  <p class="demo-lead">Orange and his friends dance on the rooftop. Click or tap a cat and he does a move; click the floor for
+    confetti. With the keyboard, use the cat buttons under the stage. Random puts everyone in a new costume.</p>
+
+  <div class="demo-stage party-stage">
+    <canvas id="party-canvas" class="demo-canvas party-canvas" role="img"
+      aria-label="A night-time rooftop dance party: a crowd of Orange cats in costumes dances under a disco ball."></canvas>
+  </div>
+  <div id="party-cats" class="party-cats" role="group" aria-label="Cats on the dance floor, left to right"></div>
+  <p id="party-status" class="demo-status">Loading the party…</p>
+  <noscript><p class="demo-status">This demo needs JavaScript.</p></noscript>
+
+  <form id="party-controls" class="demo-controls" aria-label="Party settings">
+    <label>How many cats <select name="n"></select></label>
+    <label>Costumes <select name="look"></select></label>
+    <label>Background <select name="bg"></select></label>
+    <label>Tempo <select name="tempo"></select></label>
+    <label>Banner words <input type="text" name="banner" maxlength="28" value="ORANGE PARTY!" autocomplete="off" spellcheck="false"></label>
+    <button type="button" id="party-random">Random</button>
+    <button type="button" id="party-all">Everybody dance!</button>
+  </form>
+  <p class="demo-note">Banner words keep letters, numbers, spaces and ! ? ' . , - (up to 28). The page address keeps this
+    setup, so you can share it. Built with <code>hexmachine-stage.js</code> from the same catalog files other sites and games read.</p>
+</main>
+<footer class="site-foot">
+  <div class="in">
+    <nav aria-label="More">
+      <a href="archive.html">Archive</a><a href="https://github.com/jwildfire/hexmachine">GitHub repository</a><a href="https://github.com/jwildfire/hexmachine/blob/main/LICENSE">License (MIT)</a>
+    </nav>
+    <p class="note">Orange is a real cat. He was not consulted.</p>
+  </div>
+</footer>
+<script src="hexmachine-stage.js"></script>
+<script src="party.js"></script>
+</body>
+</html>

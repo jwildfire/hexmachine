@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Character - Hex Machine</title>
+<link rel="stylesheet" href="vendor/rainbow-hex/rainbow-hex.css">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="gallery.css">
+<script src="weirdmode-load.js" data-panel=".site-head, main"></script>
+<body>
+<header class="site-head">
+  <a class="site-brand" href="index.html">Hex Machine</a>
+  <nav class="site-nav" aria-label="Site">
+    <a href="index.html">Home</a><a href="library.html">Library</a><a href="builder.html">Builder</a><a href="demos.html">Demos</a><a href="about.html">About</a>
+  </nav>
+</header>
+<main class="site-main" id="main">
+  <p class="blurb"><a href="library.html#sec-characters">&larr; All characters and props</a></p>
+  <div class="charhead">
+    <h1 id="title">Character</h1>
+    <p class="lede" id="alt"></p>
+  </div>
+  <div id="app" aria-live="polite"><p class="note">Loading...</p></div>
+</main>
+<footer class="site-foot">
+  <div class="in">
+    <nav aria-label="More">
+      <a href="archive.html">Archive</a><a href="https://github.com/jwildfire/hexmachine">GitHub repository</a><a href="https://github.com/jwildfire/hexmachine/blob/main/LICENSE">License (MIT)</a>
+    </nav>
+    <p class="note">Orange is a real cat. He was not consulted.</p>
+  </div>
+</footer>
+<script src="gallery-clips.js"></script>
+<script>
+(function () {
+  "use strict";
+  var H = window.hexClips, el = H.el, app = document.getElementById("app");
+  var PAUSE_MS = 1500;       // a play-once clip holds its last frame this long, then plays again
+  var tiles = [], showFeet = false, t0 = performance.now(), running = false;
+
+  function plain(clips, state) {
+    var first = null, i;
+    for (i = 0; i < clips.length; i++) if (clips[i].state === state) { if (!first) first = clips[i]; if (clips[i].look === "plain") return clips[i]; }
+    return first;
+  }
+  // Largest whole number that keeps the picture inside about 380 by 200 pixels (at least 1).
+  function intScale(reg) { return Math.max(1, Math.floor(Math.min(380 / reg.w, 200 / reg.h))); }
+
+  function paint(t, f) {
+    var g = t.canvas.getContext("2d");
+    g.clearRect(0, 0, t.canvas.width, t.canvas.height);
+    H.drawFrame(t.canvas, t.img, t.src, t.reg, f, 0, 0);
+    if (showFeet && t.clip.feet) {
+      var x = t.clip.feet[0] - t.reg.x, y = t.clip.feet[1] - t.reg.y;
+      g.fillStyle = "#e0245e";
+      g.fillRect(x - 4, y, 9, 1); g.fillRect(x, y - 4, 1, 9);
+      g.strokeStyle = "#ffffff"; g.lineWidth = 1; g.strokeRect(x - 1.5, y - 1.5, 4, 4);
+    }
+    t.frame = f;
+  }
+  function tick(now) {
+    tiles.forEach(function (t) {
+      if (!t.img) return;
+      var f = H.frameAt(t.src, t.clip.play, now - t0, PAUSE_MS);
+      if (f !== t.frame) paint(t, f);
+    });
+    requestAnimationFrame(tick);
+  }
+  function startTicker() { if (!running && !H.CALM) { running = true; requestAnimationFrame(tick); } }
+
+  // One tile: the clip drawn on a canvas, animated from its sheet, with its labels.
+  function makeTile(clip, d, label) {
+    var fig = el("figure", "tile"), src = H.sourceOf(clip, d), stage = el("div", "stage");
+    fig.appendChild(stage);
+    var info = el("figcaption");
+    info.appendChild(el("div", "nm", label));
+    var bits = ["play: " + clip.play, "scale: " + clip.scale];
+    if (clip.faces) bits.push("faces " + clip.faces);
+    if (clip.then) bits.push("then: " + clip.then);
+    info.appendChild(el("div", "tg", bits.join(" / ")));
+    fig.appendChild(info);
+    if (!src) { stage.appendChild(el("span", "tg", "no picture in the catalog")); return fig; }
+    var reg = H.region(src), k = intScale(reg), c = el("canvas", "crisp");
+    c.width = reg.w; c.height = reg.h; c.style.width = reg.w * k + "px";
+    c.setAttribute("role", "img"); c.setAttribute("aria-label", label);
+    stage.appendChild(c);
+    var t = { canvas: c, clip: clip, src: src, reg: reg, img: null, frame: -1 };
+    tiles.push(t);
+    H.loadImg(src.file).then(function (im) { t.img = im; paint(t, 0); }, function () { stage.textContent = ""; stage.appendChild(el("span", "tg", "picture did not load")); });
+    return fig;
+  }
+
+  function block(title, blurb, count) {
+    var s = el("section", "blk"), h = el("h2");
+    h.appendChild(document.createTextNode(title));
+    if (count !== undefined) h.appendChild(el("span", "count", String(count)));
+    s.appendChild(h);
+    if (blurb) s.appendChild(el("p", "blurb", blurb));
+    return s;
+  }
+
+  function showStates(o, d, root) {
+    var clips = o.clips || [], states = [];
+    clips.forEach(function (c) { if (states.indexOf(c.state) < 0) states.push(c.state); });
+    var sec = block("States", "One tile per state, in its plain look. " + (H.CALM ? "Your system asks for less motion, so each shows its first frame." : "Loops go round; a play-once clip pauses on its last frame, then plays again."), states.length);
+    sec.id = "states";
+    if (clips.some(function (c) { return c.feet; })) {
+      var tools = el("div", "tools"), lab = el("label"), cb = el("input");
+      cb.type = "checkbox"; cb.id = "feet"; lab.appendChild(cb); lab.appendChild(document.createTextNode("show feet")); tools.appendChild(lab);
+      var key = el("span", "tg"); key.appendChild(el("span")); key.firstChild.id = "feetkey"; key.appendChild(document.createTextNode(" the feet point, where it stands"));
+      tools.appendChild(key);
+      cb.addEventListener("change", function () { showFeet = cb.checked; tiles.forEach(function (t) { if (t.img) paint(t, Math.max(0, t.frame)); }); });
+      sec.appendChild(tools);
+    }
+    var grid = el("div", "tiles");
+    states.forEach(function (s) { grid.appendChild(makeTile(plain(clips, s), d, s)); });
+    sec.appendChild(grid); root.appendChild(sec);
+    return states.length;
+  }
+
+  function showLooks(o, d, root) {
+    var clips = o.clips || [], by = Object.create(null), order = [];
+    clips.forEach(function (c) { if (!by[c.state]) { by[c.state] = []; order.push(c.state); } by[c.state].push(c); });
+    var multi = order.filter(function (s) { var l = Object.create(null); by[s].forEach(function (c) { l[c.look] = 1; }); return Object.keys(l).length > 1; });
+    var sec = block("Looks", "States that come in more than one look, side by side.", multi.length);
+    if (!multi.length) sec.appendChild(el("p", "note", "Every state has just the plain look."));
+    multi.forEach(function (s) {
+      var h = el("h3"); h.appendChild(document.createTextNode(s)); h.appendChild(el("span", "count", String(by[s].length))); sec.appendChild(h);
+      var row = el("div", "looks");
+      by[s].forEach(function (c) { row.appendChild(makeTile(c, d, c.look)); });
+      sec.appendChild(row);
+    });
+    root.appendChild(sec);
+  }
+
+  function showAppears(o, d, root) {
+    var cast = d.chars.cast || {}, items = [];
+    function has(map, id) { var l = map && map[id]; return Array.isArray(l) && l.indexOf(o.id) >= 0; }
+    (d.catalog.assets || []).forEach(function (a) { if (a && a.id && has(cast.assets, a.id) && H.safeFile(a.file)) items.push({ kind: a.type, name: a.name, file: a.file, alt: a.alt }); });
+    (d.catalog.sheets || []).forEach(function (s) { if (s && s.id && has(cast.sheets, s.id)) { var src = H.sourceOf({ sheet: s.id }, d); if (src) items.push({ kind: "sheet", name: s.name, src: src, alt: s.alt }); } });
+    (d.catalog.skits || []).forEach(function (k) { if (k && k.id && has(cast.skits, k.id)) items.push({ kind: "skit", name: k.name, alt: k.alt }); });
+    var sec = block("Appears in", "Pictures, animations and skits that name " + o.name + " in their cast.", items.length);
+    if (!items.length) sec.appendChild(el("p", "note", "Nothing in the catalog names " + o.name + " in its cast yet."));
+    var box = el("div", "appears");
+    items.forEach(function (it) {
+      var f = el("figure", "item"), pic = el("div", "pic");
+      if (it.file) { var im = el("img"); im.alt = it.alt || it.name; im.loading = "lazy"; im.src = it.file; if (/^(sprites|stickers)\//.test(it.file)) im.className = "crisp"; pic.appendChild(im); }
+      else if (it.src) { var c = H.thumbCanvas(it.src); c.setAttribute("role", "img"); c.setAttribute("aria-label", it.alt || it.name); pic.appendChild(c); }
+      else pic.appendChild(el("span", "skitbox", "skit"));
+      f.appendChild(pic); f.appendChild(el("figcaption", "nm", it.name)); f.appendChild(el("div", "tg", it.kind));
+      box.appendChild(f);
+    });
+    sec.appendChild(box); root.appendChild(sec);
+  }
+
+  function notFound(msg) {
+    document.title = "Not found - Hex Machine";
+    document.getElementById("title").textContent = "Not found";
+    app.textContent = "";
+    var p = el("p", "note", msg + " "), a = el("a", "", "Back to the library"); a.href = "library.html#sec-characters"; p.appendChild(a);
+    app.appendChild(p);
+  }
+
+  var wanted = new URLSearchParams(location.search).get("id");
+  H.load().then(function (d) {
+    var o = null;
+    d.owners.forEach(function (x) { if (x.id === wanted) o = x; });
+    if (!o) { notFound("There is no character or prop with that name."); return; }
+    document.title = o.name + " - Hex Machine";
+    document.getElementById("title").textContent = o.name;
+    document.getElementById("alt").textContent = o.alt || "";
+    app.textContent = "";
+    showStates(o, d, app); showLooks(o, d, app); showAppears(o, d, app);
+    startTicker();
+  }, function () { notFound("The catalog could not be loaded just now."); });
+})();
+</script>
+</html>

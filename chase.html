@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laser chase · Hex Machine</title>
+<link rel="stylesheet" href="vendor/rainbow-hex/rainbow-hex.css">
+<script src="weirdmode-load.js" data-panel="main"></script>
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="demos.css">
+<body>
+<header class="site-head">
+  <a class="site-brand" href="index.html">Hex Machine</a>
+  <nav class="site-nav" aria-label="Site">
+    <a href="index.html">Home</a><a href="library.html">Library</a><a href="builder.html">Builder</a><a href="demos.html" aria-current="page">Demos</a><a href="about.html">About</a>
+  </nav>
+</header>
+<main class="demo">
+  <h1>Laser chase</h1>
+  <p class="demo-lead">Move the pointer over the stage and Orange chases the dot. On a phone, drag a finger. With the keyboard,
+    select the stage and use the arrow keys (Shift for bigger steps).</p>
+
+  <div class="demo-stage">
+    <canvas id="chase-canvas" class="demo-canvas" tabindex="0"
+      aria-label="A stage where cats chase a laser dot. Arrow keys move the dot."></canvas>
+  </div>
+  <p class="demo-score">Catches: <output id="chase-count" aria-live="polite">0</output></p>
+  <p id="chase-status" class="demo-status">Loading the cats…</p>
+  <noscript><p class="demo-status">This demo needs JavaScript.</p></noscript>
+
+  <form id="chase-controls" class="demo-controls" aria-label="Chase settings">
+    <label>Who chases <select name="who"></select></label>
+    <label id="chase-look" hidden>Look <select name="look"></select></label>
+    <label>How many <select name="n"></select></label>
+    <label>Speed <input type="range" name="speed" step="25" value="100"> <output name="speed-out">100%</output></label>
+    <label>Size <select name="size"></select></label>
+    <label>Background <select name="bg"></select></label>
+    <label>Dot color <select name="dot"></select></label>
+    <button type="button" id="chase-random">Random</button>
+  </form>
+  <p class="demo-note">The page address keeps this setup, so you can share it. Built with
+    <code>hexmachine-stage.js</code> from the same catalog files other sites and games read.</p>
+</main>
+<footer class="site-foot">
+  <div class="in">
+    <nav aria-label="More">
+      <a href="archive.html">Archive</a><a href="https://github.com/jwildfire/hexmachine">GitHub repository</a><a href="https://github.com/jwildfire/hexmachine/blob/main/LICENSE">License (MIT)</a>
+    </nav>
+    <p class="note">Orange is a real cat. He was not consulted.</p>
+  </div>
+</footer>
+<script src="hexmachine-stage.js"></script>
+<script src="chase.js"></script>
+</body>
+</html>

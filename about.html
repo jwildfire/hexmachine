@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About - Hex Machine</title>
+<link rel="stylesheet" href="vendor/rainbow-hex/rainbow-hex.css">
+<link rel="stylesheet" href="site.css">
+<script src="weirdmode-load.js" data-panel=".site-head, main"></script>
+<style>
+  body { --dept:var(--spec-4) }
+  .about table { margin:6px 0 10px; background:var(--card); border:1px solid var(--rule); border-radius:10px; overflow:hidden }
+  .about td:first-child { white-space:nowrap; font-family:var(--mono); font-size:13.5px }
+  .about pre { font-size:13px }
+  .about code { overflow-wrap:anywhere }
+</style>
+<body>
+<header class="site-head">
+  <a class="site-brand" href="index.html">Hex Machine</a>
+  <nav class="site-nav" aria-label="Site">
+    <a href="index.html">Home</a><a href="library.html">Library</a><a href="builder.html">Builder</a><a href="demos.html">Demos</a><a href="about.html" aria-current="page">About</a>
+  </nav>
+</header>
+<main class="site-main narrow about" id="main">
+  <h1>About</h1>
+  <p class="lede">Hex Machine is a gallery and an asset library of pixel-art Orange, a ginger cat, and his friends. Everything is a plain file, so any page or game can read it.</p>
+
+  <h2>The four kinds</h2>
+  <table>
+    <tr><th>Kind</th><th>What it is</th></tr>
+    <tr><td>Character</td><td>A figure that can act: Orange, a frog, a robot and others. Poses, walk cycles and scene pieces. A prop (a ball of yarn, a fish, a menorah) has clips the same way.</td></tr>
+    <tr><td>Hex</td><td>A sticker: a picture in a hexagon frame.</td></tr>
+    <tr><td>Banner</td><td>A header or a footer: a wide strip of art for the top or bottom of a page.</td></tr>
+    <tr><td>Scene</td><td>A small animated picture, as a GIF or a sprite sheet. Skits are short scripted scenes that play sprite sheets across a page.</td></tr>
+  </table>
+  <p>Backgrounds are separate: picture backgrounds (tiles and covers, light and dark) and background recipes. See them all in the <a href="library.html">Library</a>.</p>
+
+  <h2>How a site uses it</h2>
+  <ul class="hexlist">
+    <li><a href="catalog-v1.json"><code>catalog-v1.json</code></a>: every picture (file, width, height, bytes, sha256, tags), the sprite sheets (cell size, frames, fps) and the skits.</li>
+    <li><a href="characters-v1.json"><code>characters-v1.json</code></a>: the characters, props and clips, and who appears in which hex, banner or skit.</li>
+    <li><code>backgrounds-v1.json</code>: picture backgrounds and background recipes. A recipe is only numbers, fixed words and colors; the drawing program lives in the reader.</li>
+    <li><code>frames-v1.json</code>: an index of the frame files, one per sprite sheet, in the layout Aseprite exports.</li>
+  </ul>
+  <p>To play a clip: fetch the two main files, find the clip, look up its sheet in the catalog, and draw one cell at a time (<code>cellWidth</code>, <code>cellHeight</code>, <code>frames</code>, <code>fps</code>). Anchor it at the clip's <code>feet</code> point if it has one. Keep the pixels sharp with <code>image-rendering: pixelated</code>, and never put text from the files into a page as markup.</p>
+  <p>The <a href="https://github.com/jwildfire/hexmachine/tree/main/contract">contract folder</a> holds a JSON Schema, a validator and small sample files for each data file. The validators use only the Python standard library:</p>
+  <pre>python3 -I contract/validate-catalog.py catalog-v1.json --root .
+python3 -I contract/validate-characters.py characters-v1.json catalog-v1.json</pre>
+  <p>The <code>-v1</code> in a file name is the shape of the file, not the release. A change that would break a reader ships as a new <code>-v2</code> file beside it.</p>
+
+  <h2>How the art is kept</h2>
+  <ul class="hexlist">
+    <li>The art is kept as sprite sheets: one row of frames each, drawn facing right.</li>
+    <li>Scripts cut, scale and clean the sheets and build the catalog files.</li>
+    <li>Each sheet has frame data (rectangles, durations, tags and a feet point), and a script in the <code>aseprite/</code> folder builds one Aseprite file per character and prop from the catalog.</li>
+  </ul>
+
+  <h2>The road to version 1</h2>
+  <p>Tags <code>v0.1.0</code> to <code>v1.0.0</code> name releases of the catalog. The steps on the way:</p>
+  <table>
+    <tr><th>Release</th><th>What it adds</th></tr>
+    <tr><td>v0.1.0</td><td>The catalog and the gallery.</td></tr>
+    <tr><td>v0.2.0</td><td>The characters file.</td></tr>
+    <tr><td>v0.2.1</td><td>The contract folder.</td></tr>
+    <tr><td>v0.2.2</td><td>White rim cleaned on every character.</td></tr>
+    <tr><td>v0.3.0</td><td>Orange's small-size sit, stand, wave, sleep, pounce and type; the frog's stand and wave; measured stride; a dance loop for every large costume.</td></tr>
+    <tr><td>v0.4.0</td><td>Backgrounds.</td></tr>
+    <tr><td>v0.5.0</td><td>This site: the Library by kind, a page per character, the Builder, and two demos (a laser pointer chase and a dance party) on one small stage script.</td></tr>
+    <tr><td>v0.6.0</td><td>Frame data and the Aseprite script.</td></tr>
+  </table>
+
+  <h2>License</h2>
+  <ul class="hexlist">
+    <li>MIT, for the code and the pictures in <a href="https://github.com/jwildfire/hexmachine">this repository</a>, as the <code>license</code> field in each data file says. See the <a href="https://github.com/jwildfire/hexmachine/blob/main/LICENSE">LICENSE</a>.</li>
+    <li>The copies in <code>vendor/</code> (the rainbow hex theme and weirdmode) are not part of that: each keeps its own terms, given in the file beside it.</li>
+    <li>Credit line: "Orange the cat, from the Hex Machine".</li>
+  </ul>
+
+  <h2>Older pages</h2>
+  <p>The first builder, the banner maker and the older pictures from November are kept in the <a href="archive.html">Archive</a>.</p>
+</main>
+<footer class="site-foot">
+  <div class="in">
+    <nav aria-label="More">
+      <a href="archive.html">Archive</a><a href="https://github.com/jwildfire/hexmachine">GitHub repository</a><a href="https://github.com/jwildfire/hexmachine/blob/main/LICENSE">License (MIT)</a>
+    </nav>
+    <p class="note">Orange is a real cat. He was not consulted.</p>
+  </div>
+</footer>
+</html>

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Library - Hex Machine</title>
+<link rel="stylesheet" href="vendor/rainbow-hex/rainbow-hex.css">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="gallery.css">
+<script src="weirdmode-load.js" data-panel=".site-head, main"></script>
+<body>
+<a class="skip" href="#kinds">Skip to the pictures</a>
+<header class="site-head">
+  <a class="site-brand" href="index.html">Hex Machine</a>
+  <nav class="site-nav" aria-label="Site">
+    <a href="index.html">Home</a><a href="library.html" aria-current="page">Library</a><a href="builder.html">Builder</a><a href="demos.html">Demos</a><a href="about.html">About</a>
+  </nav>
+</header>
+<main class="site-main lib">
+  <h1>Library</h1>
+  <p class="lede">Every picture, sprite sheet, skit and background on this site, grouped by kind. Each shows its id, its size and a link to its file.</p>
+  <div class="libbar">
+    <input type="search" id="q" placeholder="Find: wizard, snow, walk, frog..." aria-label="Find in the library" autocomplete="off">
+    <nav id="jump" aria-label="Kinds"></nav>
+  </div>
+  <p id="loading" class="blurb">Loading the catalog...</p>
+  <div id="kinds"></div>
+  <p id="none" class="blurb" hidden>Nothing matches that. Try a shorter word.</p>
+</main>
+<footer class="site-foot">
+  <div class="in">
+    <nav aria-label="More">
+      <a href="archive.html">Archive</a><a href="https://github.com/jwildfire/hexmachine">GitHub repository</a><a href="https://github.com/jwildfire/hexmachine/blob/main/LICENSE">License (MIT)</a>
+    </nav>
+    <p class="note">Orange is a real cat. He was not consulted.</p>
+  </div>
+</footer>
+<script src="gallery-clips.js"></script>
+<script src="library.js"></script>
+</html>
