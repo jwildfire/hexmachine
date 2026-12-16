@@ -1,9 +1,9 @@
 # weirdmode, a fixed copy
 
-`weirdmode.js` here is weirdmode 0.16.0, unchanged, from https://github.com/jwildfire/weirdmode (commit 1d4bffe).
+`weirdmode.js` here is weirdmode 0.16.1, unchanged, from https://github.com/jwildfire/weirdmode (commit 294effc).
 
-- sha256: `ed94df29672f534d849ab79fbb3f32b3feae0646290ad0e07de4b90d9c487d9c`
-- bytes: 290242
+- sha256: `61b7dc0917bf1d8f27921c46c42a6044343a7e22742ba6ce06263279e807b851`
+- bytes: 290409
 
 The pages of this site load this copy through `weirdmode-load.js`. They never follow another address for it.
 A newer weirdmode arrives as a new copy of the file, with this note updated, in its own commit.
