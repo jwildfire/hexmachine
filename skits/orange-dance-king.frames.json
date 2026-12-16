@@ -1,0 +1,189 @@
+{
+ "frames": [
+  {
+   "filename": "orange-dance-king 0.png",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 226,
+    "h": 244
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 226,
+    "h": 244
+   },
+   "sourceSize": {
+    "w": 226,
+    "h": 244
+   },
+   "duration": 250
+  },
+  {
+   "filename": "orange-dance-king 1.png",
+   "frame": {
+    "x": 226,
+    "y": 0,
+    "w": 226,
+    "h": 244
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 226,
+    "h": 244
+   },
+   "sourceSize": {
+    "w": 226,
+    "h": 244
+   },
+   "duration": 250
+  },
+  {
+   "filename": "orange-dance-king 2.png",
+   "frame": {
+    "x": 452,
+    "y": 0,
+    "w": 226,
+    "h": 244
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 226,
+    "h": 244
+   },
+   "sourceSize": {
+    "w": 226,
+    "h": 244
+   },
+   "duration": 250
+  },
+  {
+   "filename": "orange-dance-king 3.png",
+   "frame": {
+    "x": 678,
+    "y": 0,
+    "w": 226,
+    "h": 244
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 226,
+    "h": 244
+   },
+   "sourceSize": {
+    "w": 226,
+    "h": 244
+   },
+   "duration": 250
+  },
+  {
+   "filename": "orange-dance-king 4.png",
+   "frame": {
+    "x": 904,
+    "y": 0,
+    "w": 226,
+    "h": 244
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 226,
+    "h": 244
+   },
+   "sourceSize": {
+    "w": 226,
+    "h": 244
+   },
+   "duration": 250
+  },
+  {
+   "filename": "orange-dance-king 5.png",
+   "frame": {
+    "x": 1130,
+    "y": 0,
+    "w": 226,
+    "h": 244
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 226,
+    "h": 244
+   },
+   "sourceSize": {
+    "w": 226,
+    "h": 244
+   },
+   "duration": 250
+  },
+  {
+   "filename": "orange-dance-king 6.png",
+   "frame": {
+    "x": 1356,
+    "y": 0,
+    "w": 226,
+    "h": 244
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 226,
+    "h": 244
+   },
+   "sourceSize": {
+    "w": 226,
+    "h": 244
+   },
+   "duration": 250
+  }
+ ],
+ "meta": {
+  "image": "orange-dance-king.png",
+  "size": {
+   "w": 1582,
+   "h": 244
+  },
+  "frameTags": [
+   {
+    "name": "dance",
+    "from": 0,
+    "to": 6,
+    "direction": "forward"
+   }
+  ],
+  "slices": [
+   {
+    "name": "feet",
+    "keys": [
+     {
+      "frame": 0,
+      "bounds": {
+       "x": 112,
+       "y": 243,
+       "w": 1,
+       "h": 1
+      }
+     }
+    ]
+   }
+  ]
+ }
+}

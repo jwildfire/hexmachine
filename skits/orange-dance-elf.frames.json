@@ -1,0 +1,189 @@
+{
+ "frames": [
+  {
+   "filename": "orange-dance-elf 0.png",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 216,
+    "h": 246
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 216,
+    "h": 246
+   },
+   "sourceSize": {
+    "w": 216,
+    "h": 246
+   },
+   "duration": 250
+  },
+  {
+   "filename": "orange-dance-elf 1.png",
+   "frame": {
+    "x": 216,
+    "y": 0,
+    "w": 216,
+    "h": 246
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 216,
+    "h": 246
+   },
+   "sourceSize": {
+    "w": 216,
+    "h": 246
+   },
+   "duration": 250
+  },
+  {
+   "filename": "orange-dance-elf 2.png",
+   "frame": {
+    "x": 432,
+    "y": 0,
+    "w": 216,
+    "h": 246
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 216,
+    "h": 246
+   },
+   "sourceSize": {
+    "w": 216,
+    "h": 246
+   },
+   "duration": 250
+  },
+  {
+   "filename": "orange-dance-elf 3.png",
+   "frame": {
+    "x": 648,
+    "y": 0,
+    "w": 216,
+    "h": 246
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 216,
+    "h": 246
+   },
+   "sourceSize": {
+    "w": 216,
+    "h": 246
+   },
+   "duration": 250
+  },
+  {
+   "filename": "orange-dance-elf 4.png",
+   "frame": {
+    "x": 864,
+    "y": 0,
+    "w": 216,
+    "h": 246
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 216,
+    "h": 246
+   },
+   "sourceSize": {
+    "w": 216,
+    "h": 246
+   },
+   "duration": 250
+  },
+  {
+   "filename": "orange-dance-elf 5.png",
+   "frame": {
+    "x": 1080,
+    "y": 0,
+    "w": 216,
+    "h": 246
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 216,
+    "h": 246
+   },
+   "sourceSize": {
+    "w": 216,
+    "h": 246
+   },
+   "duration": 250
+  },
+  {
+   "filename": "orange-dance-elf 6.png",
+   "frame": {
+    "x": 1296,
+    "y": 0,
+    "w": 216,
+    "h": 246
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 216,
+    "h": 246
+   },
+   "sourceSize": {
+    "w": 216,
+    "h": 246
+   },
+   "duration": 250
+  }
+ ],
+ "meta": {
+  "image": "orange-dance-elf.png",
+  "size": {
+   "w": 1512,
+   "h": 246
+  },
+  "frameTags": [
+   {
+    "name": "dance",
+    "from": 0,
+    "to": 6,
+    "direction": "forward"
+   }
+  ],
+  "slices": [
+   {
+    "name": "feet",
+    "keys": [
+     {
+      "frame": 0,
+      "bounds": {
+       "x": 94,
+       "y": 245,
+       "w": 1,
+       "h": 1
+      }
+     }
+    ]
+   }
+  ]
+ }
+}

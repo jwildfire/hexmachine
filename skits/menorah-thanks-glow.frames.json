@@ -1,0 +1,63 @@
+{
+ "frames": [
+  {
+   "filename": "menorah-thanks-glow 0.png",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 208,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 208,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 208,
+    "h": 128
+   },
+   "duration": 500
+  },
+  {
+   "filename": "menorah-thanks-glow 1.png",
+   "frame": {
+    "x": 208,
+    "y": 0,
+    "w": 208,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 208,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 208,
+    "h": 128
+   },
+   "duration": 500
+  }
+ ],
+ "meta": {
+  "image": "menorah-thanks-glow.png",
+  "size": {
+   "w": 416,
+   "h": 128
+  },
+  "frameTags": [
+   {
+    "name": "glow",
+    "from": 0,
+    "to": 1,
+    "direction": "forward"
+   }
+  ]
+ }
+}

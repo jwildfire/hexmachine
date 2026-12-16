@@ -1,0 +1,189 @@
+{
+ "frames": [
+  {
+   "filename": "orange-look-up 0.png",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 154,
+    "h": 104
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 154,
+    "h": 104
+   },
+   "sourceSize": {
+    "w": 154,
+    "h": 104
+   },
+   "duration": 200
+  },
+  {
+   "filename": "orange-look-up 1.png",
+   "frame": {
+    "x": 154,
+    "y": 0,
+    "w": 154,
+    "h": 104
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 154,
+    "h": 104
+   },
+   "sourceSize": {
+    "w": 154,
+    "h": 104
+   },
+   "duration": 200
+  },
+  {
+   "filename": "orange-look-up 2.png",
+   "frame": {
+    "x": 308,
+    "y": 0,
+    "w": 154,
+    "h": 104
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 154,
+    "h": 104
+   },
+   "sourceSize": {
+    "w": 154,
+    "h": 104
+   },
+   "duration": 200
+  },
+  {
+   "filename": "orange-look-up 3.png",
+   "frame": {
+    "x": 462,
+    "y": 0,
+    "w": 154,
+    "h": 104
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 154,
+    "h": 104
+   },
+   "sourceSize": {
+    "w": 154,
+    "h": 104
+   },
+   "duration": 200
+  },
+  {
+   "filename": "orange-look-up 4.png",
+   "frame": {
+    "x": 616,
+    "y": 0,
+    "w": 154,
+    "h": 104
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 154,
+    "h": 104
+   },
+   "sourceSize": {
+    "w": 154,
+    "h": 104
+   },
+   "duration": 200
+  },
+  {
+   "filename": "orange-look-up 5.png",
+   "frame": {
+    "x": 770,
+    "y": 0,
+    "w": 154,
+    "h": 104
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 154,
+    "h": 104
+   },
+   "sourceSize": {
+    "w": 154,
+    "h": 104
+   },
+   "duration": 200
+  },
+  {
+   "filename": "orange-look-up 6.png",
+   "frame": {
+    "x": 924,
+    "y": 0,
+    "w": 154,
+    "h": 104
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 154,
+    "h": 104
+   },
+   "sourceSize": {
+    "w": 154,
+    "h": 104
+   },
+   "duration": 200
+  }
+ ],
+ "meta": {
+  "image": "orange-look-up.png",
+  "size": {
+   "w": 1078,
+   "h": 104
+  },
+  "frameTags": [
+   {
+    "name": "look-up",
+    "from": 0,
+    "to": 6,
+    "direction": "forward"
+   }
+  ],
+  "slices": [
+   {
+    "name": "feet",
+    "keys": [
+     {
+      "frame": 0,
+      "bounds": {
+       "x": 78,
+       "y": 103,
+       "w": 1,
+       "h": 1
+      }
+     }
+    ]
+   }
+  ]
+ }
+}

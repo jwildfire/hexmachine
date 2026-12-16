@@ -1,0 +1,189 @@
+{
+ "frames": [
+  {
+   "filename": "orange-dance-detective 0.png",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 222,
+    "h": 238
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 222,
+    "h": 238
+   },
+   "sourceSize": {
+    "w": 222,
+    "h": 238
+   },
+   "duration": 250
+  },
+  {
+   "filename": "orange-dance-detective 1.png",
+   "frame": {
+    "x": 222,
+    "y": 0,
+    "w": 222,
+    "h": 238
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 222,
+    "h": 238
+   },
+   "sourceSize": {
+    "w": 222,
+    "h": 238
+   },
+   "duration": 250
+  },
+  {
+   "filename": "orange-dance-detective 2.png",
+   "frame": {
+    "x": 444,
+    "y": 0,
+    "w": 222,
+    "h": 238
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 222,
+    "h": 238
+   },
+   "sourceSize": {
+    "w": 222,
+    "h": 238
+   },
+   "duration": 250
+  },
+  {
+   "filename": "orange-dance-detective 3.png",
+   "frame": {
+    "x": 666,
+    "y": 0,
+    "w": 222,
+    "h": 238
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 222,
+    "h": 238
+   },
+   "sourceSize": {
+    "w": 222,
+    "h": 238
+   },
+   "duration": 250
+  },
+  {
+   "filename": "orange-dance-detective 4.png",
+   "frame": {
+    "x": 888,
+    "y": 0,
+    "w": 222,
+    "h": 238
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 222,
+    "h": 238
+   },
+   "sourceSize": {
+    "w": 222,
+    "h": 238
+   },
+   "duration": 250
+  },
+  {
+   "filename": "orange-dance-detective 5.png",
+   "frame": {
+    "x": 1110,
+    "y": 0,
+    "w": 222,
+    "h": 238
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 222,
+    "h": 238
+   },
+   "sourceSize": {
+    "w": 222,
+    "h": 238
+   },
+   "duration": 250
+  },
+  {
+   "filename": "orange-dance-detective 6.png",
+   "frame": {
+    "x": 1332,
+    "y": 0,
+    "w": 222,
+    "h": 238
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 222,
+    "h": 238
+   },
+   "sourceSize": {
+    "w": 222,
+    "h": 238
+   },
+   "duration": 250
+  }
+ ],
+ "meta": {
+  "image": "orange-dance-detective.png",
+  "size": {
+   "w": 1554,
+   "h": 238
+  },
+  "frameTags": [
+   {
+    "name": "dance",
+    "from": 0,
+    "to": 6,
+    "direction": "forward"
+   }
+  ],
+  "slices": [
+   {
+    "name": "feet",
+    "keys": [
+     {
+      "frame": 0,
+      "bounds": {
+       "x": 90,
+       "y": 237,
+       "w": 1,
+       "h": 1
+      }
+     }
+    ]
+   }
+  ]
+ }
+}

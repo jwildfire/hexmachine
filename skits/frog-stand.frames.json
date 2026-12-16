@@ -1,0 +1,211 @@
+{
+ "frames": [
+  {
+   "filename": "frog-stand 0.png",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 54,
+    "h": 92
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 54,
+    "h": 92
+   },
+   "sourceSize": {
+    "w": 54,
+    "h": 92
+   },
+   "duration": 167
+  },
+  {
+   "filename": "frog-stand 1.png",
+   "frame": {
+    "x": 54,
+    "y": 0,
+    "w": 54,
+    "h": 92
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 54,
+    "h": 92
+   },
+   "sourceSize": {
+    "w": 54,
+    "h": 92
+   },
+   "duration": 167
+  },
+  {
+   "filename": "frog-stand 2.png",
+   "frame": {
+    "x": 108,
+    "y": 0,
+    "w": 54,
+    "h": 92
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 54,
+    "h": 92
+   },
+   "sourceSize": {
+    "w": 54,
+    "h": 92
+   },
+   "duration": 167
+  },
+  {
+   "filename": "frog-stand 3.png",
+   "frame": {
+    "x": 162,
+    "y": 0,
+    "w": 54,
+    "h": 92
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 54,
+    "h": 92
+   },
+   "sourceSize": {
+    "w": 54,
+    "h": 92
+   },
+   "duration": 167
+  },
+  {
+   "filename": "frog-stand 4.png",
+   "frame": {
+    "x": 216,
+    "y": 0,
+    "w": 54,
+    "h": 92
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 54,
+    "h": 92
+   },
+   "sourceSize": {
+    "w": 54,
+    "h": 92
+   },
+   "duration": 167
+  },
+  {
+   "filename": "frog-stand 5.png",
+   "frame": {
+    "x": 270,
+    "y": 0,
+    "w": 54,
+    "h": 92
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 54,
+    "h": 92
+   },
+   "sourceSize": {
+    "w": 54,
+    "h": 92
+   },
+   "duration": 167
+  },
+  {
+   "filename": "frog-stand 6.png",
+   "frame": {
+    "x": 324,
+    "y": 0,
+    "w": 54,
+    "h": 92
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 54,
+    "h": 92
+   },
+   "sourceSize": {
+    "w": 54,
+    "h": 92
+   },
+   "duration": 167
+  },
+  {
+   "filename": "frog-stand 7.png",
+   "frame": {
+    "x": 378,
+    "y": 0,
+    "w": 54,
+    "h": 92
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 54,
+    "h": 92
+   },
+   "sourceSize": {
+    "w": 54,
+    "h": 92
+   },
+   "duration": 167
+  }
+ ],
+ "meta": {
+  "image": "frog-stand.png",
+  "size": {
+   "w": 432,
+   "h": 92
+  },
+  "frameTags": [
+   {
+    "name": "stand",
+    "from": 0,
+    "to": 7,
+    "direction": "forward"
+   }
+  ],
+  "slices": [
+   {
+    "name": "feet",
+    "keys": [
+     {
+      "frame": 0,
+      "bounds": {
+       "x": 26,
+       "y": 91,
+       "w": 1,
+       "h": 1
+      }
+     }
+    ]
+   }
+  ]
+ }
+}

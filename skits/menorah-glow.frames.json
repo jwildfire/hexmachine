@@ -1,0 +1,63 @@
+{
+ "frames": [
+  {
+   "filename": "menorah-glow 0.png",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 208,
+    "h": 92
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 208,
+    "h": 92
+   },
+   "sourceSize": {
+    "w": 208,
+    "h": 92
+   },
+   "duration": 500
+  },
+  {
+   "filename": "menorah-glow 1.png",
+   "frame": {
+    "x": 208,
+    "y": 0,
+    "w": 208,
+    "h": 92
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 208,
+    "h": 92
+   },
+   "sourceSize": {
+    "w": 208,
+    "h": 92
+   },
+   "duration": 500
+  }
+ ],
+ "meta": {
+  "image": "menorah-glow.png",
+  "size": {
+   "w": 416,
+   "h": 92
+  },
+  "frameTags": [
+   {
+    "name": "glow",
+    "from": 0,
+    "to": 1,
+    "direction": "forward"
+   }
+  ]
+ }
+}

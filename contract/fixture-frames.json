@@ -1,0 +1,28 @@
+{
+ "format": "hexmachine-frames",
+ "version": 1,
+ "name": "orange",
+ "title": "Orange the cat",
+ "home": "https://jwildfire.github.io/hexmachine/",
+ "updated": "2026-12-13",
+ "credit": "Orange the cat, from the Hex Machine",
+ "license": "MIT",
+ "catalog": {
+  "file": "fixture-catalog.json",
+  "sha256": "1bd7a90f0ab8cda88cc2b5b01aeb4f68aa065ba252c57a7ba5f1f86120725fcf"
+ },
+ "frames": [
+  {
+   "sheet": "fish-jump",
+   "file": "skits/fish-jump.frames.json",
+   "bytes": 1439,
+   "sha256": "c5662b8ea1a77562a543d5ec226268c3118a9995f50c5c12962e6169d95d21f4"
+  },
+  {
+   "sheet": "fisher-cast",
+   "file": "skits/fisher-cast.frames.json",
+   "bytes": 1637,
+   "sha256": "611a2b44189448e75c8be068c4f1c132c1c92b6ec99682205cb3377ff5d0adf3"
+  }
+ ]
+}

@@ -1,0 +1,277 @@
+{
+ "frames": [
+  {
+   "filename": "orange-wave 0.png",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 138,
+    "h": 123
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 138,
+    "h": 123
+   },
+   "sourceSize": {
+    "w": 138,
+    "h": 123
+   },
+   "duration": 125
+  },
+  {
+   "filename": "orange-wave 1.png",
+   "frame": {
+    "x": 138,
+    "y": 0,
+    "w": 138,
+    "h": 123
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 138,
+    "h": 123
+   },
+   "sourceSize": {
+    "w": 138,
+    "h": 123
+   },
+   "duration": 125
+  },
+  {
+   "filename": "orange-wave 2.png",
+   "frame": {
+    "x": 276,
+    "y": 0,
+    "w": 138,
+    "h": 123
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 138,
+    "h": 123
+   },
+   "sourceSize": {
+    "w": 138,
+    "h": 123
+   },
+   "duration": 125
+  },
+  {
+   "filename": "orange-wave 3.png",
+   "frame": {
+    "x": 414,
+    "y": 0,
+    "w": 138,
+    "h": 123
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 138,
+    "h": 123
+   },
+   "sourceSize": {
+    "w": 138,
+    "h": 123
+   },
+   "duration": 125
+  },
+  {
+   "filename": "orange-wave 4.png",
+   "frame": {
+    "x": 552,
+    "y": 0,
+    "w": 138,
+    "h": 123
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 138,
+    "h": 123
+   },
+   "sourceSize": {
+    "w": 138,
+    "h": 123
+   },
+   "duration": 125
+  },
+  {
+   "filename": "orange-wave 5.png",
+   "frame": {
+    "x": 690,
+    "y": 0,
+    "w": 138,
+    "h": 123
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 138,
+    "h": 123
+   },
+   "sourceSize": {
+    "w": 138,
+    "h": 123
+   },
+   "duration": 125
+  },
+  {
+   "filename": "orange-wave 6.png",
+   "frame": {
+    "x": 828,
+    "y": 0,
+    "w": 138,
+    "h": 123
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 138,
+    "h": 123
+   },
+   "sourceSize": {
+    "w": 138,
+    "h": 123
+   },
+   "duration": 125
+  },
+  {
+   "filename": "orange-wave 7.png",
+   "frame": {
+    "x": 966,
+    "y": 0,
+    "w": 138,
+    "h": 123
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 138,
+    "h": 123
+   },
+   "sourceSize": {
+    "w": 138,
+    "h": 123
+   },
+   "duration": 125
+  },
+  {
+   "filename": "orange-wave 8.png",
+   "frame": {
+    "x": 1104,
+    "y": 0,
+    "w": 138,
+    "h": 123
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 138,
+    "h": 123
+   },
+   "sourceSize": {
+    "w": 138,
+    "h": 123
+   },
+   "duration": 125
+  },
+  {
+   "filename": "orange-wave 9.png",
+   "frame": {
+    "x": 1242,
+    "y": 0,
+    "w": 138,
+    "h": 123
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 138,
+    "h": 123
+   },
+   "sourceSize": {
+    "w": 138,
+    "h": 123
+   },
+   "duration": 125
+  },
+  {
+   "filename": "orange-wave 10.png",
+   "frame": {
+    "x": 1380,
+    "y": 0,
+    "w": 138,
+    "h": 123
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 138,
+    "h": 123
+   },
+   "sourceSize": {
+    "w": 138,
+    "h": 123
+   },
+   "duration": 125
+  }
+ ],
+ "meta": {
+  "image": "orange-wave.png",
+  "size": {
+   "w": 1518,
+   "h": 123
+  },
+  "frameTags": [
+   {
+    "name": "wave",
+    "from": 0,
+    "to": 10,
+    "direction": "forward"
+   }
+  ],
+  "slices": [
+   {
+    "name": "feet",
+    "keys": [
+     {
+      "frame": 0,
+      "bounds": {
+       "x": 49,
+       "y": 122,
+       "w": 1,
+       "h": 1
+      }
+     }
+    ]
+   }
+  ]
+ }
+}

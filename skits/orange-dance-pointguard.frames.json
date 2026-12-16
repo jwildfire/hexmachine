@@ -1,0 +1,189 @@
+{
+ "frames": [
+  {
+   "filename": "orange-dance-pointguard 0.png",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 222,
+    "h": 244
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 222,
+    "h": 244
+   },
+   "sourceSize": {
+    "w": 222,
+    "h": 244
+   },
+   "duration": 250
+  },
+  {
+   "filename": "orange-dance-pointguard 1.png",
+   "frame": {
+    "x": 222,
+    "y": 0,
+    "w": 222,
+    "h": 244
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 222,
+    "h": 244
+   },
+   "sourceSize": {
+    "w": 222,
+    "h": 244
+   },
+   "duration": 250
+  },
+  {
+   "filename": "orange-dance-pointguard 2.png",
+   "frame": {
+    "x": 444,
+    "y": 0,
+    "w": 222,
+    "h": 244
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 222,
+    "h": 244
+   },
+   "sourceSize": {
+    "w": 222,
+    "h": 244
+   },
+   "duration": 250
+  },
+  {
+   "filename": "orange-dance-pointguard 3.png",
+   "frame": {
+    "x": 666,
+    "y": 0,
+    "w": 222,
+    "h": 244
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 222,
+    "h": 244
+   },
+   "sourceSize": {
+    "w": 222,
+    "h": 244
+   },
+   "duration": 250
+  },
+  {
+   "filename": "orange-dance-pointguard 4.png",
+   "frame": {
+    "x": 888,
+    "y": 0,
+    "w": 222,
+    "h": 244
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 222,
+    "h": 244
+   },
+   "sourceSize": {
+    "w": 222,
+    "h": 244
+   },
+   "duration": 250
+  },
+  {
+   "filename": "orange-dance-pointguard 5.png",
+   "frame": {
+    "x": 1110,
+    "y": 0,
+    "w": 222,
+    "h": 244
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 222,
+    "h": 244
+   },
+   "sourceSize": {
+    "w": 222,
+    "h": 244
+   },
+   "duration": 250
+  },
+  {
+   "filename": "orange-dance-pointguard 6.png",
+   "frame": {
+    "x": 1332,
+    "y": 0,
+    "w": 222,
+    "h": 244
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 222,
+    "h": 244
+   },
+   "sourceSize": {
+    "w": 222,
+    "h": 244
+   },
+   "duration": 250
+  }
+ ],
+ "meta": {
+  "image": "orange-dance-pointguard.png",
+  "size": {
+   "w": 1554,
+   "h": 244
+  },
+  "frameTags": [
+   {
+    "name": "dance",
+    "from": 0,
+    "to": 6,
+    "direction": "forward"
+   }
+  ],
+  "slices": [
+   {
+    "name": "feet",
+    "keys": [
+     {
+      "frame": 0,
+      "bounds": {
+       "x": 111,
+       "y": 243,
+       "w": 1,
+       "h": 1
+      }
+     }
+    ]
+   }
+  ]
+ }
+}

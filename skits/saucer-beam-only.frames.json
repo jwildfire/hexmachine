@@ -1,0 +1,349 @@
+{
+ "frames": [
+  {
+   "filename": "saucer-beam-only 0.png",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 88
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 88
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 88
+   },
+   "duration": 143
+  },
+  {
+   "filename": "saucer-beam-only 1.png",
+   "frame": {
+    "x": 124,
+    "y": 0,
+    "w": 124,
+    "h": 88
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 88
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 88
+   },
+   "duration": 143
+  },
+  {
+   "filename": "saucer-beam-only 2.png",
+   "frame": {
+    "x": 248,
+    "y": 0,
+    "w": 124,
+    "h": 88
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 88
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 88
+   },
+   "duration": 143
+  },
+  {
+   "filename": "saucer-beam-only 3.png",
+   "frame": {
+    "x": 372,
+    "y": 0,
+    "w": 124,
+    "h": 88
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 88
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 88
+   },
+   "duration": 143
+  },
+  {
+   "filename": "saucer-beam-only 4.png",
+   "frame": {
+    "x": 496,
+    "y": 0,
+    "w": 124,
+    "h": 88
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 88
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 88
+   },
+   "duration": 143
+  },
+  {
+   "filename": "saucer-beam-only 5.png",
+   "frame": {
+    "x": 620,
+    "y": 0,
+    "w": 124,
+    "h": 88
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 88
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 88
+   },
+   "duration": 143
+  },
+  {
+   "filename": "saucer-beam-only 6.png",
+   "frame": {
+    "x": 744,
+    "y": 0,
+    "w": 124,
+    "h": 88
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 88
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 88
+   },
+   "duration": 143
+  },
+  {
+   "filename": "saucer-beam-only 7.png",
+   "frame": {
+    "x": 868,
+    "y": 0,
+    "w": 124,
+    "h": 88
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 88
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 88
+   },
+   "duration": 143
+  },
+  {
+   "filename": "saucer-beam-only 8.png",
+   "frame": {
+    "x": 992,
+    "y": 0,
+    "w": 124,
+    "h": 88
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 88
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 88
+   },
+   "duration": 143
+  },
+  {
+   "filename": "saucer-beam-only 9.png",
+   "frame": {
+    "x": 1116,
+    "y": 0,
+    "w": 124,
+    "h": 88
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 88
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 88
+   },
+   "duration": 143
+  },
+  {
+   "filename": "saucer-beam-only 10.png",
+   "frame": {
+    "x": 1240,
+    "y": 0,
+    "w": 124,
+    "h": 88
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 88
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 88
+   },
+   "duration": 143
+  },
+  {
+   "filename": "saucer-beam-only 11.png",
+   "frame": {
+    "x": 1364,
+    "y": 0,
+    "w": 124,
+    "h": 88
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 88
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 88
+   },
+   "duration": 143
+  },
+  {
+   "filename": "saucer-beam-only 12.png",
+   "frame": {
+    "x": 1488,
+    "y": 0,
+    "w": 124,
+    "h": 88
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 88
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 88
+   },
+   "duration": 143
+  },
+  {
+   "filename": "saucer-beam-only 13.png",
+   "frame": {
+    "x": 1612,
+    "y": 0,
+    "w": 124,
+    "h": 88
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 88
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 88
+   },
+   "duration": 143
+  },
+  {
+   "filename": "saucer-beam-only 14.png",
+   "frame": {
+    "x": 1736,
+    "y": 0,
+    "w": 124,
+    "h": 88
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 124,
+    "h": 88
+   },
+   "sourceSize": {
+    "w": 124,
+    "h": 88
+   },
+   "duration": 143
+  }
+ ],
+ "meta": {
+  "image": "saucer-beam-only.png",
+  "size": {
+   "w": 1860,
+   "h": 88
+  },
+  "frameTags": [
+   {
+    "name": "shine",
+    "from": 0,
+    "to": 14,
+    "direction": "forward"
+   }
+  ]
+ }
+}

@@ -1,0 +1,217 @@
+{
+ "frames": [
+  {
+   "filename": "xmas-tree-topple 0.png",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 218,
+    "h": 132
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 218,
+    "h": 132
+   },
+   "sourceSize": {
+    "w": 218,
+    "h": 132
+   },
+   "duration": 200
+  },
+  {
+   "filename": "xmas-tree-topple 1.png",
+   "frame": {
+    "x": 218,
+    "y": 0,
+    "w": 218,
+    "h": 132
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 218,
+    "h": 132
+   },
+   "sourceSize": {
+    "w": 218,
+    "h": 132
+   },
+   "duration": 200
+  },
+  {
+   "filename": "xmas-tree-topple 2.png",
+   "frame": {
+    "x": 436,
+    "y": 0,
+    "w": 218,
+    "h": 132
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 218,
+    "h": 132
+   },
+   "sourceSize": {
+    "w": 218,
+    "h": 132
+   },
+   "duration": 200
+  },
+  {
+   "filename": "xmas-tree-topple 3.png",
+   "frame": {
+    "x": 654,
+    "y": 0,
+    "w": 218,
+    "h": 132
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 218,
+    "h": 132
+   },
+   "sourceSize": {
+    "w": 218,
+    "h": 132
+   },
+   "duration": 200
+  },
+  {
+   "filename": "xmas-tree-topple 4.png",
+   "frame": {
+    "x": 872,
+    "y": 0,
+    "w": 218,
+    "h": 132
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 218,
+    "h": 132
+   },
+   "sourceSize": {
+    "w": 218,
+    "h": 132
+   },
+   "duration": 200
+  },
+  {
+   "filename": "xmas-tree-topple 5.png",
+   "frame": {
+    "x": 1090,
+    "y": 0,
+    "w": 218,
+    "h": 132
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 218,
+    "h": 132
+   },
+   "sourceSize": {
+    "w": 218,
+    "h": 132
+   },
+   "duration": 200
+  },
+  {
+   "filename": "xmas-tree-topple 6.png",
+   "frame": {
+    "x": 1308,
+    "y": 0,
+    "w": 218,
+    "h": 132
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 218,
+    "h": 132
+   },
+   "sourceSize": {
+    "w": 218,
+    "h": 132
+   },
+   "duration": 200
+  },
+  {
+   "filename": "xmas-tree-topple 7.png",
+   "frame": {
+    "x": 1526,
+    "y": 0,
+    "w": 218,
+    "h": 132
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 218,
+    "h": 132
+   },
+   "sourceSize": {
+    "w": 218,
+    "h": 132
+   },
+   "duration": 200
+  },
+  {
+   "filename": "xmas-tree-topple 8.png",
+   "frame": {
+    "x": 1744,
+    "y": 0,
+    "w": 218,
+    "h": 132
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 218,
+    "h": 132
+   },
+   "sourceSize": {
+    "w": 218,
+    "h": 132
+   },
+   "duration": 200
+  }
+ ],
+ "meta": {
+  "image": "xmas-tree-topple.png",
+  "size": {
+   "w": 1962,
+   "h": 132
+  },
+  "frameTags": [
+   {
+    "name": "topple",
+    "from": 0,
+    "to": 8,
+    "direction": "forward"
+   }
+  ]
+ }
+}

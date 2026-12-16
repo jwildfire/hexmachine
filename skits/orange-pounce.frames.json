@@ -1,0 +1,277 @@
+{
+ "frames": [
+  {
+   "filename": "orange-pounce 0.png",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 182,
+    "h": 126
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 182,
+    "h": 126
+   },
+   "sourceSize": {
+    "w": 182,
+    "h": 126
+   },
+   "duration": 125
+  },
+  {
+   "filename": "orange-pounce 1.png",
+   "frame": {
+    "x": 182,
+    "y": 0,
+    "w": 182,
+    "h": 126
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 182,
+    "h": 126
+   },
+   "sourceSize": {
+    "w": 182,
+    "h": 126
+   },
+   "duration": 125
+  },
+  {
+   "filename": "orange-pounce 2.png",
+   "frame": {
+    "x": 364,
+    "y": 0,
+    "w": 182,
+    "h": 126
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 182,
+    "h": 126
+   },
+   "sourceSize": {
+    "w": 182,
+    "h": 126
+   },
+   "duration": 125
+  },
+  {
+   "filename": "orange-pounce 3.png",
+   "frame": {
+    "x": 546,
+    "y": 0,
+    "w": 182,
+    "h": 126
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 182,
+    "h": 126
+   },
+   "sourceSize": {
+    "w": 182,
+    "h": 126
+   },
+   "duration": 125
+  },
+  {
+   "filename": "orange-pounce 4.png",
+   "frame": {
+    "x": 728,
+    "y": 0,
+    "w": 182,
+    "h": 126
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 182,
+    "h": 126
+   },
+   "sourceSize": {
+    "w": 182,
+    "h": 126
+   },
+   "duration": 125
+  },
+  {
+   "filename": "orange-pounce 5.png",
+   "frame": {
+    "x": 910,
+    "y": 0,
+    "w": 182,
+    "h": 126
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 182,
+    "h": 126
+   },
+   "sourceSize": {
+    "w": 182,
+    "h": 126
+   },
+   "duration": 125
+  },
+  {
+   "filename": "orange-pounce 6.png",
+   "frame": {
+    "x": 1092,
+    "y": 0,
+    "w": 182,
+    "h": 126
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 182,
+    "h": 126
+   },
+   "sourceSize": {
+    "w": 182,
+    "h": 126
+   },
+   "duration": 125
+  },
+  {
+   "filename": "orange-pounce 7.png",
+   "frame": {
+    "x": 1274,
+    "y": 0,
+    "w": 182,
+    "h": 126
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 182,
+    "h": 126
+   },
+   "sourceSize": {
+    "w": 182,
+    "h": 126
+   },
+   "duration": 125
+  },
+  {
+   "filename": "orange-pounce 8.png",
+   "frame": {
+    "x": 1456,
+    "y": 0,
+    "w": 182,
+    "h": 126
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 182,
+    "h": 126
+   },
+   "sourceSize": {
+    "w": 182,
+    "h": 126
+   },
+   "duration": 125
+  },
+  {
+   "filename": "orange-pounce 9.png",
+   "frame": {
+    "x": 1638,
+    "y": 0,
+    "w": 182,
+    "h": 126
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 182,
+    "h": 126
+   },
+   "sourceSize": {
+    "w": 182,
+    "h": 126
+   },
+   "duration": 125
+  },
+  {
+   "filename": "orange-pounce 10.png",
+   "frame": {
+    "x": 1820,
+    "y": 0,
+    "w": 182,
+    "h": 126
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 182,
+    "h": 126
+   },
+   "sourceSize": {
+    "w": 182,
+    "h": 126
+   },
+   "duration": 125
+  }
+ ],
+ "meta": {
+  "image": "orange-pounce.png",
+  "size": {
+   "w": 2002,
+   "h": 126
+  },
+  "frameTags": [
+   {
+    "name": "pounce",
+    "from": 0,
+    "to": 10,
+    "direction": "forward"
+   }
+  ],
+  "slices": [
+   {
+    "name": "feet",
+    "keys": [
+     {
+      "frame": 0,
+      "bounds": {
+       "x": 109,
+       "y": 125,
+       "w": 1,
+       "h": 1
+      }
+     }
+    ]
+   }
+  ]
+ }
+}

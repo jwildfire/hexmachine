@@ -1,0 +1,129 @@
+{
+ "frames": [
+  {
+   "filename": "menorah-sink 0.png",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 208,
+    "h": 92
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 208,
+    "h": 92
+   },
+   "sourceSize": {
+    "w": 208,
+    "h": 92
+   },
+   "duration": 100
+  },
+  {
+   "filename": "menorah-sink 1.png",
+   "frame": {
+    "x": 208,
+    "y": 0,
+    "w": 208,
+    "h": 92
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 208,
+    "h": 92
+   },
+   "sourceSize": {
+    "w": 208,
+    "h": 92
+   },
+   "duration": 100
+  },
+  {
+   "filename": "menorah-sink 2.png",
+   "frame": {
+    "x": 416,
+    "y": 0,
+    "w": 208,
+    "h": 92
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 208,
+    "h": 92
+   },
+   "sourceSize": {
+    "w": 208,
+    "h": 92
+   },
+   "duration": 100
+  },
+  {
+   "filename": "menorah-sink 3.png",
+   "frame": {
+    "x": 624,
+    "y": 0,
+    "w": 208,
+    "h": 92
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 208,
+    "h": 92
+   },
+   "sourceSize": {
+    "w": 208,
+    "h": 92
+   },
+   "duration": 100
+  },
+  {
+   "filename": "menorah-sink 4.png",
+   "frame": {
+    "x": 832,
+    "y": 0,
+    "w": 208,
+    "h": 92
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 208,
+    "h": 92
+   },
+   "sourceSize": {
+    "w": 208,
+    "h": 92
+   },
+   "duration": 100
+  }
+ ],
+ "meta": {
+  "image": "menorah-sink.png",
+  "size": {
+   "w": 1040,
+   "h": 92
+  },
+  "frameTags": [
+   {
+    "name": "sink",
+    "from": 0,
+    "to": 4,
+    "direction": "forward"
+   }
+  ]
+ }
+}

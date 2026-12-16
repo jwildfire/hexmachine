@@ -1,0 +1,189 @@
+{
+ "frames": [
+  {
+   "filename": "orange-dance-pirate 0.png",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 236,
+    "h": 244
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 236,
+    "h": 244
+   },
+   "sourceSize": {
+    "w": 236,
+    "h": 244
+   },
+   "duration": 250
+  },
+  {
+   "filename": "orange-dance-pirate 1.png",
+   "frame": {
+    "x": 236,
+    "y": 0,
+    "w": 236,
+    "h": 244
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 236,
+    "h": 244
+   },
+   "sourceSize": {
+    "w": 236,
+    "h": 244
+   },
+   "duration": 250
+  },
+  {
+   "filename": "orange-dance-pirate 2.png",
+   "frame": {
+    "x": 472,
+    "y": 0,
+    "w": 236,
+    "h": 244
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 236,
+    "h": 244
+   },
+   "sourceSize": {
+    "w": 236,
+    "h": 244
+   },
+   "duration": 250
+  },
+  {
+   "filename": "orange-dance-pirate 3.png",
+   "frame": {
+    "x": 708,
+    "y": 0,
+    "w": 236,
+    "h": 244
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 236,
+    "h": 244
+   },
+   "sourceSize": {
+    "w": 236,
+    "h": 244
+   },
+   "duration": 250
+  },
+  {
+   "filename": "orange-dance-pirate 4.png",
+   "frame": {
+    "x": 944,
+    "y": 0,
+    "w": 236,
+    "h": 244
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 236,
+    "h": 244
+   },
+   "sourceSize": {
+    "w": 236,
+    "h": 244
+   },
+   "duration": 250
+  },
+  {
+   "filename": "orange-dance-pirate 5.png",
+   "frame": {
+    "x": 1180,
+    "y": 0,
+    "w": 236,
+    "h": 244
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 236,
+    "h": 244
+   },
+   "sourceSize": {
+    "w": 236,
+    "h": 244
+   },
+   "duration": 250
+  },
+  {
+   "filename": "orange-dance-pirate 6.png",
+   "frame": {
+    "x": 1416,
+    "y": 0,
+    "w": 236,
+    "h": 244
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 236,
+    "h": 244
+   },
+   "sourceSize": {
+    "w": 236,
+    "h": 244
+   },
+   "duration": 250
+  }
+ ],
+ "meta": {
+  "image": "orange-dance-pirate.png",
+  "size": {
+   "w": 1652,
+   "h": 244
+  },
+  "frameTags": [
+   {
+    "name": "dance",
+    "from": 0,
+    "to": 6,
+    "direction": "forward"
+   }
+  ],
+  "slices": [
+   {
+    "name": "feet",
+    "keys": [
+     {
+      "frame": 0,
+      "bounds": {
+       "x": 102,
+       "y": 243,
+       "w": 1,
+       "h": 1
+      }
+     }
+    ]
+   }
+  ]
+ }
+}

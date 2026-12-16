@@ -1,0 +1,107 @@
+{
+ "frames": [
+  {
+   "filename": "saucer 0.png",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 158,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 158,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 158,
+    "h": 96
+   },
+   "duration": 167
+  },
+  {
+   "filename": "saucer 1.png",
+   "frame": {
+    "x": 158,
+    "y": 0,
+    "w": 158,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 158,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 158,
+    "h": 96
+   },
+   "duration": 167
+  },
+  {
+   "filename": "saucer 2.png",
+   "frame": {
+    "x": 316,
+    "y": 0,
+    "w": 158,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 158,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 158,
+    "h": 96
+   },
+   "duration": 167
+  },
+  {
+   "filename": "saucer 3.png",
+   "frame": {
+    "x": 474,
+    "y": 0,
+    "w": 158,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 158,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 158,
+    "h": 96
+   },
+   "duration": 167
+  }
+ ],
+ "meta": {
+  "image": "saucer.png",
+  "size": {
+   "w": 632,
+   "h": 96
+  },
+  "frameTags": [
+   {
+    "name": "hover",
+    "from": 0,
+    "to": 3,
+    "direction": "forward"
+   }
+  ]
+ }
+}

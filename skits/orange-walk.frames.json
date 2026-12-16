@@ -1,0 +1,211 @@
+{
+ "frames": [
+  {
+   "filename": "orange-walk 0.png",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 174,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 174,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 174,
+    "h": 96
+   },
+   "duration": 125
+  },
+  {
+   "filename": "orange-walk 1.png",
+   "frame": {
+    "x": 174,
+    "y": 0,
+    "w": 174,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 174,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 174,
+    "h": 96
+   },
+   "duration": 125
+  },
+  {
+   "filename": "orange-walk 2.png",
+   "frame": {
+    "x": 348,
+    "y": 0,
+    "w": 174,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 174,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 174,
+    "h": 96
+   },
+   "duration": 125
+  },
+  {
+   "filename": "orange-walk 3.png",
+   "frame": {
+    "x": 522,
+    "y": 0,
+    "w": 174,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 174,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 174,
+    "h": 96
+   },
+   "duration": 125
+  },
+  {
+   "filename": "orange-walk 4.png",
+   "frame": {
+    "x": 696,
+    "y": 0,
+    "w": 174,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 174,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 174,
+    "h": 96
+   },
+   "duration": 125
+  },
+  {
+   "filename": "orange-walk 5.png",
+   "frame": {
+    "x": 870,
+    "y": 0,
+    "w": 174,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 174,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 174,
+    "h": 96
+   },
+   "duration": 125
+  },
+  {
+   "filename": "orange-walk 6.png",
+   "frame": {
+    "x": 1044,
+    "y": 0,
+    "w": 174,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 174,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 174,
+    "h": 96
+   },
+   "duration": 125
+  },
+  {
+   "filename": "orange-walk 7.png",
+   "frame": {
+    "x": 1218,
+    "y": 0,
+    "w": 174,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 174,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 174,
+    "h": 96
+   },
+   "duration": 125
+  }
+ ],
+ "meta": {
+  "image": "orange-walk.png",
+  "size": {
+   "w": 1392,
+   "h": 96
+  },
+  "frameTags": [
+   {
+    "name": "walk",
+    "from": 0,
+    "to": 7,
+    "direction": "forward"
+   }
+  ],
+  "slices": [
+   {
+    "name": "feet",
+    "keys": [
+     {
+      "frame": 0,
+      "bounds": {
+       "x": 92,
+       "y": 95,
+       "w": 1,
+       "h": 1
+      }
+     }
+    ]
+   }
+  ]
+ }
+}

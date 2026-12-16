@@ -1,0 +1,409 @@
+{
+ "frames": [
+  {
+   "filename": "orange-sit 0.png",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 116,
+    "h": 127
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 116,
+    "h": 127
+   },
+   "sourceSize": {
+    "w": 116,
+    "h": 127
+   },
+   "duration": 200
+  },
+  {
+   "filename": "orange-sit 1.png",
+   "frame": {
+    "x": 116,
+    "y": 0,
+    "w": 116,
+    "h": 127
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 116,
+    "h": 127
+   },
+   "sourceSize": {
+    "w": 116,
+    "h": 127
+   },
+   "duration": 200
+  },
+  {
+   "filename": "orange-sit 2.png",
+   "frame": {
+    "x": 232,
+    "y": 0,
+    "w": 116,
+    "h": 127
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 116,
+    "h": 127
+   },
+   "sourceSize": {
+    "w": 116,
+    "h": 127
+   },
+   "duration": 200
+  },
+  {
+   "filename": "orange-sit 3.png",
+   "frame": {
+    "x": 348,
+    "y": 0,
+    "w": 116,
+    "h": 127
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 116,
+    "h": 127
+   },
+   "sourceSize": {
+    "w": 116,
+    "h": 127
+   },
+   "duration": 200
+  },
+  {
+   "filename": "orange-sit 4.png",
+   "frame": {
+    "x": 464,
+    "y": 0,
+    "w": 116,
+    "h": 127
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 116,
+    "h": 127
+   },
+   "sourceSize": {
+    "w": 116,
+    "h": 127
+   },
+   "duration": 200
+  },
+  {
+   "filename": "orange-sit 5.png",
+   "frame": {
+    "x": 580,
+    "y": 0,
+    "w": 116,
+    "h": 127
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 116,
+    "h": 127
+   },
+   "sourceSize": {
+    "w": 116,
+    "h": 127
+   },
+   "duration": 200
+  },
+  {
+   "filename": "orange-sit 6.png",
+   "frame": {
+    "x": 696,
+    "y": 0,
+    "w": 116,
+    "h": 127
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 116,
+    "h": 127
+   },
+   "sourceSize": {
+    "w": 116,
+    "h": 127
+   },
+   "duration": 200
+  },
+  {
+   "filename": "orange-sit 7.png",
+   "frame": {
+    "x": 812,
+    "y": 0,
+    "w": 116,
+    "h": 127
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 116,
+    "h": 127
+   },
+   "sourceSize": {
+    "w": 116,
+    "h": 127
+   },
+   "duration": 200
+  },
+  {
+   "filename": "orange-sit 8.png",
+   "frame": {
+    "x": 928,
+    "y": 0,
+    "w": 116,
+    "h": 127
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 116,
+    "h": 127
+   },
+   "sourceSize": {
+    "w": 116,
+    "h": 127
+   },
+   "duration": 200
+  },
+  {
+   "filename": "orange-sit 9.png",
+   "frame": {
+    "x": 1044,
+    "y": 0,
+    "w": 116,
+    "h": 127
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 116,
+    "h": 127
+   },
+   "sourceSize": {
+    "w": 116,
+    "h": 127
+   },
+   "duration": 200
+  },
+  {
+   "filename": "orange-sit 10.png",
+   "frame": {
+    "x": 1160,
+    "y": 0,
+    "w": 116,
+    "h": 127
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 116,
+    "h": 127
+   },
+   "sourceSize": {
+    "w": 116,
+    "h": 127
+   },
+   "duration": 200
+  },
+  {
+   "filename": "orange-sit 11.png",
+   "frame": {
+    "x": 1276,
+    "y": 0,
+    "w": 116,
+    "h": 127
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 116,
+    "h": 127
+   },
+   "sourceSize": {
+    "w": 116,
+    "h": 127
+   },
+   "duration": 200
+  },
+  {
+   "filename": "orange-sit 12.png",
+   "frame": {
+    "x": 1392,
+    "y": 0,
+    "w": 116,
+    "h": 127
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 116,
+    "h": 127
+   },
+   "sourceSize": {
+    "w": 116,
+    "h": 127
+   },
+   "duration": 200
+  },
+  {
+   "filename": "orange-sit 13.png",
+   "frame": {
+    "x": 1508,
+    "y": 0,
+    "w": 116,
+    "h": 127
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 116,
+    "h": 127
+   },
+   "sourceSize": {
+    "w": 116,
+    "h": 127
+   },
+   "duration": 200
+  },
+  {
+   "filename": "orange-sit 14.png",
+   "frame": {
+    "x": 1624,
+    "y": 0,
+    "w": 116,
+    "h": 127
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 116,
+    "h": 127
+   },
+   "sourceSize": {
+    "w": 116,
+    "h": 127
+   },
+   "duration": 200
+  },
+  {
+   "filename": "orange-sit 15.png",
+   "frame": {
+    "x": 1740,
+    "y": 0,
+    "w": 116,
+    "h": 127
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 116,
+    "h": 127
+   },
+   "sourceSize": {
+    "w": 116,
+    "h": 127
+   },
+   "duration": 200
+  },
+  {
+   "filename": "orange-sit 16.png",
+   "frame": {
+    "x": 1856,
+    "y": 0,
+    "w": 116,
+    "h": 127
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 116,
+    "h": 127
+   },
+   "sourceSize": {
+    "w": 116,
+    "h": 127
+   },
+   "duration": 200
+  }
+ ],
+ "meta": {
+  "image": "orange-sit.png",
+  "size": {
+   "w": 1972,
+   "h": 127
+  },
+  "frameTags": [
+   {
+    "name": "sit",
+    "from": 0,
+    "to": 16,
+    "direction": "forward"
+   }
+  ],
+  "slices": [
+   {
+    "name": "feet",
+    "keys": [
+     {
+      "frame": 0,
+      "bounds": {
+       "x": 50,
+       "y": 126,
+       "w": 1,
+       "h": 1
+      }
+     }
+    ]
+   }
+  ]
+ }
+}

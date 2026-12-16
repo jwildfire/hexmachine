@@ -1,0 +1,107 @@
+{
+ "frames": [
+  {
+   "filename": "fisher-idle 0.png",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 220,
+    "h": 104
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 220,
+    "h": 104
+   },
+   "sourceSize": {
+    "w": 220,
+    "h": 104
+   },
+   "duration": 333
+  },
+  {
+   "filename": "fisher-idle 1.png",
+   "frame": {
+    "x": 220,
+    "y": 0,
+    "w": 220,
+    "h": 104
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 220,
+    "h": 104
+   },
+   "sourceSize": {
+    "w": 220,
+    "h": 104
+   },
+   "duration": 333
+  },
+  {
+   "filename": "fisher-idle 2.png",
+   "frame": {
+    "x": 440,
+    "y": 0,
+    "w": 220,
+    "h": 104
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 220,
+    "h": 104
+   },
+   "sourceSize": {
+    "w": 220,
+    "h": 104
+   },
+   "duration": 333
+  },
+  {
+   "filename": "fisher-idle 3.png",
+   "frame": {
+    "x": 660,
+    "y": 0,
+    "w": 220,
+    "h": 104
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 220,
+    "h": 104
+   },
+   "sourceSize": {
+    "w": 220,
+    "h": 104
+   },
+   "duration": 333
+  }
+ ],
+ "meta": {
+  "image": "fisher-idle.png",
+  "size": {
+   "w": 880,
+   "h": 104
+  },
+  "frameTags": [
+   {
+    "name": "fish",
+    "from": 0,
+    "to": 3,
+    "direction": "forward"
+   }
+  ]
+ }
+}

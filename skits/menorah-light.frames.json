@@ -1,0 +1,151 @@
+{
+ "frames": [
+  {
+   "filename": "menorah-light 0.png",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 208,
+    "h": 92
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 208,
+    "h": 92
+   },
+   "sourceSize": {
+    "w": 208,
+    "h": 92
+   },
+   "duration": 500
+  },
+  {
+   "filename": "menorah-light 1.png",
+   "frame": {
+    "x": 208,
+    "y": 0,
+    "w": 208,
+    "h": 92
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 208,
+    "h": 92
+   },
+   "sourceSize": {
+    "w": 208,
+    "h": 92
+   },
+   "duration": 500
+  },
+  {
+   "filename": "menorah-light 2.png",
+   "frame": {
+    "x": 416,
+    "y": 0,
+    "w": 208,
+    "h": 92
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 208,
+    "h": 92
+   },
+   "sourceSize": {
+    "w": 208,
+    "h": 92
+   },
+   "duration": 500
+  },
+  {
+   "filename": "menorah-light 3.png",
+   "frame": {
+    "x": 624,
+    "y": 0,
+    "w": 208,
+    "h": 92
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 208,
+    "h": 92
+   },
+   "sourceSize": {
+    "w": 208,
+    "h": 92
+   },
+   "duration": 500
+  },
+  {
+   "filename": "menorah-light 4.png",
+   "frame": {
+    "x": 832,
+    "y": 0,
+    "w": 208,
+    "h": 92
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 208,
+    "h": 92
+   },
+   "sourceSize": {
+    "w": 208,
+    "h": 92
+   },
+   "duration": 500
+  },
+  {
+   "filename": "menorah-light 5.png",
+   "frame": {
+    "x": 1040,
+    "y": 0,
+    "w": 208,
+    "h": 92
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 208,
+    "h": 92
+   },
+   "sourceSize": {
+    "w": 208,
+    "h": 92
+   },
+   "duration": 500
+  }
+ ],
+ "meta": {
+  "image": "menorah-light.png",
+  "size": {
+   "w": 1248,
+   "h": 92
+  },
+  "frameTags": [
+   {
+    "name": "light",
+    "from": 0,
+    "to": 5,
+    "direction": "forward"
+   }
+  ]
+ }
+}

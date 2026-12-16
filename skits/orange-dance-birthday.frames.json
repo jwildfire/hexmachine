@@ -1,0 +1,189 @@
+{
+ "frames": [
+  {
+   "filename": "orange-dance-birthday 0.png",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 226,
+    "h": 259
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 226,
+    "h": 259
+   },
+   "sourceSize": {
+    "w": 226,
+    "h": 259
+   },
+   "duration": 250
+  },
+  {
+   "filename": "orange-dance-birthday 1.png",
+   "frame": {
+    "x": 226,
+    "y": 0,
+    "w": 226,
+    "h": 259
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 226,
+    "h": 259
+   },
+   "sourceSize": {
+    "w": 226,
+    "h": 259
+   },
+   "duration": 250
+  },
+  {
+   "filename": "orange-dance-birthday 2.png",
+   "frame": {
+    "x": 452,
+    "y": 0,
+    "w": 226,
+    "h": 259
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 226,
+    "h": 259
+   },
+   "sourceSize": {
+    "w": 226,
+    "h": 259
+   },
+   "duration": 250
+  },
+  {
+   "filename": "orange-dance-birthday 3.png",
+   "frame": {
+    "x": 678,
+    "y": 0,
+    "w": 226,
+    "h": 259
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 226,
+    "h": 259
+   },
+   "sourceSize": {
+    "w": 226,
+    "h": 259
+   },
+   "duration": 250
+  },
+  {
+   "filename": "orange-dance-birthday 4.png",
+   "frame": {
+    "x": 904,
+    "y": 0,
+    "w": 226,
+    "h": 259
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 226,
+    "h": 259
+   },
+   "sourceSize": {
+    "w": 226,
+    "h": 259
+   },
+   "duration": 250
+  },
+  {
+   "filename": "orange-dance-birthday 5.png",
+   "frame": {
+    "x": 1130,
+    "y": 0,
+    "w": 226,
+    "h": 259
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 226,
+    "h": 259
+   },
+   "sourceSize": {
+    "w": 226,
+    "h": 259
+   },
+   "duration": 250
+  },
+  {
+   "filename": "orange-dance-birthday 6.png",
+   "frame": {
+    "x": 1356,
+    "y": 0,
+    "w": 226,
+    "h": 259
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 226,
+    "h": 259
+   },
+   "sourceSize": {
+    "w": 226,
+    "h": 259
+   },
+   "duration": 250
+  }
+ ],
+ "meta": {
+  "image": "orange-dance-birthday.png",
+  "size": {
+   "w": 1582,
+   "h": 259
+  },
+  "frameTags": [
+   {
+    "name": "dance",
+    "from": 0,
+    "to": 6,
+    "direction": "forward"
+   }
+  ],
+  "slices": [
+   {
+    "name": "feet",
+    "keys": [
+     {
+      "frame": 0,
+      "bounds": {
+       "x": 124,
+       "y": 258,
+       "w": 1,
+       "h": 1
+      }
+     }
+    ]
+   }
+  ]
+ }
+}

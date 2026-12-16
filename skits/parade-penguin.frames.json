@@ -1,0 +1,123 @@
+{
+ "frames": [
+  {
+   "filename": "parade-penguin 0.png",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 54,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 54,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 54,
+    "h": 96
+   },
+   "duration": 167
+  },
+  {
+   "filename": "parade-penguin 1.png",
+   "frame": {
+    "x": 54,
+    "y": 0,
+    "w": 54,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 54,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 54,
+    "h": 96
+   },
+   "duration": 167
+  },
+  {
+   "filename": "parade-penguin 2.png",
+   "frame": {
+    "x": 108,
+    "y": 0,
+    "w": 54,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 54,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 54,
+    "h": 96
+   },
+   "duration": 167
+  },
+  {
+   "filename": "parade-penguin 3.png",
+   "frame": {
+    "x": 162,
+    "y": 0,
+    "w": 54,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 54,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 54,
+    "h": 96
+   },
+   "duration": 167
+  }
+ ],
+ "meta": {
+  "image": "parade-penguin.png",
+  "size": {
+   "w": 216,
+   "h": 96
+  },
+  "frameTags": [
+   {
+    "name": "walk",
+    "from": 0,
+    "to": 3,
+    "direction": "forward"
+   }
+  ],
+  "slices": [
+   {
+    "name": "feet",
+    "keys": [
+     {
+      "frame": 0,
+      "bounds": {
+       "x": 33,
+       "y": 95,
+       "w": 1,
+       "h": 1
+      }
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,277 @@
+{
+ "frames": [
+  {
+   "filename": "orange-stand 0.png",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 182,
+    "h": 114
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 182,
+    "h": 114
+   },
+   "sourceSize": {
+    "w": 182,
+    "h": 114
+   },
+   "duration": 200
+  },
+  {
+   "filename": "orange-stand 1.png",
+   "frame": {
+    "x": 182,
+    "y": 0,
+    "w": 182,
+    "h": 114
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 182,
+    "h": 114
+   },
+   "sourceSize": {
+    "w": 182,
+    "h": 114
+   },
+   "duration": 200
+  },
+  {
+   "filename": "orange-stand 2.png",
+   "frame": {
+    "x": 364,
+    "y": 0,
+    "w": 182,
+    "h": 114
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 182,
+    "h": 114
+   },
+   "sourceSize": {
+    "w": 182,
+    "h": 114
+   },
+   "duration": 200
+  },
+  {
+   "filename": "orange-stand 3.png",
+   "frame": {
+    "x": 546,
+    "y": 0,
+    "w": 182,
+    "h": 114
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 182,
+    "h": 114
+   },
+   "sourceSize": {
+    "w": 182,
+    "h": 114
+   },
+   "duration": 200
+  },
+  {
+   "filename": "orange-stand 4.png",
+   "frame": {
+    "x": 728,
+    "y": 0,
+    "w": 182,
+    "h": 114
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 182,
+    "h": 114
+   },
+   "sourceSize": {
+    "w": 182,
+    "h": 114
+   },
+   "duration": 200
+  },
+  {
+   "filename": "orange-stand 5.png",
+   "frame": {
+    "x": 910,
+    "y": 0,
+    "w": 182,
+    "h": 114
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 182,
+    "h": 114
+   },
+   "sourceSize": {
+    "w": 182,
+    "h": 114
+   },
+   "duration": 200
+  },
+  {
+   "filename": "orange-stand 6.png",
+   "frame": {
+    "x": 1092,
+    "y": 0,
+    "w": 182,
+    "h": 114
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 182,
+    "h": 114
+   },
+   "sourceSize": {
+    "w": 182,
+    "h": 114
+   },
+   "duration": 200
+  },
+  {
+   "filename": "orange-stand 7.png",
+   "frame": {
+    "x": 1274,
+    "y": 0,
+    "w": 182,
+    "h": 114
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 182,
+    "h": 114
+   },
+   "sourceSize": {
+    "w": 182,
+    "h": 114
+   },
+   "duration": 200
+  },
+  {
+   "filename": "orange-stand 8.png",
+   "frame": {
+    "x": 1456,
+    "y": 0,
+    "w": 182,
+    "h": 114
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 182,
+    "h": 114
+   },
+   "sourceSize": {
+    "w": 182,
+    "h": 114
+   },
+   "duration": 200
+  },
+  {
+   "filename": "orange-stand 9.png",
+   "frame": {
+    "x": 1638,
+    "y": 0,
+    "w": 182,
+    "h": 114
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 182,
+    "h": 114
+   },
+   "sourceSize": {
+    "w": 182,
+    "h": 114
+   },
+   "duration": 200
+  },
+  {
+   "filename": "orange-stand 10.png",
+   "frame": {
+    "x": 1820,
+    "y": 0,
+    "w": 182,
+    "h": 114
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 182,
+    "h": 114
+   },
+   "sourceSize": {
+    "w": 182,
+    "h": 114
+   },
+   "duration": 200
+  }
+ ],
+ "meta": {
+  "image": "orange-stand.png",
+  "size": {
+   "w": 2002,
+   "h": 114
+  },
+  "frameTags": [
+   {
+    "name": "stand",
+    "from": 0,
+    "to": 10,
+    "direction": "forward"
+   }
+  ],
+  "slices": [
+   {
+    "name": "feet",
+    "keys": [
+     {
+      "frame": 0,
+      "bounds": {
+       "x": 103,
+       "y": 113,
+       "w": 1,
+       "h": 1
+      }
+     }
+    ]
+   }
+  ]
+ }
+}

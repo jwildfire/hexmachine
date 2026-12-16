@@ -1,0 +1,364 @@
+{
+ "format": "hexmachine-frames",
+ "version": 1,
+ "name": "orange",
+ "title": "Orange the cat",
+ "home": "https://jwildfire.github.io/hexmachine/",
+ "updated": "2026-12-15",
+ "credit": "Orange the cat, from the Hex Machine",
+ "license": "MIT",
+ "catalog": {
+  "file": "catalog-v1.json",
+  "sha256": "e5465ea1b19ee1012d38c196bf3b0e581650bfa39a65dd5b6964362a79aaaf1e"
+ },
+ "frames": [
+  {
+   "sheet": "fish-jump",
+   "file": "skits/fish-jump.frames.json",
+   "bytes": 1439,
+   "sha256": "68aa5e77d52f1c31650eb336ed6060716fd8bd87ffb128077e65cd4191e63ece"
+  },
+  {
+   "sheet": "fish-leap",
+   "file": "skits/fish-leap.frames.json",
+   "bytes": 4573,
+   "sha256": "a08f6774e0e406742e8f3f9104c077d995d67a63b3c4af2ab753c91f747fc41d"
+  },
+  {
+   "sheet": "fisher-cast",
+   "file": "skits/fisher-cast.frames.json",
+   "bytes": 1462,
+   "sha256": "e3d4662d14e4c3e621f18096055afab9e9a7640a3c2328d7dfd666de86d28536"
+  },
+  {
+   "sheet": "fisher-idle",
+   "file": "skits/fisher-idle.frames.json",
+   "bytes": 1462,
+   "sha256": "e492f54148983b075f8f40a57407ddfbdd1438e87b3cdc8eae97dd48b4db5acb"
+  },
+  {
+   "sheet": "frog-stand",
+   "file": "skits/frog-stand.frames.json",
+   "bytes": 2844,
+   "sha256": "01595d6015caf42692fa8d5ec4e4f28e75decbeb559eeaabccc734901176c39a"
+  },
+  {
+   "sheet": "frog-wave",
+   "file": "skits/frog-wave.frames.json",
+   "bytes": 3751,
+   "sha256": "c382500258cda4a95d898761e1c5a4c7dd332cc0fef95974fafd8f437d152f01"
+  },
+  {
+   "sheet": "menorah-glow",
+   "file": "skits/menorah-glow.frames.json",
+   "bytes": 832,
+   "sha256": "5be2c163b58e1dd8d413b2f80abd6891c26ee581e67bfd2a9ac5c0d66e927d6a"
+  },
+  {
+   "sheet": "menorah-light",
+   "file": "skits/menorah-light.frames.json",
+   "bytes": 2086,
+   "sha256": "d0d2597f84eb57121a8be98e6046792f8031c32acedd369de27d2c5e1607ec52"
+  },
+  {
+   "sheet": "menorah-rise",
+   "file": "skits/menorah-rise.frames.json",
+   "bytes": 2072,
+   "sha256": "0a6c7c1c2adcd5019d2d4136308c6f0548b3b94d7108e3a6a08a85aad7516473"
+  },
+  {
+   "sheet": "menorah-sink",
+   "file": "skits/menorah-sink.frames.json",
+   "bytes": 1766,
+   "sha256": "9432302f253ecb129424ff1b03798642fdf22a91599b8e72f5fd42aeb04ed61b"
+  },
+  {
+   "sheet": "menorah-thanks-glow",
+   "file": "skits/menorah-thanks-glow.frames.json",
+   "bytes": 860,
+   "sha256": "6b80bae3fe839894643d3d68366396d4c979f2f1ffdd73a82a251d330f135a48"
+  },
+  {
+   "sheet": "menorah-thanks-light",
+   "file": "skits/menorah-thanks-light.frames.json",
+   "bytes": 1831,
+   "sha256": "8b6e150c153a88599704e9d1b1018b804a4aa2040dc21aa46f8d5ff9db7f20be"
+  },
+  {
+   "sheet": "menorah-thanks-rise",
+   "file": "skits/menorah-thanks-rise.frames.json",
+   "bytes": 2140,
+   "sha256": "ee34a319d4299b7aa652874b46a94ba24fa757c1b0e016a4eb98cb0e76133876"
+  },
+  {
+   "sheet": "menorah-thanks-sink",
+   "file": "skits/menorah-thanks-sink.frames.json",
+   "bytes": 1824,
+   "sha256": "698558697a4900681c6d89b450006a4bea9bba9399517eea2dd6141ab22b808a"
+  },
+  {
+   "sheet": "orange-dance-astronaut",
+   "file": "skits/orange-dance-astronaut.frames.json",
+   "bytes": 2683,
+   "sha256": "bb1ad66d51717c68fa6f234b6aa8cb0db7aa1b0f1aff3bd031a9ad03896a26b3"
+  },
+  {
+   "sheet": "orange-dance-birthday",
+   "file": "skits/orange-dance-birthday.frames.json",
+   "bytes": 2675,
+   "sha256": "12c4530dc28c6a8117282fd4ddcea0fc436ce7d3ed0b67bfabcc6accd93f4b22"
+  },
+  {
+   "sheet": "orange-dance-chef",
+   "file": "skits/orange-dance-chef.frames.json",
+   "bytes": 2643,
+   "sha256": "c6a09c5ebfb38be7bad6e91b0f5143b7f2294e3dd4503dac30ddfddb8f58b6f8"
+  },
+  {
+   "sheet": "orange-dance-detective",
+   "file": "skits/orange-dance-detective.frames.json",
+   "bytes": 2682,
+   "sha256": "a80cf7e050cb7be6739a96da801958be7723f3f977835c2b0750433f269d35ad"
+  },
+  {
+   "sheet": "orange-dance-discgolfer",
+   "file": "skits/orange-dance-discgolfer.frames.json",
+   "bytes": 2691,
+   "sha256": "e7203125a1379dbd5150ccbe5d46f9b72e93722daef5f31c79154d9d3976accb"
+  },
+  {
+   "sheet": "orange-dance-doctor",
+   "file": "skits/orange-dance-doctor.frames.json",
+   "bytes": 2658,
+   "sha256": "6cc0c38eb5ee259e254a90d186e23e1cc68ba0edd453ec326a936d2242d4b96a"
+  },
+  {
+   "sheet": "orange-dance-elf",
+   "file": "skits/orange-dance-elf.frames.json",
+   "bytes": 2634,
+   "sha256": "313271321c54a1d5885093052395f10dc84ea1f5a6d7b6c4466abbf15910adda"
+  },
+  {
+   "sheet": "orange-dance-hacker",
+   "file": "skits/orange-dance-hacker.frames.json",
+   "bytes": 2659,
+   "sha256": "eb989eda8f9c101aa5b397bd417db8522abcb5abe81608e38f3d26c6c80b4cc0"
+  },
+  {
+   "sheet": "orange-dance-hero",
+   "file": "skits/orange-dance-hero.frames.json",
+   "bytes": 2643,
+   "sha256": "726203f10fff9a2b4b2a8e0f46d4d17f94361cef61fb6743d478dce47081a48b"
+  },
+  {
+   "sheet": "orange-dance-king",
+   "file": "skits/orange-dance-king.frames.json",
+   "bytes": 2643,
+   "sha256": "7e01210ededab4dfb4c822f083992e53d33456dad293cd2887502206b9a148a5"
+  },
+  {
+   "sheet": "orange-dance-newyear",
+   "file": "skits/orange-dance-newyear.frames.json",
+   "bytes": 2667,
+   "sha256": "89a1ec1e5ec787b8c763a687a5eec2093b50a427ac8c72600e8b586d56e89d75"
+  },
+  {
+   "sheet": "orange-dance-pirate",
+   "file": "skits/orange-dance-pirate.frames.json",
+   "bytes": 2659,
+   "sha256": "179a22947b94351ef214413a64b2bb02f0aa01df53927eb073494b3cbb1117e6"
+  },
+  {
+   "sheet": "orange-dance-plain",
+   "file": "skits/orange-dance-plain.frames.json",
+   "bytes": 2651,
+   "sha256": "0713afae995fdb650b79cef68ec04b56cbc29f1d2473f93ed8ab8108c7126406"
+  },
+  {
+   "sheet": "orange-dance-pointguard",
+   "file": "skits/orange-dance-pointguard.frames.json",
+   "bytes": 2691,
+   "sha256": "2761623ed7eeb119d36e1dd4db4d7732d7f5678ba9533312298f8e6dec2b8855"
+  },
+  {
+   "sheet": "orange-dance-reindeer",
+   "file": "skits/orange-dance-reindeer.frames.json",
+   "bytes": 2675,
+   "sha256": "155908fc99d14ccbb8db7eba27b1f397defc296d40696dae698a43d63a12c782"
+  },
+  {
+   "sheet": "orange-dance-santa",
+   "file": "skits/orange-dance-santa.frames.json",
+   "bytes": 2651,
+   "sha256": "0161673f3804f8e7188b892fad8644523c7056c79c8a8de2c4083a40a24b6568"
+  },
+  {
+   "sheet": "orange-dance-winter",
+   "file": "skits/orange-dance-winter.frames.json",
+   "bytes": 2659,
+   "sha256": "fe8458c788a2c83cfa1ce2f5315db3964275124ded1de5ceb361e736d46c6039"
+  },
+  {
+   "sheet": "orange-dance-wizard",
+   "file": "skits/orange-dance-wizard.frames.json",
+   "bytes": 2659,
+   "sha256": "3e3e4453266629167781a7050cf3878aabde41a9b9740421c50dbd3fa3f94b74"
+  },
+  {
+   "sheet": "orange-lift",
+   "file": "skits/orange-lift.frames.json",
+   "bytes": 4479,
+   "sha256": "ed2be258d138452a97b221ec54c7fb7b67ee1cb8d863729c7dfc8f48ac9dfe27"
+  },
+  {
+   "sheet": "orange-look-up",
+   "file": "skits/orange-look-up.frames.json",
+   "bytes": 2618,
+   "sha256": "b363f4868065d078f88ee7928a61a498eea0bd20519ebcb30fe28598fe85b0ad"
+  },
+  {
+   "sheet": "orange-march",
+   "file": "skits/orange-march.frames.json",
+   "bytes": 2862,
+   "sha256": "54addd81c51f06490ac519c81c1fbc8aa7d69bef88242d8ef72418e42110036c"
+  },
+  {
+   "sheet": "orange-pounce",
+   "file": "skits/orange-pounce.frames.json",
+   "bytes": 3877,
+   "sha256": "173a6506b63a80a410d049a85cc788da1e6f0e55a85fb3a35f584be4d0b0e458"
+  },
+  {
+   "sheet": "orange-run",
+   "file": "skits/orange-run.frames.json",
+   "bytes": 2863,
+   "sha256": "b15d9583fdb6398ca2ea3d2b9d07a2f323e05bec549c6af860dd73e3ad927c25"
+  },
+  {
+   "sheet": "orange-sit",
+   "file": "skits/orange-sit.frames.json",
+   "bytes": 5718,
+   "sha256": "fe40952cc1d5b2d9d48ee27f52cce865e6e223fc420f2732e55ee7cbb70ba2f3"
+  },
+  {
+   "sheet": "orange-sleep",
+   "file": "skits/orange-sleep.frames.json",
+   "bytes": 2888,
+   "sha256": "c6879f2644a285ea87166978905a5769562aff14100fb5bb474129dade57cda1"
+  },
+  {
+   "sheet": "orange-stand",
+   "file": "skits/orange-stand.frames.json",
+   "bytes": 3864,
+   "sha256": "37e0b403ab2a1f6d2248c31b962b407cf61cf2ac6c34a02e1c1bc43e2fa9711c"
+  },
+  {
+   "sheet": "orange-type",
+   "file": "skits/orange-type.frames.json",
+   "bytes": 2905,
+   "sha256": "34c45f142f2e9ca0694f85ec87b31e336ed2632d3eeaf6492d2f77398e2a96d0"
+  },
+  {
+   "sheet": "orange-walk",
+   "file": "skits/orange-walk.frames.json",
+   "bytes": 2880,
+   "sha256": "ed91c77b2c8baad843e314eae3b49eb7254f6ad759130699bc4c154d3891c37e"
+  },
+  {
+   "sheet": "orange-wave",
+   "file": "skits/orange-wave.frames.json",
+   "bytes": 3848,
+   "sha256": "fa0341f2dd8fc8cb8d8d51892fb2b741d5001b16f56530e01f5823b66f79cae4"
+  },
+  {
+   "sheet": "parade-frog",
+   "file": "skits/parade-frog.frames.json",
+   "bytes": 2238,
+   "sha256": "06f847d4d87324bdfd4d7a7fa64eac46bbdb0cf634edf04b8567b47c1d48a847"
+  },
+  {
+   "sheet": "parade-mushroom",
+   "file": "skits/parade-mushroom.frames.json",
+   "bytes": 1643,
+   "sha256": "0dcf837510804f2f02863c0309e48c8344bdc65124697772203e571b3e7ec591"
+  },
+  {
+   "sheet": "parade-penguin",
+   "file": "skits/parade-penguin.frames.json",
+   "bytes": 1639,
+   "sha256": "cb37f3c5fd87fc29bef08197b4f0e32c065f2d5e09ac754e89ec60abee0ba3c8"
+  },
+  {
+   "sheet": "parade-robot",
+   "file": "skits/parade-robot.frames.json",
+   "bytes": 1629,
+   "sha256": "70590bf5cb0690d52b6d7ca550fb6bf11477d5636f0c7058a012061e04b81c7f"
+  },
+  {
+   "sheet": "parade-snail",
+   "file": "skits/parade-snail.frames.json",
+   "bytes": 1629,
+   "sha256": "069e1742d037100d3a9fa66a0721a80bc877cc64986b75ebc40b0d64639e75f6"
+  },
+  {
+   "sheet": "saucer",
+   "file": "skits/saucer.frames.json",
+   "bytes": 1425,
+   "sha256": "ea4d112a541c823528f810b748b818d1fea54c44182fd3f20ffd3825be46a2a1"
+  },
+  {
+   "sheet": "saucer-beam",
+   "file": "skits/saucer-beam.frames.json",
+   "bytes": 1462,
+   "sha256": "b8ed3071592bc08ad05608dbdd3bdd534617f4700fce77e7301f71b3df76663c"
+  },
+  {
+   "sheet": "saucer-beam-only",
+   "file": "skits/saucer-beam-only.frames.json",
+   "bytes": 4953,
+   "sha256": "5567cfbe0ed14b4b9d8cb2cc28135822460021427a901f12e7df3b6249b07cad"
+  },
+  {
+   "sheet": "xmas-fireside",
+   "file": "skits/xmas-fireside.frames.json",
+   "bytes": 2737,
+   "sha256": "525846382a358d299297fe4bc44eb4239dec838a2f090a702d6099722cf17aca"
+  },
+  {
+   "sheet": "xmas-fireside-rise",
+   "file": "skits/xmas-fireside-rise.frames.json",
+   "bytes": 2134,
+   "sha256": "d31150bcabfcd0a82cc37d41935d52e81530c4c7a612d1226bb2b7cc7734d5b7"
+  },
+  {
+   "sheet": "xmas-fireside-sink",
+   "file": "skits/xmas-fireside-sink.frames.json",
+   "bytes": 1819,
+   "sha256": "2f1ccb73b1942645c9b1778e1cea05f926c338b2d02c653bc216daf052d56ea0"
+  },
+  {
+   "sheet": "xmas-tree-rise",
+   "file": "skits/xmas-tree-rise.frames.json",
+   "bytes": 2105,
+   "sha256": "200da2573c4b9d88834d14b5ffae56e0fe765a26bf84e9ed872b50fb76580e48"
+  },
+  {
+   "sheet": "xmas-tree-sink",
+   "file": "skits/xmas-tree-sink.frames.json",
+   "bytes": 2745,
+   "sha256": "10fc94c612f2efe49e26a7e9e81ec15dba7899d97be8f02c97a0212406f655f8"
+  },
+  {
+   "sheet": "xmas-tree-topple",
+   "file": "skits/xmas-tree-topple.frames.json",
+   "bytes": 3084,
+   "sha256": "f69be1e5a0c4aaf59a3a2db0a858aa2f261320a1c68fb13b84763eec973dc2d4"
+  },
+  {
+   "sheet": "yarn-roll",
+   "file": "skits/yarn-roll.frames.json",
+   "bytes": 2638,
+   "sha256": "648cae72f012796af6c92c9a62748a98ec618d9a885adfdab6984162312d4e29"
+  }
+ ]
+}

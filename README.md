@@ -1,83 +1,178 @@
-# Orange Hex Machine
+# Hex Machine
 
-A one-page toy that mixes stickers and figures of Orange, a ginger cat.
+A gallery and an asset library of pixel-art Orange, a ginger cat. It holds characters, hexes (stickers), banners (headers and footers) and scenes, plus picture backgrounds. Everything is a plain file, so any page or game can read it.
 
-**Try it: https://jwildfire.github.io/ohm/**
+Site: https://jwildfire.github.io/hexmachine/
 
-Everything is drawn in your browser from one cutout picture. There is no server, no
-build step, no library and no network call.
+## The kinds of picture
 
-## What it does
-
-- **Surprise me** mixes a new sticker: a background, something on his head, something on
-  his eyes, a prop, something round his neck, a border and a pose. Click the picture for
-  another.
-- **Three styles.** *Sticker* uses the cutout photo. *Pixel art* draws Orange from scratch on
-  a small grid, in six poses. *Cartoon* draws a whole-body Orange from shapes, in eight poses.
-  The pixel and cartoon ones can dance.
-- **Characters** (pixel and cartoon): astronaut, chef, point guard, wizard, hacker, pirate,
-  detective, caped hero, doctor, king and disc golfer.
-- **Faces** (pixel and cartoon): normal, happy, wink, sleepy, surprised, grumpy, tongue out.
-- **The frame is optional**: hex, circle, rounded square, or no frame at all. "No frame"
-  saves the figure alone on a clear background, ready for a slide.
-- **Every sticker gets a name**, such as "Orange the Fearless Fisherman".
-- **Words on the sticker**: up to 14 characters of your own.
-- **Save PNG** saves the 600 × 680 sticker. If the button does nothing, right-click (or
-  press and hold) the picture and save it.
-- **Keep** remembers a recipe on this device, using the browser's own storage.
-- **Orange of the day**: add `#daily` to the address. The date on your device picks the
-  sticker, so it is the same all day and changes at midnight. A star keeps it.
-
-## Run it yourself
-
-Download the files and open `index.html`. That is all.
-
-| File | What it is |
+| Kind | What it is |
 |---|---|
-| `index.html` | The page and its styles. |
-| `hex.js` | All the drawing and the controls. |
-| `cat.js` | The cutout picture as text inside a script, so the page can read its own canvas even where files cannot be fetched. |
-| `orange-cutout.png` | The same picture as a file. |
+| Character | A figure that can act: Orange, a frog, a robot and others. Poses, walk cycles and scene pieces. |
+| Hex | A sticker: a picture in a hexagon frame. |
+| Banner | A header or a footer: a wide strip of art for the top or bottom of a page. |
+| Scene | A small animated picture, as a GIF or a sprite sheet. |
 
-## Use your own cat
+Backgrounds are separate: picture backgrounds (tiles and covers, light and dark) and background recipes.
 
-Replace `orange-cutout.png` with a cutout of your own (a transparent PNG about 355 × 360
-works without changes), then rebuild `cat.js`:
+## What a character is
 
-```bash
-{ printf 'window.ORANGE_CUTOUT="data:image/png;base64,'; base64 -i orange-cutout.png | tr -d '\n'; printf '";\n'; } > cat.js
-```
+- A character owns clips. A prop (a ball of yarn, a fish, a menorah) has clips the same way, but it is not someone who acts.
+- A clip is one state, one look and one scale. It points at one picture.
+- State: what the character is doing, such as `sit`, `walk`, `wave` or `sleep`. Every state name comes from one shared list at the top of `characters-v1.json`.
+- Look: how the character is dressed or drawn. `plain` is the look every state has. Others include `chef`, `wizard` and `thanks`. For the `face` state, the look is the face.
+- Scale: `small` is a sprite sheet drawn about 96 pixels tall. `large` is a still picture, 300 by 330 pixels.
+- `play`: `still` (one picture), `loop` (a cycle that repeats) or `once` (plays through, then stops).
+- `faces`: `right` or `left`, the way the drawing looks. Absent means it faces the viewer or has no direction.
+- `travels`: true when a cycle is drawn in place and is meant to be moved across the page while it plays, as a walk is.
+- `stride`: how many pixels one cycle carries the character. Only on clips that travel, and only once measured.
+- `feet`: a point `[x, y]` inside the picture's cell where the feet touch the ground. Use it to line clips up so a character does not jump when you switch clips.
+- `then`: only on a clip that plays once. The state to move to when it ends.
+- When you ask for a state and look that does not exist, use the same state in look `plain`.
 
-Hats and glasses are placed for Orange's face, which tilts about 26 degrees. For a
-different picture, adjust `HEAD` near the top of the "things drawn on Orange" section of
-`hex.js`.
+## The data files
 
-## Put it inside another page
+| File | What it is for |
+|---|---|
+| `catalog-v1.json` | Every picture: file, width, height, bytes, sha256, tags. Also the sprite sheets (cell size, frames, fps) and the skits (short scripted scenes). |
+| `characters-v1.json` | The characters, props and clips, and which character appears in which hex, banner or skit. It names the catalog it was built with and that catalog's sha256. |
+| `backgrounds-v1.json` | Picture backgrounds and background recipes. A recipe is only numbers, fixed words and colors (an engine word, light and dark colors, speed and density on a relative 0 to 10 scale where 5 is the engine's normal, an optional direction for falling shapes, an optional small pattern). The drawing programs live in the reader, not in the file. Added in v0.4.0. |
+| `frames-v1.json` | An index of the frame files, with the bytes and sha256 of each. |
+| `skits/<sheet>.frames.json` | Frame data for one sprite sheet, in the layout Aseprite exports: rectangles, durations, tags, and a `feet` slice when the clip has feet. |
 
-The machine works in a frame, including a sandboxed one that only allows scripts. In a
-frame it cannot always store things, so it tells the page that frames it instead.
+Every file starts with the same head: `format`, `version`, `name`, `title`, `home`, `updated`, `credit`, `license`.
 
-Messages it sends to its parent with `postMessage`:
+About changes:
+- The `-v1` in a file name is the shape of the file, not the release.
+- The validators for the v1 files refuse fields they do not know, so a reader can rely on the shape.
+- A change that would break a reader ships as a new `-v2` file beside the `-v1` file, which keeps its shape. There is no `-v2` file today.
+- A release may add entries, and may add words to the lists a file carries in itself (the `states` list, the `engines` list). Read those lists from the file; do not copy them into your code.
 
-| `type` | When | Fields |
-|---|---|---|
-| `orange-hex-ready` | The picture has loaded and the page is drawn. | none |
-| `orange-hex-star` | The star is pressed in the daily view. | `starred`, `day` (`YYYY-MM-DD`), `name`, `recipe` (a small object that redraws it), `png` (a `data:image/png` address when starred, otherwise null) |
+## Folders
 
-Messages the parent may send in:
+| Folder | What is in it |
+|---|---|
+| `sprites/` | Large still pictures of characters and poses. |
+| `stickers/` | Hexes. |
+| `gifs/` | Animated scenes as GIFs. |
+| `headers/` | Header and footer banners. |
+| `skits/` | Sprite sheets (PNG), and the frame data next to them. |
+| `backgrounds/` | Background pictures (added in v0.4.0). |
+| `contract/` | Schemas, sample files and the validators. |
+| `aseprite/` | A script that builds Aseprite files from the catalog. |
+| `vendor/` | Fixed copies of two things the gallery pages use: the rainbow hex theme and weirdmode. Each has its license or a note beside it. |
+
+Path rule: every file named in a data file is one folder from the fixed list `sprites`, `stickers`, `gifs`, `headers`, `skits` (and `backgrounds` for background pictures), then a slash, then a bare lower-case file name. No second folder, no `..`, no backslash. Sprite sheets are always in `skits/`.
+
+## Use it from a web page
+
+1. Fetch `catalog-v1.json` and `characters-v1.json`.
+2. Optional: check a picture against its `sha256` (`crypto.subtle.digest`).
+3. To play a clip, look up the sheet in the catalog and draw one cell at a time: `cellWidth`, `cellHeight`, `frames`, `fps`. A still uses the asset's `width` and `height`.
+4. Anchor the drawing at the clip's `feet` point if it has one.
+5. Never put names or text from the files into a page as markup. Use `textContent`.
+
+Example: play one clip on a canvas by character id and state.
 
 ```js
-// show which days are already starred
-frame.contentWindow.postMessage({ type: "orange-hex-starred", days: ["2026-11-24"] }, "*");
-// make a pixel-art or cartoon Orange dance for 1 to 8 seconds
-frame.contentWindow.postMessage({ type: "orange-hex-dance", seconds: 4 }, "*");
+async function play(canvas, characterId, state) {
+  const get = (u) => fetch(u).then((r) => r.json());
+  const [cat, chars] = await Promise.all([get("catalog-v1.json"), get("characters-v1.json")]);
+  const owner = [...chars.characters, ...chars.props].find((o) => o.id === characterId);
+  const clip = owner && owner.clips.find((c) => c.state === state && c.look === "plain" && c.sheet);
+  const sheet = clip && cat.sheets.find((s) => s.id === clip.sheet);
+  if (!sheet || !/^skits\/[a-z0-9._-]+$/.test(sheet.file)) return;  // only a sheet clip in skits/
+  const img = new Image();
+  img.src = sheet.file;
+  await img.decode();
+  canvas.width = sheet.cellWidth;
+  canvas.height = sheet.cellHeight;
+  const g = canvas.getContext("2d");
+  g.imageSmoothingEnabled = false;
+  let n = 0;
+  setInterval(() => {
+    g.clearRect(0, 0, canvas.width, canvas.height);
+    g.drawImage(img, n * sheet.cellWidth, 0, sheet.cellWidth, sheet.cellHeight, 0, 0, sheet.cellWidth, sheet.cellHeight);
+    n = clip.play === "once" ? Math.min(n + 1, sheet.frames - 1) : (n + 1) % sheet.frames;
+  }, 1000 / sheet.fps);
+}
+// play(document.querySelector("canvas"), "orange", "walk");
 ```
 
-If you keep what the machine sends, treat it as data: check `type`, check `day` against
-`^\d{4}-\d{2}-\d{2}$`, and check that `png` starts with `data:image/png;base64,`.
+Notes on the example:
+- The sheets are one row of cells, left to right, so frame `n` starts at `n * cellWidth`.
+- For CSS, scale the canvas with `image-rendering: pixelated` to keep the pixels sharp.
+- A clip with `faces: "left"` or `"right"` can be flipped to face the other way.
+- A clip with `then` can start the named state when it finishes.
 
-## Licence
+## Use the stage script
 
-MIT, for the code and the picture of Orange. See [LICENSE](LICENSE).
+`hexmachine-stage.js` is the small script the demos run on. It has no dependencies. It loads the data files, checks every id and file name it reads, and plays characters on a canvas by name and state.
 
-Orange is a real cat. He was not consulted.
+```html
+<canvas id="stage"></canvas>
+<script src="hexmachine-stage.js"></script>
+<script>
+  HexStage.load({ backgrounds: true }).then(function (lib) {
+    var stage = HexStage.createStage(document.getElementById("stage"), lib, { targetHeight: 360 });
+    stage.setBackground("orange-grove");                 // or null for a plain floor
+    var cat = stage.add("orange", { scale: "small", x: 200, y: stage.floor.bottom });
+    cat.play("sit");
+    cat.onclick = function () { cat.moveTo(cat.x + 150, cat.y, { state: "walk", then: "sit" }); };
+    stage.start();
+  });
+</script>
+```
+
+- `lib.characters()`, `lib.states(id, scale, look)` and `lib.looks(id, scale)` say what a character can do, read from the files.
+- `actor.play(state)`, `actor.setLook(look)`, `actor.face("left")` and `actor.moveTo(x, y, {...})` drive a character. A clip that travels moves at its measured stride.
+- `HexStage.readSettings(location.search, spec)` reads settings from a page address and keeps only values on the list you give it.
+- The stage stops while the page is hidden, and holds still when the visitor asks for reduced motion.
+- The two demos are built this way: the laser pointer chase (`chase.html`, `chase.js`) and the dance party (`party.html`, `party.js`).
+
+## Use it in Aseprite
+
+`aseprite/hexmachine-import.lua` builds one `.aseprite` file per character and prop. Full steps are in `aseprite/README.md`.
+
+- A state becomes a tag, a look becomes a layer, and `feet` becomes a one-pixel slice named `feet`.
+- Frame times come from the sheet's fps. A clip that plays once becomes a tag that plays once.
+- Run it from File > Scripts, or without a window with `aseprite -b --script-param dir=... --script-param out=... --script aseprite/hexmachine-import.lua`.
+- It reads only the two JSON files and the PNGs they name, and writes only `.aseprite` files in the output folder.
+
+## Check your own copy
+
+The validators are in `contract/`. They use only the Python standard library. Exit code 0 means valid, 1 means problems (one line each), 2 means bad usage.
+
+```
+python3 -I contract/validate-catalog.py catalog-v1.json --root .
+python3 -I contract/validate-characters.py characters-v1.json catalog-v1.json
+python3 -I contract/validate-backgrounds.py backgrounds-v1.json --root .
+python3 -I contract/validate-frames.py frames-v1.json --root .
+```
+
+- `--root` makes the validator open every picture and re-measure its type, size, bytes and sha256.
+- `validate-catalog.py` also accepts `--strict`, which refuses unknown fields in sheets and skits.
+- `validate-characters.py` never opens a picture. It checks the characters file against the catalog it names.
+- `contract/` also holds a JSON Schema for each file and small sample files (`fixture-*.json`) to test a reader against.
+
+## Versions
+
+Tags (`v0.1.0` to `v1.0.0`) mean the catalog. `v1` in a file name means the shape of that file. They are separate.
+
+| Release | What it added |
+|---|---|
+| v0.1.0 | The catalog and the gallery. |
+| v0.2.0 | The characters file. |
+| v0.2.1 | The contract folder. |
+| v0.2.2 | White rim cleaned on every character. |
+| v0.3.0 | Orange's small-size sit, stand, wave, sleep, pounce and type; the frog's stand and wave; measured stride; a dance loop for every large costume. |
+| v0.4.0 | Backgrounds. |
+| v0.5.0 | The rebuilt site (Library, a page per character, Builder, About, Archive), the stage script and two demos. |
+| v0.6.0 | Frame data and the Aseprite script. |
+
+## License and credit
+
+- License: MIT, for the code and the pictures, as the `license` field in each data file says. See `LICENSE`.
+- The copies in `vendor/` are not part of that: each keeps its own terms, given in the file beside it.
+- Credit line in every data file: "Orange the cat, from the Hex Machine".
+- Orange is a real cat. He was not consulted.

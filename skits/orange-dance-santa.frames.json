@@ -1,0 +1,189 @@
+{
+ "frames": [
+  {
+   "filename": "orange-dance-santa 0.png",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 222,
+    "h": 236
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 222,
+    "h": 236
+   },
+   "sourceSize": {
+    "w": 222,
+    "h": 236
+   },
+   "duration": 250
+  },
+  {
+   "filename": "orange-dance-santa 1.png",
+   "frame": {
+    "x": 222,
+    "y": 0,
+    "w": 222,
+    "h": 236
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 222,
+    "h": 236
+   },
+   "sourceSize": {
+    "w": 222,
+    "h": 236
+   },
+   "duration": 250
+  },
+  {
+   "filename": "orange-dance-santa 2.png",
+   "frame": {
+    "x": 444,
+    "y": 0,
+    "w": 222,
+    "h": 236
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 222,
+    "h": 236
+   },
+   "sourceSize": {
+    "w": 222,
+    "h": 236
+   },
+   "duration": 250
+  },
+  {
+   "filename": "orange-dance-santa 3.png",
+   "frame": {
+    "x": 666,
+    "y": 0,
+    "w": 222,
+    "h": 236
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 222,
+    "h": 236
+   },
+   "sourceSize": {
+    "w": 222,
+    "h": 236
+   },
+   "duration": 250
+  },
+  {
+   "filename": "orange-dance-santa 4.png",
+   "frame": {
+    "x": 888,
+    "y": 0,
+    "w": 222,
+    "h": 236
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 222,
+    "h": 236
+   },
+   "sourceSize": {
+    "w": 222,
+    "h": 236
+   },
+   "duration": 250
+  },
+  {
+   "filename": "orange-dance-santa 5.png",
+   "frame": {
+    "x": 1110,
+    "y": 0,
+    "w": 222,
+    "h": 236
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 222,
+    "h": 236
+   },
+   "sourceSize": {
+    "w": 222,
+    "h": 236
+   },
+   "duration": 250
+  },
+  {
+   "filename": "orange-dance-santa 6.png",
+   "frame": {
+    "x": 1332,
+    "y": 0,
+    "w": 222,
+    "h": 236
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 222,
+    "h": 236
+   },
+   "sourceSize": {
+    "w": 222,
+    "h": 236
+   },
+   "duration": 250
+  }
+ ],
+ "meta": {
+  "image": "orange-dance-santa.png",
+  "size": {
+   "w": 1554,
+   "h": 236
+  },
+  "frameTags": [
+   {
+    "name": "dance",
+    "from": 0,
+    "to": 6,
+    "direction": "forward"
+   }
+  ],
+  "slices": [
+   {
+    "name": "feet",
+    "keys": [
+     {
+      "frame": 0,
+      "bounds": {
+       "x": 121,
+       "y": 235,
+       "w": 1,
+       "h": 1
+      }
+     }
+    ]
+   }
+  ]
+ }
+}

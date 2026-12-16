@@ -1,0 +1,123 @@
+{
+ "frames": [
+  {
+   "filename": "fisher-cast 0.png",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 102,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 102,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 102,
+    "h": 96
+   },
+   "duration": 250
+  },
+  {
+   "filename": "fisher-cast 1.png",
+   "frame": {
+    "x": 102,
+    "y": 0,
+    "w": 102,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 102,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 102,
+    "h": 96
+   },
+   "duration": 250
+  },
+  {
+   "filename": "fisher-cast 2.png",
+   "frame": {
+    "x": 204,
+    "y": 0,
+    "w": 102,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 102,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 102,
+    "h": 96
+   },
+   "duration": 250
+  },
+  {
+   "filename": "fisher-cast 3.png",
+   "frame": {
+    "x": 306,
+    "y": 0,
+    "w": 102,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 102,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 102,
+    "h": 96
+   },
+   "duration": 250
+  }
+ ],
+ "meta": {
+  "image": "fisher-cast.png",
+  "size": {
+   "w": 408,
+   "h": 96
+  },
+  "frameTags": [
+   {
+    "name": "cast",
+    "from": 0,
+    "to": 3,
+    "direction": "forward"
+   }
+  ],
+  "slices": [
+   {
+    "name": "feet",
+    "keys": [
+     {
+      "frame": 0,
+      "bounds": {
+       "x": 50,
+       "y": 95,
+       "w": 1,
+       "h": 1
+      }
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,107 @@
+{
+ "frames": [
+  {
+   "filename": "saucer-beam 0.png",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 158,
+    "h": 204
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 158,
+    "h": 204
+   },
+   "sourceSize": {
+    "w": 158,
+    "h": 204
+   },
+   "duration": 500
+  },
+  {
+   "filename": "saucer-beam 1.png",
+   "frame": {
+    "x": 158,
+    "y": 0,
+    "w": 158,
+    "h": 204
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 158,
+    "h": 204
+   },
+   "sourceSize": {
+    "w": 158,
+    "h": 204
+   },
+   "duration": 500
+  },
+  {
+   "filename": "saucer-beam 2.png",
+   "frame": {
+    "x": 316,
+    "y": 0,
+    "w": 158,
+    "h": 204
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 158,
+    "h": 204
+   },
+   "sourceSize": {
+    "w": 158,
+    "h": 204
+   },
+   "duration": 500
+  },
+  {
+   "filename": "saucer-beam 3.png",
+   "frame": {
+    "x": 474,
+    "y": 0,
+    "w": 158,
+    "h": 204
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 158,
+    "h": 204
+   },
+   "sourceSize": {
+    "w": 158,
+    "h": 204
+   },
+   "duration": 500
+  }
+ ],
+ "meta": {
+  "image": "saucer-beam.png",
+  "size": {
+   "w": 632,
+   "h": 204
+  },
+  "frameTags": [
+   {
+    "name": "beam",
+    "from": 0,
+    "to": 3,
+    "direction": "forward"
+   }
+  ]
+ }
+}

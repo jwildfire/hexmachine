@@ -1,0 +1,189 @@
+{
+ "frames": [
+  {
+   "filename": "orange-dance-reindeer 0.png",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 206,
+    "h": 251
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 206,
+    "h": 251
+   },
+   "sourceSize": {
+    "w": 206,
+    "h": 251
+   },
+   "duration": 250
+  },
+  {
+   "filename": "orange-dance-reindeer 1.png",
+   "frame": {
+    "x": 206,
+    "y": 0,
+    "w": 206,
+    "h": 251
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 206,
+    "h": 251
+   },
+   "sourceSize": {
+    "w": 206,
+    "h": 251
+   },
+   "duration": 250
+  },
+  {
+   "filename": "orange-dance-reindeer 2.png",
+   "frame": {
+    "x": 412,
+    "y": 0,
+    "w": 206,
+    "h": 251
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 206,
+    "h": 251
+   },
+   "sourceSize": {
+    "w": 206,
+    "h": 251
+   },
+   "duration": 250
+  },
+  {
+   "filename": "orange-dance-reindeer 3.png",
+   "frame": {
+    "x": 618,
+    "y": 0,
+    "w": 206,
+    "h": 251
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 206,
+    "h": 251
+   },
+   "sourceSize": {
+    "w": 206,
+    "h": 251
+   },
+   "duration": 250
+  },
+  {
+   "filename": "orange-dance-reindeer 4.png",
+   "frame": {
+    "x": 824,
+    "y": 0,
+    "w": 206,
+    "h": 251
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 206,
+    "h": 251
+   },
+   "sourceSize": {
+    "w": 206,
+    "h": 251
+   },
+   "duration": 250
+  },
+  {
+   "filename": "orange-dance-reindeer 5.png",
+   "frame": {
+    "x": 1030,
+    "y": 0,
+    "w": 206,
+    "h": 251
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 206,
+    "h": 251
+   },
+   "sourceSize": {
+    "w": 206,
+    "h": 251
+   },
+   "duration": 250
+  },
+  {
+   "filename": "orange-dance-reindeer 6.png",
+   "frame": {
+    "x": 1236,
+    "y": 0,
+    "w": 206,
+    "h": 251
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 206,
+    "h": 251
+   },
+   "sourceSize": {
+    "w": 206,
+    "h": 251
+   },
+   "duration": 250
+  }
+ ],
+ "meta": {
+  "image": "orange-dance-reindeer.png",
+  "size": {
+   "w": 1442,
+   "h": 251
+  },
+  "frameTags": [
+   {
+    "name": "dance",
+    "from": 0,
+    "to": 6,
+    "direction": "forward"
+   }
+  ],
+  "slices": [
+   {
+    "name": "feet",
+    "keys": [
+     {
+      "frame": 0,
+      "bounds": {
+       "x": 113,
+       "y": 250,
+       "w": 1,
+       "h": 1
+      }
+     }
+    ]
+   }
+  ]
+ }
+}

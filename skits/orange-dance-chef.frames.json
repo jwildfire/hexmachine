@@ -1,0 +1,189 @@
+{
+ "frames": [
+  {
+   "filename": "orange-dance-chef 0.png",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 218,
+    "h": 255
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 218,
+    "h": 255
+   },
+   "sourceSize": {
+    "w": 218,
+    "h": 255
+   },
+   "duration": 250
+  },
+  {
+   "filename": "orange-dance-chef 1.png",
+   "frame": {
+    "x": 218,
+    "y": 0,
+    "w": 218,
+    "h": 255
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 218,
+    "h": 255
+   },
+   "sourceSize": {
+    "w": 218,
+    "h": 255
+   },
+   "duration": 250
+  },
+  {
+   "filename": "orange-dance-chef 2.png",
+   "frame": {
+    "x": 436,
+    "y": 0,
+    "w": 218,
+    "h": 255
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 218,
+    "h": 255
+   },
+   "sourceSize": {
+    "w": 218,
+    "h": 255
+   },
+   "duration": 250
+  },
+  {
+   "filename": "orange-dance-chef 3.png",
+   "frame": {
+    "x": 654,
+    "y": 0,
+    "w": 218,
+    "h": 255
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 218,
+    "h": 255
+   },
+   "sourceSize": {
+    "w": 218,
+    "h": 255
+   },
+   "duration": 250
+  },
+  {
+   "filename": "orange-dance-chef 4.png",
+   "frame": {
+    "x": 872,
+    "y": 0,
+    "w": 218,
+    "h": 255
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 218,
+    "h": 255
+   },
+   "sourceSize": {
+    "w": 218,
+    "h": 255
+   },
+   "duration": 250
+  },
+  {
+   "filename": "orange-dance-chef 5.png",
+   "frame": {
+    "x": 1090,
+    "y": 0,
+    "w": 218,
+    "h": 255
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 218,
+    "h": 255
+   },
+   "sourceSize": {
+    "w": 218,
+    "h": 255
+   },
+   "duration": 250
+  },
+  {
+   "filename": "orange-dance-chef 6.png",
+   "frame": {
+    "x": 1308,
+    "y": 0,
+    "w": 218,
+    "h": 255
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 218,
+    "h": 255
+   },
+   "sourceSize": {
+    "w": 218,
+    "h": 255
+   },
+   "duration": 250
+  }
+ ],
+ "meta": {
+  "image": "orange-dance-chef.png",
+  "size": {
+   "w": 1526,
+   "h": 255
+  },
+  "frameTags": [
+   {
+    "name": "dance",
+    "from": 0,
+    "to": 6,
+    "direction": "forward"
+   }
+  ],
+  "slices": [
+   {
+    "name": "feet",
+    "keys": [
+     {
+      "frame": 0,
+      "bounds": {
+       "x": 115,
+       "y": 254,
+       "w": 1,
+       "h": 1
+      }
+     }
+    ]
+   }
+  ]
+ }
+}

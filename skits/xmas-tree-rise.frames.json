@@ -1,0 +1,151 @@
+{
+ "frames": [
+  {
+   "filename": "xmas-tree-rise 0.png",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 218,
+    "h": 132
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 218,
+    "h": 132
+   },
+   "sourceSize": {
+    "w": 218,
+    "h": 132
+   },
+   "duration": 83
+  },
+  {
+   "filename": "xmas-tree-rise 1.png",
+   "frame": {
+    "x": 218,
+    "y": 0,
+    "w": 218,
+    "h": 132
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 218,
+    "h": 132
+   },
+   "sourceSize": {
+    "w": 218,
+    "h": 132
+   },
+   "duration": 83
+  },
+  {
+   "filename": "xmas-tree-rise 2.png",
+   "frame": {
+    "x": 436,
+    "y": 0,
+    "w": 218,
+    "h": 132
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 218,
+    "h": 132
+   },
+   "sourceSize": {
+    "w": 218,
+    "h": 132
+   },
+   "duration": 83
+  },
+  {
+   "filename": "xmas-tree-rise 3.png",
+   "frame": {
+    "x": 654,
+    "y": 0,
+    "w": 218,
+    "h": 132
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 218,
+    "h": 132
+   },
+   "sourceSize": {
+    "w": 218,
+    "h": 132
+   },
+   "duration": 83
+  },
+  {
+   "filename": "xmas-tree-rise 4.png",
+   "frame": {
+    "x": 872,
+    "y": 0,
+    "w": 218,
+    "h": 132
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 218,
+    "h": 132
+   },
+   "sourceSize": {
+    "w": 218,
+    "h": 132
+   },
+   "duration": 83
+  },
+  {
+   "filename": "xmas-tree-rise 5.png",
+   "frame": {
+    "x": 1090,
+    "y": 0,
+    "w": 218,
+    "h": 132
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 218,
+    "h": 132
+   },
+   "sourceSize": {
+    "w": 218,
+    "h": 132
+   },
+   "duration": 83
+  }
+ ],
+ "meta": {
+  "image": "xmas-tree-rise.png",
+  "size": {
+   "w": 1308,
+   "h": 132
+  },
+  "frameTags": [
+   {
+    "name": "rise",
+    "from": 0,
+    "to": 5,
+    "direction": "forward"
+   }
+  ]
+ }
+}

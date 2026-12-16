@@ -1,0 +1,195 @@
+{
+ "frames": [
+  {
+   "filename": "yarn-roll 0.png",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 90,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 90,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 90,
+    "h": 96
+   },
+   "duration": 50
+  },
+  {
+   "filename": "yarn-roll 1.png",
+   "frame": {
+    "x": 90,
+    "y": 0,
+    "w": 90,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 90,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 90,
+    "h": 96
+   },
+   "duration": 50
+  },
+  {
+   "filename": "yarn-roll 2.png",
+   "frame": {
+    "x": 180,
+    "y": 0,
+    "w": 90,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 90,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 90,
+    "h": 96
+   },
+   "duration": 50
+  },
+  {
+   "filename": "yarn-roll 3.png",
+   "frame": {
+    "x": 270,
+    "y": 0,
+    "w": 90,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 90,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 90,
+    "h": 96
+   },
+   "duration": 50
+  },
+  {
+   "filename": "yarn-roll 4.png",
+   "frame": {
+    "x": 360,
+    "y": 0,
+    "w": 90,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 90,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 90,
+    "h": 96
+   },
+   "duration": 50
+  },
+  {
+   "filename": "yarn-roll 5.png",
+   "frame": {
+    "x": 450,
+    "y": 0,
+    "w": 90,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 90,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 90,
+    "h": 96
+   },
+   "duration": 50
+  },
+  {
+   "filename": "yarn-roll 6.png",
+   "frame": {
+    "x": 540,
+    "y": 0,
+    "w": 90,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 90,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 90,
+    "h": 96
+   },
+   "duration": 50
+  },
+  {
+   "filename": "yarn-roll 7.png",
+   "frame": {
+    "x": 630,
+    "y": 0,
+    "w": 90,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 90,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 90,
+    "h": 96
+   },
+   "duration": 50
+  }
+ ],
+ "meta": {
+  "image": "yarn-roll.png",
+  "size": {
+   "w": 720,
+   "h": 96
+  },
+  "frameTags": [
+   {
+    "name": "roll",
+    "from": 0,
+    "to": 7,
+    "direction": "forward"
+   }
+  ]
+ }
+}

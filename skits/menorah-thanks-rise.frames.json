@@ -1,0 +1,151 @@
+{
+ "frames": [
+  {
+   "filename": "menorah-thanks-rise 0.png",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 208,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 208,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 208,
+    "h": 128
+   },
+   "duration": 83
+  },
+  {
+   "filename": "menorah-thanks-rise 1.png",
+   "frame": {
+    "x": 208,
+    "y": 0,
+    "w": 208,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 208,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 208,
+    "h": 128
+   },
+   "duration": 83
+  },
+  {
+   "filename": "menorah-thanks-rise 2.png",
+   "frame": {
+    "x": 416,
+    "y": 0,
+    "w": 208,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 208,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 208,
+    "h": 128
+   },
+   "duration": 83
+  },
+  {
+   "filename": "menorah-thanks-rise 3.png",
+   "frame": {
+    "x": 624,
+    "y": 0,
+    "w": 208,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 208,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 208,
+    "h": 128
+   },
+   "duration": 83
+  },
+  {
+   "filename": "menorah-thanks-rise 4.png",
+   "frame": {
+    "x": 832,
+    "y": 0,
+    "w": 208,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 208,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 208,
+    "h": 128
+   },
+   "duration": 83
+  },
+  {
+   "filename": "menorah-thanks-rise 5.png",
+   "frame": {
+    "x": 1040,
+    "y": 0,
+    "w": 208,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 208,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 208,
+    "h": 128
+   },
+   "duration": 83
+  }
+ ],
+ "meta": {
+  "image": "menorah-thanks-rise.png",
+  "size": {
+   "w": 1248,
+   "h": 128
+  },
+  "frameTags": [
+   {
+    "name": "rise",
+    "from": 0,
+    "to": 5,
+    "direction": "forward"
+   }
+  ]
+ }
+}

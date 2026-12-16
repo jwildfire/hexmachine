@@ -1,0 +1,195 @@
+{
+ "frames": [
+  {
+   "filename": "xmas-tree-sink 0.png",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 218,
+    "h": 132
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 218,
+    "h": 132
+   },
+   "sourceSize": {
+    "w": 218,
+    "h": 132
+   },
+   "duration": 125
+  },
+  {
+   "filename": "xmas-tree-sink 1.png",
+   "frame": {
+    "x": 218,
+    "y": 0,
+    "w": 218,
+    "h": 132
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 218,
+    "h": 132
+   },
+   "sourceSize": {
+    "w": 218,
+    "h": 132
+   },
+   "duration": 125
+  },
+  {
+   "filename": "xmas-tree-sink 2.png",
+   "frame": {
+    "x": 436,
+    "y": 0,
+    "w": 218,
+    "h": 132
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 218,
+    "h": 132
+   },
+   "sourceSize": {
+    "w": 218,
+    "h": 132
+   },
+   "duration": 125
+  },
+  {
+   "filename": "xmas-tree-sink 3.png",
+   "frame": {
+    "x": 654,
+    "y": 0,
+    "w": 218,
+    "h": 132
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 218,
+    "h": 132
+   },
+   "sourceSize": {
+    "w": 218,
+    "h": 132
+   },
+   "duration": 125
+  },
+  {
+   "filename": "xmas-tree-sink 4.png",
+   "frame": {
+    "x": 872,
+    "y": 0,
+    "w": 218,
+    "h": 132
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 218,
+    "h": 132
+   },
+   "sourceSize": {
+    "w": 218,
+    "h": 132
+   },
+   "duration": 125
+  },
+  {
+   "filename": "xmas-tree-sink 5.png",
+   "frame": {
+    "x": 1090,
+    "y": 0,
+    "w": 218,
+    "h": 132
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 218,
+    "h": 132
+   },
+   "sourceSize": {
+    "w": 218,
+    "h": 132
+   },
+   "duration": 125
+  },
+  {
+   "filename": "xmas-tree-sink 6.png",
+   "frame": {
+    "x": 1308,
+    "y": 0,
+    "w": 218,
+    "h": 132
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 218,
+    "h": 132
+   },
+   "sourceSize": {
+    "w": 218,
+    "h": 132
+   },
+   "duration": 125
+  },
+  {
+   "filename": "xmas-tree-sink 7.png",
+   "frame": {
+    "x": 1526,
+    "y": 0,
+    "w": 218,
+    "h": 132
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 218,
+    "h": 132
+   },
+   "sourceSize": {
+    "w": 218,
+    "h": 132
+   },
+   "duration": 125
+  }
+ ],
+ "meta": {
+  "image": "xmas-tree-sink.png",
+  "size": {
+   "w": 1744,
+   "h": 132
+  },
+  "frameTags": [
+   {
+    "name": "sink",
+    "from": 0,
+    "to": 7,
+    "direction": "forward"
+   }
+  ]
+ }
+}

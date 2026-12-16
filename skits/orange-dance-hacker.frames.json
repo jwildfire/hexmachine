@@ -1,0 +1,189 @@
+{
+ "frames": [
+  {
+   "filename": "orange-dance-hacker 0.png",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 240,
+    "h": 230
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 240,
+    "h": 230
+   },
+   "sourceSize": {
+    "w": 240,
+    "h": 230
+   },
+   "duration": 250
+  },
+  {
+   "filename": "orange-dance-hacker 1.png",
+   "frame": {
+    "x": 240,
+    "y": 0,
+    "w": 240,
+    "h": 230
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 240,
+    "h": 230
+   },
+   "sourceSize": {
+    "w": 240,
+    "h": 230
+   },
+   "duration": 250
+  },
+  {
+   "filename": "orange-dance-hacker 2.png",
+   "frame": {
+    "x": 480,
+    "y": 0,
+    "w": 240,
+    "h": 230
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 240,
+    "h": 230
+   },
+   "sourceSize": {
+    "w": 240,
+    "h": 230
+   },
+   "duration": 250
+  },
+  {
+   "filename": "orange-dance-hacker 3.png",
+   "frame": {
+    "x": 720,
+    "y": 0,
+    "w": 240,
+    "h": 230
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 240,
+    "h": 230
+   },
+   "sourceSize": {
+    "w": 240,
+    "h": 230
+   },
+   "duration": 250
+  },
+  {
+   "filename": "orange-dance-hacker 4.png",
+   "frame": {
+    "x": 960,
+    "y": 0,
+    "w": 240,
+    "h": 230
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 240,
+    "h": 230
+   },
+   "sourceSize": {
+    "w": 240,
+    "h": 230
+   },
+   "duration": 250
+  },
+  {
+   "filename": "orange-dance-hacker 5.png",
+   "frame": {
+    "x": 1200,
+    "y": 0,
+    "w": 240,
+    "h": 230
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 240,
+    "h": 230
+   },
+   "sourceSize": {
+    "w": 240,
+    "h": 230
+   },
+   "duration": 250
+  },
+  {
+   "filename": "orange-dance-hacker 6.png",
+   "frame": {
+    "x": 1440,
+    "y": 0,
+    "w": 240,
+    "h": 230
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 240,
+    "h": 230
+   },
+   "sourceSize": {
+    "w": 240,
+    "h": 230
+   },
+   "duration": 250
+  }
+ ],
+ "meta": {
+  "image": "orange-dance-hacker.png",
+  "size": {
+   "w": 1680,
+   "h": 230
+  },
+  "frameTags": [
+   {
+    "name": "dance",
+    "from": 0,
+    "to": 6,
+    "direction": "forward"
+   }
+  ],
+  "slices": [
+   {
+    "name": "feet",
+    "keys": [
+     {
+      "frame": 0,
+      "bounds": {
+       "x": 107,
+       "y": 229,
+       "w": 1,
+       "h": 1
+      }
+     }
+    ]
+   }
+  ]
+ }
+}

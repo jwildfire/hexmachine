@@ -1,0 +1,211 @@
+{
+ "frames": [
+  {
+   "filename": "orange-run 0.png",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 194,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 194,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 194,
+    "h": 96
+   },
+   "duration": 83
+  },
+  {
+   "filename": "orange-run 1.png",
+   "frame": {
+    "x": 194,
+    "y": 0,
+    "w": 194,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 194,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 194,
+    "h": 96
+   },
+   "duration": 83
+  },
+  {
+   "filename": "orange-run 2.png",
+   "frame": {
+    "x": 388,
+    "y": 0,
+    "w": 194,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 194,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 194,
+    "h": 96
+   },
+   "duration": 83
+  },
+  {
+   "filename": "orange-run 3.png",
+   "frame": {
+    "x": 582,
+    "y": 0,
+    "w": 194,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 194,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 194,
+    "h": 96
+   },
+   "duration": 83
+  },
+  {
+   "filename": "orange-run 4.png",
+   "frame": {
+    "x": 776,
+    "y": 0,
+    "w": 194,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 194,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 194,
+    "h": 96
+   },
+   "duration": 83
+  },
+  {
+   "filename": "orange-run 5.png",
+   "frame": {
+    "x": 970,
+    "y": 0,
+    "w": 194,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 194,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 194,
+    "h": 96
+   },
+   "duration": 83
+  },
+  {
+   "filename": "orange-run 6.png",
+   "frame": {
+    "x": 1164,
+    "y": 0,
+    "w": 194,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 194,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 194,
+    "h": 96
+   },
+   "duration": 83
+  },
+  {
+   "filename": "orange-run 7.png",
+   "frame": {
+    "x": 1358,
+    "y": 0,
+    "w": 194,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 194,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 194,
+    "h": 96
+   },
+   "duration": 83
+  }
+ ],
+ "meta": {
+  "image": "orange-run.png",
+  "size": {
+   "w": 1552,
+   "h": 96
+  },
+  "frameTags": [
+   {
+    "name": "run",
+    "from": 0,
+    "to": 7,
+    "direction": "forward"
+   }
+  ],
+  "slices": [
+   {
+    "name": "feet",
+    "keys": [
+     {
+      "frame": 0,
+      "bounds": {
+       "x": 102,
+       "y": 95,
+       "w": 1,
+       "h": 1
+      }
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,189 @@
+{
+ "frames": [
+  {
+   "filename": "orange-dance-wizard 0.png",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 228,
+    "h": 255
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 228,
+    "h": 255
+   },
+   "sourceSize": {
+    "w": 228,
+    "h": 255
+   },
+   "duration": 250
+  },
+  {
+   "filename": "orange-dance-wizard 1.png",
+   "frame": {
+    "x": 228,
+    "y": 0,
+    "w": 228,
+    "h": 255
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 228,
+    "h": 255
+   },
+   "sourceSize": {
+    "w": 228,
+    "h": 255
+   },
+   "duration": 250
+  },
+  {
+   "filename": "orange-dance-wizard 2.png",
+   "frame": {
+    "x": 456,
+    "y": 0,
+    "w": 228,
+    "h": 255
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 228,
+    "h": 255
+   },
+   "sourceSize": {
+    "w": 228,
+    "h": 255
+   },
+   "duration": 250
+  },
+  {
+   "filename": "orange-dance-wizard 3.png",
+   "frame": {
+    "x": 684,
+    "y": 0,
+    "w": 228,
+    "h": 255
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 228,
+    "h": 255
+   },
+   "sourceSize": {
+    "w": 228,
+    "h": 255
+   },
+   "duration": 250
+  },
+  {
+   "filename": "orange-dance-wizard 4.png",
+   "frame": {
+    "x": 912,
+    "y": 0,
+    "w": 228,
+    "h": 255
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 228,
+    "h": 255
+   },
+   "sourceSize": {
+    "w": 228,
+    "h": 255
+   },
+   "duration": 250
+  },
+  {
+   "filename": "orange-dance-wizard 5.png",
+   "frame": {
+    "x": 1140,
+    "y": 0,
+    "w": 228,
+    "h": 255
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 228,
+    "h": 255
+   },
+   "sourceSize": {
+    "w": 228,
+    "h": 255
+   },
+   "duration": 250
+  },
+  {
+   "filename": "orange-dance-wizard 6.png",
+   "frame": {
+    "x": 1368,
+    "y": 0,
+    "w": 228,
+    "h": 255
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 228,
+    "h": 255
+   },
+   "sourceSize": {
+    "w": 228,
+    "h": 255
+   },
+   "duration": 250
+  }
+ ],
+ "meta": {
+  "image": "orange-dance-wizard.png",
+  "size": {
+   "w": 1596,
+   "h": 255
+  },
+  "frameTags": [
+   {
+    "name": "dance",
+    "from": 0,
+    "to": 6,
+    "direction": "forward"
+   }
+  ],
+  "slices": [
+   {
+    "name": "feet",
+    "keys": [
+     {
+      "frame": 0,
+      "bounds": {
+       "x": 103,
+       "y": 254,
+       "w": 1,
+       "h": 1
+      }
+     }
+    ]
+   }
+  ]
+ }
+}

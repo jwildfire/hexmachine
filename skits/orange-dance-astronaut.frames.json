@@ -1,0 +1,189 @@
+{
+ "frames": [
+  {
+   "filename": "orange-dance-astronaut 0.png",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 212,
+    "h": 230
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 212,
+    "h": 230
+   },
+   "sourceSize": {
+    "w": 212,
+    "h": 230
+   },
+   "duration": 250
+  },
+  {
+   "filename": "orange-dance-astronaut 1.png",
+   "frame": {
+    "x": 212,
+    "y": 0,
+    "w": 212,
+    "h": 230
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 212,
+    "h": 230
+   },
+   "sourceSize": {
+    "w": 212,
+    "h": 230
+   },
+   "duration": 250
+  },
+  {
+   "filename": "orange-dance-astronaut 2.png",
+   "frame": {
+    "x": 424,
+    "y": 0,
+    "w": 212,
+    "h": 230
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 212,
+    "h": 230
+   },
+   "sourceSize": {
+    "w": 212,
+    "h": 230
+   },
+   "duration": 250
+  },
+  {
+   "filename": "orange-dance-astronaut 3.png",
+   "frame": {
+    "x": 636,
+    "y": 0,
+    "w": 212,
+    "h": 230
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 212,
+    "h": 230
+   },
+   "sourceSize": {
+    "w": 212,
+    "h": 230
+   },
+   "duration": 250
+  },
+  {
+   "filename": "orange-dance-astronaut 4.png",
+   "frame": {
+    "x": 848,
+    "y": 0,
+    "w": 212,
+    "h": 230
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 212,
+    "h": 230
+   },
+   "sourceSize": {
+    "w": 212,
+    "h": 230
+   },
+   "duration": 250
+  },
+  {
+   "filename": "orange-dance-astronaut 5.png",
+   "frame": {
+    "x": 1060,
+    "y": 0,
+    "w": 212,
+    "h": 230
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 212,
+    "h": 230
+   },
+   "sourceSize": {
+    "w": 212,
+    "h": 230
+   },
+   "duration": 250
+  },
+  {
+   "filename": "orange-dance-astronaut 6.png",
+   "frame": {
+    "x": 1272,
+    "y": 0,
+    "w": 212,
+    "h": 230
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 212,
+    "h": 230
+   },
+   "sourceSize": {
+    "w": 212,
+    "h": 230
+   },
+   "duration": 250
+  }
+ ],
+ "meta": {
+  "image": "orange-dance-astronaut.png",
+  "size": {
+   "w": 1484,
+   "h": 230
+  },
+  "frameTags": [
+   {
+    "name": "dance",
+    "from": 0,
+    "to": 6,
+    "direction": "forward"
+   }
+  ],
+  "slices": [
+   {
+    "name": "feet",
+    "keys": [
+     {
+      "frame": 0,
+      "bounds": {
+       "x": 113,
+       "y": 229,
+       "w": 1,
+       "h": 1
+      }
+     }
+    ]
+   }
+  ]
+ }
+}
