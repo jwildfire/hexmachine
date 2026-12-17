@@ -9,7 +9,7 @@
  "license": "MIT",
  "catalog": {
   "file": "catalog-v1.json",
-  "sha256": "31686e896c816bee85b843e8d1a945bd9e6b19d8cbd9f32726fa5628d0ea8874"
+  "sha256": "c5b7f0cef0623400aaec274bd377679a1f9a4392e0f8ae8a4eb313462ffae5d3"
  },
  "states": [
   "sit",
@@ -1325,6 +1325,15 @@
    "header-cozy-winter": [
     "orange"
    ],
+   "header-meowy-christmas": [
+    "orange"
+   ],
+   "header-let-it-snow": [
+    "orange"
+   ],
+   "header-ho-ho-ho": [
+    "orange"
+   ],
    "gif-hacker-small": [
     "orange"
    ],
@@ -1362,6 +1371,42 @@
     "orange"
    ],
    "gif-walk": [
+    "orange"
+   ],
+   "gif-snowman": [
+    "orange"
+   ],
+   "gif-tangled-lights": [
+    "orange"
+   ],
+   "gif-cocoa": [
+    "orange"
+   ],
+   "gif-caroling": [
+    "orange"
+   ],
+   "gif-sled": [
+    "orange"
+   ],
+   "gif-snow-globe": [
+    "orange"
+   ],
+   "gif-cookies": [
+    "orange"
+   ],
+   "gif-gingerbread-house": [
+    "orange"
+   ],
+   "gif-northern-lights": [
+    "orange"
+   ],
+   "gif-ornament": [
+    "orange"
+   ],
+   "gif-snowy-window": [
+    "orange"
+   ],
+   "gif-gift-nap": [
     "orange"
    ]
   },

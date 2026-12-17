@@ -14,7 +14,19 @@
     { f: "walk.gif", t: "Walk", c: "Orange out for a stroll." },
     { f: "pounce.gif", t: "Pounce", c: "Wiggle, wiggle, pounce." },
     { f: "hacker.gif", t: "Hacker", c: "Orange at the keyboard." },
-    { f: "hacker-small.gif", t: "Hacker, small", c: "The little looping one." }
+    { f: "hacker-small.gif", t: "Hacker, small", c: "The little looping one." },
+    { f: "snowman.gif", t: "Snowman", c: "Orange meets a snowman." },
+    { f: "cocoa.gif", t: "Cocoa", c: "Cocoa and gingerbread, just out of reach." },
+    { f: "tangled-lights.gif", t: "Tangled lights", c: "Someone untangled most of them." },
+    { f: "caroling.gif", t: "Caroling", c: "A carol under the street lamp." },
+    { f: "sled.gif", t: "Sled", c: "Tree and gifts, ready to go." },
+    { f: "snow-globe.gif", t: "Snow globe", c: "Watching the snow swirl." },
+    { f: "cookies.gif", t: "Cookies for Santa", c: "The cookies were for Santa." },
+    { f: "gingerbread-house.gif", t: "Gingerbread house", c: "Do not eat the roof." },
+    { f: "northern-lights.gif", t: "Northern lights", c: "Lights over the snow." },
+    { f: "ornament.gif", t: "Ornament", c: "It swings. He watches." },
+    { f: "snowy-window.gif", t: "Snowy window", c: "Asleep while it snows." },
+    { f: "gift-nap.gif", t: "Gift nap", c: "Guarding the gifts." }
   ];
   var cur = -1, timer = 0, auto = !CALM;
 

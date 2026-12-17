@@ -175,6 +175,7 @@ Tags (`v0.1.0`, `v0.2.0`, and so on) mean the catalog. `v1` in a file name means
 | v0.6.1 | Stricter validators (no symbolic links, no repeated keys, plain errors for broken input) and a site icon. No picture or data file changed. |
 | v0.6.2 | A loading caption on the demo stages, four cats to start on a narrow screen, and one more validator refusal. No picture or data file changed. |
 | v0.7.0 | Two new moves for Orange: reach (he sits and stretches a paw out to press a button) and a small dance loop in the same pixel style as his sit and walk. |
+| v0.8.0 | A Christmas and winter pack: 12 scenes, 3 banners, 10 backdrops (one with a drifting sleigh), 8 patterns and 13 background recipes. Scenes, banners and pictures are tagged `holiday`; the recipes are tagged `seasonal`. |
 
 ## License and credit
 

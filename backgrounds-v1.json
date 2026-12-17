@@ -117,6 +117,526 @@
     "calm"
    ],
    "added": "2026-12-15"
+  },
+  {
+   "id": "snowy-village",
+   "name": "Snowy Village",
+   "alt": "A row of snow-covered cottages around a village Christmas tree under a pale winter sky; at night the windows glow.",
+   "fit": "cover",
+   "light": {
+    "file": "backgrounds/snowy-village-light.png",
+    "width": 1280,
+    "height": 720,
+    "bytes": 61156,
+    "sha256": "de5211283fd244fb50e22214dd761372b3153827064eb0a756470524e8552975"
+   },
+   "dark": {
+    "file": "backgrounds/snowy-village-dark.png",
+    "width": 1280,
+    "height": 720,
+    "bytes": 52712,
+    "sha256": "d48c929a6e36b7db6f618d96b44cbcee90d62025c21bd0b87fe9d654d33775eb"
+   },
+   "tags": [
+    "scene",
+    "holiday",
+    "christmas"
+   ],
+   "added": "2026-12-16"
+  },
+  {
+   "id": "north-pole",
+   "name": "North Pole",
+   "alt": "A red workshop, a loaded sleigh and a striped pole on the snow; at night the sky glows in aurora colors.",
+   "fit": "cover",
+   "light": {
+    "file": "backgrounds/north-pole-light.png",
+    "width": 1280,
+    "height": 720,
+    "bytes": 34658,
+    "sha256": "b0ff0c24c4fbde4d48c78d6a612365ec27a4f03b1b9817a3845ca8a42ad206d0"
+   },
+   "dark": {
+    "file": "backgrounds/north-pole-dark.png",
+    "width": 1280,
+    "height": 720,
+    "bytes": 42061,
+    "sha256": "207f9184c0f32d8b97206c8ca602452928b51219d2a27e0e71045820479b342c"
+   },
+   "tags": [
+    "scene",
+    "holiday",
+    "christmas"
+   ],
+   "added": "2026-12-16"
+  },
+  {
+   "id": "winter-pines",
+   "name": "Winter Pines",
+   "alt": "Snowy pine trees and a small log cabin beside a frozen pool, with mountains behind; at night the cabin windows glow.",
+   "fit": "cover",
+   "light": {
+    "file": "backgrounds/winter-pines-light.png",
+    "width": 1280,
+    "height": 720,
+    "bytes": 11191,
+    "sha256": "09fda0a5e1fe7f95046fc0b95ffd89d810f38cfb387e9af00fa1c3d4dd80efe3"
+   },
+   "dark": {
+    "file": "backgrounds/winter-pines-dark.png",
+    "width": 1280,
+    "height": 720,
+    "bytes": 10092,
+    "sha256": "83787cdeb8190042f7f0059267fe2fb09b176ac6a082206b0e92020e9b1f41b8"
+   },
+   "tags": [
+    "scene",
+    "holiday",
+    "winter"
+   ],
+   "added": "2026-12-16"
+  },
+  {
+   "id": "christmas-eve",
+   "name": "Christmas Eve",
+   "alt": "Snow-covered rooftops and a church spire; a sleigh pulled by reindeer drifts across the sky, under a full moon at night.",
+   "fit": "cover",
+   "light": {
+    "file": "backgrounds/christmas-eve-light.png",
+    "width": 1280,
+    "height": 720,
+    "bytes": 7814,
+    "sha256": "bc0ef5d248c5263bdfd9941fccfd36a4140ce8b52efea0723986b30df1798dad"
+   },
+   "dark": {
+    "file": "backgrounds/christmas-eve-dark.png",
+    "width": 1280,
+    "height": 720,
+    "bytes": 8179,
+    "sha256": "cee9cbca52e0ba2509b73d5bed426ed957a4d3626629a14281aa6613df03d740"
+   },
+   "layer": {
+    "light": {
+     "file": "backgrounds/christmas-eve-sleigh-light.png",
+     "width": 1280,
+     "height": 720,
+     "bytes": 1853,
+     "sha256": "6b96bbea16ad4bee55da478198e7a516e4e43c53bfdd9c9d9dec2885e192c855"
+    },
+    "dark": {
+     "file": "backgrounds/christmas-eve-sleigh-dark.png",
+     "width": 1280,
+     "height": 720,
+     "bytes": 1860,
+     "sha256": "947840e686666a757edea7f79b651aeded65af711f2a2ff6db1255ce032caf46"
+    },
+    "drift": {
+     "x": 10,
+     "y": 0
+    }
+   },
+   "tags": [
+    "scene",
+    "holiday",
+    "christmas"
+   ],
+   "added": "2026-12-16"
+  },
+  {
+   "id": "frozen-pond",
+   "name": "Frozen Pond",
+   "alt": "A frozen pond with a bench, a street lamp and a small hut among snowy pines; at night the lamp is lit.",
+   "fit": "cover",
+   "light": {
+    "file": "backgrounds/frozen-pond-light.png",
+    "width": 1280,
+    "height": 720,
+    "bytes": 9189,
+    "sha256": "a04820c3d2c8a62cddfd9150390d0105be602655a442b645b69b4e13355416d0"
+   },
+   "dark": {
+    "file": "backgrounds/frozen-pond-dark.png",
+    "width": 1280,
+    "height": 720,
+    "bytes": 8929,
+    "sha256": "63e54d4b4630959f24ac8b8b4fdbb5a9e084eab6190589bd6cb44151ae12852e"
+   },
+   "tags": [
+    "scene",
+    "holiday",
+    "winter"
+   ],
+   "added": "2026-12-16"
+  },
+  {
+   "id": "gingerbread-lane",
+   "name": "Gingerbread Lane",
+   "alt": "A row of gingerbread houses with candy canes and peppermint lollipops under a pink sky that turns dusky rose at night.",
+   "fit": "cover",
+   "light": {
+    "file": "backgrounds/gingerbread-lane-light.png",
+    "width": 1280,
+    "height": 720,
+    "bytes": 8232,
+    "sha256": "d268e6d07b5b219acfac02dd62dfed846206f521e1bcb0a7bd1f006fb21c09ee"
+   },
+   "dark": {
+    "file": "backgrounds/gingerbread-lane-dark.png",
+    "width": 1280,
+    "height": 720,
+    "bytes": 8403,
+    "sha256": "d3663aadcc77e9767923e9fcd2c714fcfbf9858695c38b7adcf89df38c60d108"
+   },
+   "tags": [
+    "scene",
+    "holiday",
+    "christmas"
+   ],
+   "added": "2026-12-16"
+  },
+  {
+   "id": "town-square",
+   "name": "Town Square",
+   "alt": "Shop fronts around a very tall Christmas tree ringed with gifts; at night the windows and the tree lights glow.",
+   "fit": "cover",
+   "light": {
+    "file": "backgrounds/town-square-light.png",
+    "width": 1280,
+    "height": 720,
+    "bytes": 14233,
+    "sha256": "930ec622ecabd143fbf3f8a4ca659afd8766a594c8a72ff9cc58674a4879735f"
+   },
+   "dark": {
+    "file": "backgrounds/town-square-dark.png",
+    "width": 1280,
+    "height": 720,
+    "bytes": 15262,
+    "sha256": "addebaeef61e0bd8c3b3fec3bd5f91eab93f90b35918418149348342a75738ba"
+   },
+   "tags": [
+    "scene",
+    "holiday",
+    "christmas"
+   ],
+   "added": "2026-12-16"
+  },
+  {
+   "id": "cabin-in-the-woods",
+   "name": "Cabin in the Woods",
+   "alt": "A log cabin with a smoking chimney in a snowy forest clearing, footprints to the door; its windows glow at night.",
+   "fit": "cover",
+   "light": {
+    "file": "backgrounds/cabin-in-the-woods-light.png",
+    "width": 1280,
+    "height": 720,
+    "bytes": 15362,
+    "sha256": "52223a140a8279969ea166967353daf607229736c222090c156815800b8d08d7"
+   },
+   "dark": {
+    "file": "backgrounds/cabin-in-the-woods-dark.png",
+    "width": 1280,
+    "height": 720,
+    "bytes": 14236,
+    "sha256": "59e15e70a06236609b100da4bfed25bf5b9c689422df93141fef510fc6b429aa"
+   },
+   "tags": [
+    "scene",
+    "holiday",
+    "winter"
+   ],
+   "added": "2026-12-16"
+  },
+  {
+   "id": "candy-cane-forest",
+   "name": "Candy Cane Forest",
+   "alt": "Giant candy canes, peppermint lollipops and gumdrops on pastel snowy hills, under a starry plum sky at night.",
+   "fit": "cover",
+   "light": {
+    "file": "backgrounds/candy-cane-forest-light.png",
+    "width": 1280,
+    "height": 720,
+    "bytes": 9078,
+    "sha256": "05073eb986086ed68e12f67031d1d1c6a17f40e6555f520ddd242773a9146b69"
+   },
+   "dark": {
+    "file": "backgrounds/candy-cane-forest-dark.png",
+    "width": 1280,
+    "height": 720,
+    "bytes": 9765,
+    "sha256": "8e0eb983586311cd2e7a3c5eecd568e00ee7731f7cbe6151d60056e1cd7ab4d1"
+   },
+   "tags": [
+    "scene",
+    "holiday",
+    "christmas"
+   ],
+   "added": "2026-12-16"
+  },
+  {
+   "id": "by-the-mantel",
+   "name": "By the Mantel",
+   "alt": "A living room with a tree, a brick fireplace hung with five stockings and a window; at night the fire glows.",
+   "fit": "cover",
+   "light": {
+    "file": "backgrounds/by-the-mantel-light.png",
+    "width": 1280,
+    "height": 720,
+    "bytes": 12048,
+    "sha256": "1f35a323c5a2a5abfd8fc66b7e5f2eff48ed02066ef1b6352ae06c153b067d51"
+   },
+   "dark": {
+    "file": "backgrounds/by-the-mantel-dark.png",
+    "width": 1280,
+    "height": 720,
+    "bytes": 11262,
+    "sha256": "c691c79470593ff584d181f8ce73fb5dadbab4ae8f1df752c1c3d4dccf25f92a"
+   },
+   "tags": [
+    "scene",
+    "holiday",
+    "christmas"
+   ],
+   "added": "2026-12-16"
+  },
+  {
+   "id": "snowflakes",
+   "name": "Snowflakes",
+   "alt": "A repeating pattern of snowflakes that drifts slowly down the page.",
+   "fit": "tile",
+   "light": {
+    "file": "backgrounds/snowflakes-light.png",
+    "width": 500,
+    "height": 500,
+    "bytes": 1731,
+    "sha256": "1a12787f38cc1cfa9cc0252af7cd1f728889bb050b7e843bf5f8f117a0d2fedf"
+   },
+   "dark": {
+    "file": "backgrounds/snowflakes-dark.png",
+    "width": 500,
+    "height": 500,
+    "bytes": 1571,
+    "sha256": "777a71f8c323f987ad985d2a2bbfb182c6536899f2a7055126ea078bb0ddb8c9"
+   },
+   "drift": {
+    "x": 2,
+    "y": 8
+   },
+   "tags": [
+    "pattern",
+    "holiday",
+    "winter"
+   ],
+   "added": "2026-12-16"
+  },
+  {
+   "id": "christmas-sweater",
+   "name": "Christmas Sweater",
+   "alt": "A repeating knitted-sweater pattern of reindeer, trees, hearts and stars that slides slowly across the page.",
+   "fit": "tile",
+   "light": {
+    "file": "backgrounds/christmas-sweater-light.png",
+    "width": 500,
+    "height": 500,
+    "bytes": 1850,
+    "sha256": "ff722ccce2715455362fbbdde60dd9db432c7b1f6ced13f4c6e3d8fa63dc3277"
+   },
+   "dark": {
+    "file": "backgrounds/christmas-sweater-dark.png",
+    "width": 500,
+    "height": 500,
+    "bytes": 1704,
+    "sha256": "91d20ed2248fd3f346eb30a215035dd8b58b578ea9e402eb91a531e3bbd0f1d8"
+   },
+   "drift": {
+    "x": 6,
+    "y": 0
+   },
+   "tags": [
+    "pattern",
+    "holiday",
+    "christmas"
+   ],
+   "added": "2026-12-16"
+  },
+  {
+   "id": "candy-canes",
+   "name": "Candy Canes",
+   "alt": "A repeating pattern of candy canes and peppermint swirls that slides slowly across the page.",
+   "fit": "tile",
+   "light": {
+    "file": "backgrounds/candy-canes-light.png",
+    "width": 400,
+    "height": 400,
+    "bytes": 3225,
+    "sha256": "34d8aef4fc484b628c640c1274644f0413a29f8910ab1edc62f0f9602a165d48"
+   },
+   "dark": {
+    "file": "backgrounds/candy-canes-dark.png",
+    "width": 400,
+    "height": 400,
+    "bytes": 3021,
+    "sha256": "8c54b5c645d9fa1b295cce439450680da7bed75e6a51927a42d7e81d38cc6f9b"
+   },
+   "drift": {
+    "x": 4,
+    "y": 3
+   },
+   "tags": [
+    "pattern",
+    "holiday",
+    "christmas"
+   ],
+   "added": "2026-12-16"
+  },
+  {
+   "id": "holly",
+   "name": "Holly",
+   "alt": "A repeating pattern of holly sprigs with red berries that slides slowly across the page.",
+   "fit": "tile",
+   "light": {
+    "file": "backgrounds/holly-light.png",
+    "width": 400,
+    "height": 400,
+    "bytes": 3792,
+    "sha256": "c7c848fb6a262fea78f731d11cad6381eef5636fb97ab57fc49ad5046861f3ee"
+   },
+   "dark": {
+    "file": "backgrounds/holly-dark.png",
+    "width": 400,
+    "height": 400,
+    "bytes": 4082,
+    "sha256": "c895833ebeed591c35009f70eca3848d9580bfd35403044c15df143cc7804867"
+   },
+   "drift": {
+    "x": 3,
+    "y": 2
+   },
+   "tags": [
+    "pattern",
+    "holiday",
+    "christmas"
+   ],
+   "added": "2026-12-16"
+  },
+  {
+   "id": "gingerbread-men",
+   "name": "Gingerbread Men",
+   "alt": "A repeating pattern of smiling gingerbread men and star biscuits that slides slowly across the page.",
+   "fit": "tile",
+   "light": {
+    "file": "backgrounds/gingerbread-men-light.png",
+    "width": 500,
+    "height": 500,
+    "bytes": 1812,
+    "sha256": "d567bd907da02413fc75a4ed57bcd13d027b10e4c3036827b555d0789a099009"
+   },
+   "dark": {
+    "file": "backgrounds/gingerbread-men-dark.png",
+    "width": 500,
+    "height": 500,
+    "bytes": 1678,
+    "sha256": "25f6b502f0b2c73a34c5fd9f5e69245911a093a448b38d1191adca1f6c08a017"
+   },
+   "drift": {
+    "x": 5,
+    "y": 0
+   },
+   "tags": [
+    "pattern",
+    "holiday",
+    "christmas"
+   ],
+   "added": "2026-12-16"
+  },
+  {
+   "id": "ornaments",
+   "name": "Ornaments",
+   "alt": "A repeating pattern of red, green and gold tree ornaments that drifts slowly down the page.",
+   "fit": "tile",
+   "light": {
+    "file": "backgrounds/ornaments-light.png",
+    "width": 500,
+    "height": 500,
+    "bytes": 1701,
+    "sha256": "36b48e4d6346076f1ac48aa3d4914b44ac05695785816528b67a149e28ace4ae"
+   },
+   "dark": {
+    "file": "backgrounds/ornaments-dark.png",
+    "width": 500,
+    "height": 500,
+    "bytes": 1598,
+    "sha256": "29a60d76991cbe7aba67e658823a9381f1e8c75fae7e4d8caef7420d4b68ff20"
+   },
+   "drift": {
+    "x": 0,
+    "y": 4
+   },
+   "tags": [
+    "pattern",
+    "holiday",
+    "christmas"
+   ],
+   "added": "2026-12-16"
+  },
+  {
+   "id": "mittens-and-mugs",
+   "name": "Mittens and Mugs",
+   "alt": "A repeating pattern of red mittens and cocoa mugs that slides slowly across the page.",
+   "fit": "tile",
+   "light": {
+    "file": "backgrounds/mittens-and-mugs-light.png",
+    "width": 480,
+    "height": 480,
+    "bytes": 1241,
+    "sha256": "90016e572789d85c1cc1802d1cc7afbd76412f7dcbcb3e80cb91218c80e25c96"
+   },
+   "dark": {
+    "file": "backgrounds/mittens-and-mugs-dark.png",
+    "width": 480,
+    "height": 480,
+    "bytes": 1245,
+    "sha256": "1aa88e8a6a7810a334003953d69ad7b73b897c0efae16fb35e3de6a2843cddd4"
+   },
+   "drift": {
+    "x": 4,
+    "y": 4
+   },
+   "tags": [
+    "pattern",
+    "holiday",
+    "winter"
+   ],
+   "added": "2026-12-16"
+  },
+  {
+   "id": "trees-and-gifts",
+   "name": "Trees and Gifts",
+   "alt": "A repeating pattern of small Christmas trees and wrapped gifts that slides slowly across the page.",
+   "fit": "tile",
+   "light": {
+    "file": "backgrounds/trees-and-gifts-light.png",
+    "width": 480,
+    "height": 480,
+    "bytes": 1539,
+    "sha256": "b89e0ea4f8d7cb9d0bc9cb0a6390157a270faf278c839666578cdd6594a281d1"
+   },
+   "dark": {
+    "file": "backgrounds/trees-and-gifts-dark.png",
+    "width": 480,
+    "height": 480,
+    "bytes": 2263,
+    "sha256": "67aca6bb1932d9686cf2014f38eee631c3b852739b8944f773c00bc768074869"
+   },
+   "drift": {
+    "x": 5,
+    "y": 2
+   },
+   "tags": [
+    "pattern",
+    "holiday",
+    "christmas"
+   ],
+   "added": "2026-12-16"
   }
  ],
  "recipes": [
@@ -826,6 +1346,532 @@
     12
    ],
    "added": "2026-12-15"
+  },
+  {
+   "id": "snowfall",
+   "name": "Snowfall",
+   "alt": "Six-pointed snowflakes drift gently down through a quiet winter sky.",
+   "engine": "fall",
+   "light": {
+    "colors": [
+     "#d4e6f9",
+     "#3f7fd0",
+     "#ffffff"
+    ]
+   },
+   "dark": {
+    "colors": [
+     "#0a1633",
+     "#ffffff",
+     "#a9cdf5"
+    ]
+   },
+   "speed": 2,
+   "density": 5,
+   "pattern": [
+    "..1...1..",
+    "..1...1..",
+    "...1.1...",
+    "...1.1...",
+    "111121111",
+    "...1.1...",
+    "...1.1...",
+    "..1...1..",
+    "..1...1.."
+   ],
+   "tags": [
+    "winter",
+    "seasonal",
+    "snow"
+   ],
+   "added": "2026-12-16"
+  },
+  {
+   "id": "gift-rain",
+   "name": "Gift Rain",
+   "alt": "Little wrapped gifts with gold ribbons and green bows tumble down the page.",
+   "engine": "fall",
+   "light": {
+    "colors": [
+     "#fbf1dc",
+     "#d4202c",
+     "#e0a417",
+     "#14803f"
+    ]
+   },
+   "dark": {
+    "colors": [
+     "#0c1a33",
+     "#e8414c",
+     "#f6c445",
+     "#2fbf6b"
+    ]
+   },
+   "speed": 4,
+   "density": 5,
+   "pattern": [
+    ".33.33.",
+    "..323..",
+    "1112111",
+    "1112111",
+    "2222222",
+    "1112111",
+    "1112111"
+   ],
+   "tags": [
+    "winter",
+    "seasonal",
+    "gifts"
+   ],
+   "months": [
+    12
+   ],
+   "added": "2026-12-16"
+  },
+  {
+   "id": "holly-jolly",
+   "name": "Holly Jolly",
+   "alt": "Holly leaves with bunches of red berries float down in the cold.",
+   "engine": "fall",
+   "light": {
+    "colors": [
+     "#f3f1e2",
+     "#1b6b3a",
+     "#4fae6a",
+     "#d4202c"
+    ]
+   },
+   "dark": {
+    "colors": [
+     "#0a1f1a",
+     "#3f9f5e",
+     "#8fdca0",
+     "#f04a54"
+    ]
+   },
+   "speed": 3,
+   "density": 5,
+   "pattern": [
+    "1.1...1.1",
+    "121...121",
+    ".1221221.",
+    "...3.3...",
+    "....3...."
+   ],
+   "tags": [
+    "winter",
+    "seasonal",
+    "holly"
+   ],
+   "months": [
+    12
+   ],
+   "added": "2026-12-16"
+  },
+  {
+   "id": "north-star",
+   "name": "North Star",
+   "alt": "Gold four-pointed stars rush out of a deep blue sky toward you.",
+   "engine": "warp",
+   "light": {
+    "colors": [
+     "#fdf4dc",
+     "#d99a0b",
+     "#1c3a8a"
+    ]
+   },
+   "dark": {
+    "colors": [
+     "#050c24",
+     "#f6c445",
+     "#ffffff"
+    ]
+   },
+   "speed": 5,
+   "density": 5,
+   "pattern": [
+    "....1....",
+    "....1....",
+    "...111...",
+    "..11211..",
+    "111222111",
+    "..11211..",
+    "...111...",
+    "....1....",
+    "....1...."
+   ],
+   "tags": [
+    "winter",
+    "seasonal",
+    "star"
+   ],
+   "months": [
+    12
+   ],
+   "added": "2026-12-16"
+  },
+  {
+   "id": "tinsel",
+   "name": "Tinsel",
+   "alt": "Shimmering gold, silver, red and green strands twist and ripple across the page.",
+   "engine": "weave",
+   "light": {
+    "colors": [
+     "#f7efe2",
+     "#d9a21c",
+     "#8a94a3",
+     "#d8283a",
+     "#1b8f4d"
+    ]
+   },
+   "dark": {
+    "colors": [
+     "#0b1a14",
+     "#f6c445",
+     "#c9d1dc",
+     "#f04a58",
+     "#3fc77a"
+    ]
+   },
+   "speed": 4,
+   "density": 6,
+   "pattern": [
+    "1.2.3.4.",
+    ".4.1.2.3"
+   ],
+   "tags": [
+    "winter",
+    "seasonal",
+    "tinsel"
+   ],
+   "months": [
+    12
+   ],
+   "added": "2026-12-16"
+  },
+  {
+   "id": "fair-isle",
+   "name": "Fair Isle",
+   "alt": "Bands of red, green and navy knit across the page like a cozy sweater.",
+   "engine": "weave",
+   "light": {
+    "colors": [
+     "#f4ead2",
+     "#b8202c",
+     "#1c2f5e",
+     "#1f5c3a",
+     "#c9a96b"
+    ]
+   },
+   "dark": {
+    "colors": [
+     "#101a33",
+     "#d9414d",
+     "#5b7fcf",
+     "#3fa56a",
+     "#f1e6c8"
+    ]
+   },
+   "speed": 3,
+   "density": 5,
+   "pattern": [
+    "11.2.3.4.3.2.11",
+    ".3.4.1.2.1.4.3."
+   ],
+   "tags": [
+    "winter",
+    "seasonal",
+    "sweater"
+   ],
+   "added": "2026-12-16"
+  },
+  {
+   "id": "cocoa-swirl",
+   "name": "Cocoa Swirl",
+   "alt": "Rich cocoa browns swirl with cream and puffs of pink marshmallow.",
+   "engine": "plasma",
+   "light": {
+    "colors": [
+     "#fbf0e4",
+     "#6b3a22",
+     "#a8683c",
+     "#f6b8c8",
+     "#d99a5b"
+    ]
+   },
+   "dark": {
+    "colors": [
+     "#1e0f08",
+     "#8a5233",
+     "#c98a55",
+     "#f6b8c8",
+     "#e8b57a"
+    ]
+   },
+   "speed": 2,
+   "density": 5,
+   "tags": [
+    "winter",
+    "seasonal",
+    "cocoa"
+   ],
+   "added": "2026-12-16"
+  },
+  {
+   "id": "sugar-plum",
+   "name": "Sugar Plum",
+   "alt": "Plum purple, candy pink and mint melt slowly into one another.",
+   "engine": "plasma",
+   "light": {
+    "colors": [
+     "#f6ecfa",
+     "#7b2fa0",
+     "#f06fb2",
+     "#5fd9b0",
+     "#b79be8"
+    ]
+   },
+   "dark": {
+    "colors": [
+     "#1a0a2b",
+     "#b560e0",
+     "#f06fb2",
+     "#5fd9b0",
+     "#8a6fd8"
+    ]
+   },
+   "speed": 2,
+   "density": 6,
+   "tags": [
+    "winter",
+    "seasonal",
+    "candy"
+   ],
+   "months": [
+    12
+   ],
+   "added": "2026-12-16"
+  },
+  {
+   "id": "poinsettia-spin",
+   "name": "Poinsettia Spin",
+   "alt": "Red poinsettia petals with gold centers turn slowly over deep green.",
+   "engine": "spin",
+   "light": {
+    "colors": [
+     "#fbf1e0",
+     "#cf1f2e",
+     "#14573a",
+     "#e8b02a"
+    ]
+   },
+   "dark": {
+    "colors": [
+     "#07150f",
+     "#e8414c",
+     "#2f9a6a",
+     "#f6c445"
+    ]
+   },
+   "speed": 2,
+   "density": 6,
+   "tags": [
+    "winter",
+    "seasonal",
+    "poinsettia"
+   ],
+   "months": [
+    12
+   ],
+   "added": "2026-12-16"
+  },
+  {
+   "id": "quilt-snowflakes",
+   "name": "Quilt: Snowflakes",
+   "alt": "A slowly drifting quilt of cream snowflakes with gold hearts on navy.",
+   "engine": "quilt",
+   "light": {
+    "colors": [
+     "#faeed1",
+     "#c61028",
+     "#15793f",
+     "#faeed1",
+     "#f6be23",
+     "#16325a"
+    ]
+   },
+   "dark": {
+    "colors": [
+     "#0e392b",
+     "#c61028",
+     "#15793f",
+     "#faeed1",
+     "#f6be23",
+     "#16325a"
+    ]
+   },
+   "speed": 2,
+   "density": 5,
+   "pattern": [
+    "35533553",
+    "53533535",
+    "55333355",
+    "33344333",
+    "33344333",
+    "55333355",
+    "53533535",
+    "35533553"
+   ],
+   "tags": [
+    "quilt",
+    "seasonal",
+    "christmas"
+   ],
+   "months": [
+    12
+   ],
+   "added": "2026-12-16"
+  },
+  {
+   "id": "quilt-holly",
+   "name": "Quilt: Holly",
+   "alt": "A slowly drifting quilt of holly leaves and red berries on cream, with gold sashing.",
+   "engine": "quilt",
+   "light": {
+    "colors": [
+     "#faeed1",
+     "#c61028",
+     "#15793f",
+     "#faeed1",
+     "#f6be23",
+     "#16325a"
+    ]
+   },
+   "dark": {
+    "colors": [
+     "#0e392b",
+     "#c61028",
+     "#15793f",
+     "#faeed1",
+     "#f6be23",
+     "#16325a"
+    ]
+   },
+   "speed": 2,
+   "density": 5,
+   "pattern": [
+    "33333333",
+    "32233223",
+    "22322322",
+    "32222223",
+    "33211233",
+    "33311333",
+    "33333333",
+    "44444444"
+   ],
+   "tags": [
+    "quilt",
+    "seasonal",
+    "christmas"
+   ],
+   "months": [
+    12
+   ],
+   "added": "2026-12-16"
+  },
+  {
+   "id": "quilt-gifts",
+   "name": "Quilt: Wrapped Gifts",
+   "alt": "A slowly drifting quilt of red gifts tied with gold ribbon, on green.",
+   "engine": "quilt",
+   "light": {
+    "colors": [
+     "#faeed1",
+     "#c61028",
+     "#15793f",
+     "#faeed1",
+     "#f6be23",
+     "#16325a"
+    ]
+   },
+   "dark": {
+    "colors": [
+     "#0e392b",
+     "#c61028",
+     "#15793f",
+     "#faeed1",
+     "#f6be23",
+     "#16325a"
+    ]
+   },
+   "speed": 2,
+   "density": 5,
+   "pattern": [
+    "22422422",
+    "22244222",
+    "11144111",
+    "11144111",
+    "44444444",
+    "11144111",
+    "11144111",
+    "22222222"
+   ],
+   "tags": [
+    "quilt",
+    "seasonal",
+    "christmas"
+   ],
+   "months": [
+    12
+   ],
+   "added": "2026-12-16"
+  },
+  {
+   "id": "quilt-peppermint",
+   "name": "Quilt: Peppermints",
+   "alt": "A slowly drifting quilt of red and cream peppermint candies on green.",
+   "engine": "quilt",
+   "light": {
+    "colors": [
+     "#faeed1",
+     "#c61028",
+     "#15793f",
+     "#faeed1",
+     "#f6be23",
+     "#16325a"
+    ]
+   },
+   "dark": {
+    "colors": [
+     "#0e392b",
+     "#c61028",
+     "#15793f",
+     "#faeed1",
+     "#f6be23",
+     "#16325a"
+    ]
+   },
+   "speed": 2,
+   "density": 5,
+   "pattern": [
+    "22331122",
+    "23331132",
+    "11331333",
+    "11133333",
+    "33333111",
+    "33313311",
+    "23113332",
+    "22113322"
+   ],
+   "tags": [
+    "quilt",
+    "seasonal",
+    "christmas"
+   ],
+   "months": [
+    12
+   ],
+   "added": "2026-12-16"
   }
  ]
 }

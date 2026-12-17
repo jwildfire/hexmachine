@@ -1512,6 +1512,63 @@
    "on": "any"
   },
   {
+   "id": "header-meowy-christmas",
+   "type": "header",
+   "name": "Meowy Christmas",
+   "alt": "Wide pixel banner: Orange as Santa and Orange as a reindeer under a starry sky, with the words meowy christmas.",
+   "public": true,
+   "file": "headers/header-meowy-christmas.png",
+   "width": 960,
+   "height": 240,
+   "bytes": 41538,
+   "sha256": "88913cb598e5b5c7d916fd5030afe34f50b8eccdeeef69710da51f03b460bcd8",
+   "added": "2026-12-16",
+   "tags": [
+    "holiday",
+    "christmas",
+    "night"
+   ],
+   "on": "any"
+  },
+  {
+   "id": "header-let-it-snow",
+   "type": "header",
+   "name": "Let it snow",
+   "alt": "Wide pixel banner: Orange in a knit beanie and scarf and Orange as an elf on a snowy hill under string lights, with the words let it snow.",
+   "public": true,
+   "file": "headers/header-let-it-snow.png",
+   "width": 960,
+   "height": 240,
+   "bytes": 40912,
+   "sha256": "ea2e37b0ed81d9c8ffdbca09c235de224ded627917558b3c7f39af48e2f78b9b",
+   "added": "2026-12-16",
+   "tags": [
+    "holiday",
+    "christmas",
+    "snow"
+   ],
+   "on": "any"
+  },
+  {
+   "id": "header-ho-ho-ho",
+   "type": "header",
+   "name": "Ho ho ho",
+   "alt": "Wide pixel banner: Orange as Santa and Orange as an elf on a snowy hill under string lights, with the words ho ho ho.",
+   "public": true,
+   "file": "headers/header-ho-ho-ho.png",
+   "width": 960,
+   "height": 240,
+   "bytes": 41737,
+   "sha256": "195dc32237b1e2f0a815cbcc71a84c924350a6cbf8f2d0e90b8484e253182f9c",
+   "added": "2026-12-16",
+   "tags": [
+    "holiday",
+    "christmas",
+    "snow"
+   ],
+   "on": "any"
+  },
+  {
    "id": "gif-hacker-small",
    "type": "footer",
    "name": "Hacker, small",
@@ -1794,6 +1851,270 @@
    "added": "2026-12-13",
    "tags": [
     "scene"
+   ],
+   "on": "any"
+  },
+  {
+   "id": "gif-snowman",
+   "type": "scene",
+   "name": "Snowman",
+   "alt": "Orange sits in the snow looking up at a snowman in a top hat and red scarf while snow falls.",
+   "public": true,
+   "file": "gifs/snowman.gif",
+   "width": 672,
+   "height": 378,
+   "bytes": 221096,
+   "sha256": "a678c445f1c399b9a8d29d3ddf9d8b06f0378a457accd2a8a6fff7215076e427",
+   "frames": 4,
+   "ms": 890,
+   "loop": true,
+   "added": "2026-12-16",
+   "tags": [
+    "scene",
+    "holiday",
+    "winter"
+   ],
+   "on": "any"
+  },
+  {
+   "id": "gif-tangled-lights",
+   "type": "scene",
+   "name": "Tangled lights",
+   "alt": "Orange sits under a blinking string of colored lights that droops into a tangled heap next to a box of ornaments.",
+   "public": true,
+   "file": "gifs/tangled-lights.gif",
+   "width": 672,
+   "height": 378,
+   "bytes": 287669,
+   "sha256": "cfac56deafac96546b6f6d7c44e71e22f65a242e1a75ff3d74a5307e975af3c3",
+   "frames": 4,
+   "ms": 1480,
+   "loop": true,
+   "added": "2026-12-16",
+   "tags": [
+    "scene",
+    "holiday",
+    "christmas"
+   ],
+   "on": "any"
+  },
+  {
+   "id": "gif-cocoa",
+   "type": "scene",
+   "name": "Cocoa",
+   "alt": "Orange sits by a small table with a steaming red mug of cocoa and a plate of gingerbread, under a window with a wreath.",
+   "public": true,
+   "file": "gifs/cocoa.gif",
+   "width": 672,
+   "height": 378,
+   "bytes": 324758,
+   "sha256": "82d41a47bc3ecf1547d573f5740699de569ba04ef7d83d9eca6fb96edb8569a9",
+   "frames": 4,
+   "ms": 1080,
+   "loop": true,
+   "added": "2026-12-16",
+   "tags": [
+    "scene",
+    "holiday",
+    "christmas"
+   ],
+   "on": "any"
+  },
+  {
+   "id": "gif-caroling",
+   "type": "scene",
+   "name": "Caroling",
+   "alt": "Orange sings at a music stand in the snow beside a street lamp at night while music notes float up.",
+   "public": true,
+   "file": "gifs/caroling.gif",
+   "width": 672,
+   "height": 378,
+   "bytes": 240567,
+   "sha256": "dcdf9f54e06e3b784adceaeacc9e28bda42e9f48645549134568209971355c4a",
+   "frames": 4,
+   "ms": 1220,
+   "loop": true,
+   "added": "2026-12-16",
+   "tags": [
+    "scene",
+    "holiday",
+    "christmas"
+   ],
+   "on": "any"
+  },
+  {
+   "id": "gif-sled",
+   "type": "scene",
+   "name": "Sled",
+   "alt": "Orange sits on a snowy hill beside a wooden sled loaded with gifts and a small pine tree while snow falls.",
+   "public": true,
+   "file": "gifs/sled.gif",
+   "width": 672,
+   "height": 378,
+   "bytes": 219115,
+   "sha256": "8d0b9c927617ff08c396269ab4e81d12ba687934ce67cb9fa0939bb6ffd70eee",
+   "frames": 4,
+   "ms": 890,
+   "loop": true,
+   "added": "2026-12-16",
+   "tags": [
+    "scene",
+    "holiday",
+    "christmas"
+   ],
+   "on": "any"
+  },
+  {
+   "id": "gif-snow-globe",
+   "type": "scene",
+   "name": "Snow globe",
+   "alt": "Orange watches snow swirl inside a snow globe on a side table under a green garland.",
+   "public": true,
+   "file": "gifs/snow-globe.gif",
+   "width": 672,
+   "height": 378,
+   "bytes": 282477,
+   "sha256": "176f05aef9e2e4cb9da5e60e6164f145ad6e7d1f98b9894b22012e1b2dff5779",
+   "frames": 4,
+   "ms": 1120,
+   "loop": true,
+   "added": "2026-12-16",
+   "tags": [
+    "scene",
+    "holiday",
+    "christmas"
+   ],
+   "on": "any"
+  },
+  {
+   "id": "gif-cookies",
+   "type": "scene",
+   "name": "Cookies for Santa",
+   "alt": "Orange sits by a stool with a plate of star cookies and a glass of milk; the cookies vanish one by one, the milk goes down, and he ends up looking very pleased.",
+   "public": true,
+   "file": "gifs/cookies.gif",
+   "width": 672,
+   "height": 378,
+   "bytes": 224873,
+   "sha256": "99d196bedb0cf17d4ed2b2a268ea1cd3689ed17ec1b9b5a7e132fade5698e0e1",
+   "frames": 4,
+   "ms": 4000,
+   "loop": true,
+   "added": "2026-12-16",
+   "tags": [
+    "scene",
+    "holiday",
+    "christmas"
+   ],
+   "on": "any"
+  },
+  {
+   "id": "gif-gingerbread-house",
+   "type": "scene",
+   "name": "Gingerbread house",
+   "alt": "Orange sits by a kitchen table with an iced gingerbread house whose chimney puffs smoke, licking his lips.",
+   "public": true,
+   "file": "gifs/gingerbread-house.gif",
+   "width": 672,
+   "height": 378,
+   "bytes": 278701,
+   "sha256": "3e67b5b0c803adcd5143af12157005747206bf02a892ab8887c448fb8e110686",
+   "frames": 4,
+   "ms": 1220,
+   "loop": true,
+   "added": "2026-12-16",
+   "tags": [
+    "scene",
+    "holiday",
+    "christmas"
+   ],
+   "on": "any"
+  },
+  {
+   "id": "gif-northern-lights",
+   "type": "scene",
+   "name": "Northern lights",
+   "alt": "Orange sits on a snowy hill at night under rippling green, teal and violet northern lights.",
+   "public": true,
+   "file": "gifs/northern-lights.gif",
+   "width": 672,
+   "height": 378,
+   "bytes": 236636,
+   "sha256": "26c70d7953594d7296a93c4b9c47b634376543a9f1ac69a3439036e7725f7800",
+   "frames": 4,
+   "ms": 1660,
+   "loop": true,
+   "added": "2026-12-16",
+   "tags": [
+    "scene",
+    "holiday",
+    "winter"
+   ],
+   "on": "any"
+  },
+  {
+   "id": "gif-ornament",
+   "type": "scene",
+   "name": "Ornament",
+   "alt": "Orange sits under Christmas tree branches watching a big red ornament swing back and forth.",
+   "public": true,
+   "file": "gifs/ornament.gif",
+   "width": 672,
+   "height": 378,
+   "bytes": 382879,
+   "sha256": "7ed0171b44596aea2eca839903e3eaeb4d5a5e5e2bbcbd135356da4d54213295",
+   "frames": 4,
+   "ms": 940,
+   "loop": true,
+   "added": "2026-12-16",
+   "tags": [
+    "scene",
+    "holiday",
+    "christmas"
+   ],
+   "on": "any"
+  },
+  {
+   "id": "gif-snowy-window",
+   "type": "scene",
+   "name": "Snowy window",
+   "alt": "Orange sleeps on a red window seat under a window with blinking lights while snow falls on the pines outside.",
+   "public": true,
+   "file": "gifs/snowy-window.gif",
+   "width": 672,
+   "height": 378,
+   "bytes": 341723,
+   "sha256": "78c3830df97589a6efb9771eb47d4dce7cf6bd2b6d17cb1cdb2fddf42b2c94cc",
+   "frames": 4,
+   "ms": 1500,
+   "loop": true,
+   "added": "2026-12-16",
+   "tags": [
+    "scene",
+    "holiday",
+    "christmas"
+   ],
+   "on": "any"
+  },
+  {
+   "id": "gif-gift-nap",
+   "type": "scene",
+   "name": "Gift nap",
+   "alt": "Orange sleeps on a rug beside a pile of wrapped gifts, under a wreath with blinking lights and next to a flickering candle.",
+   "public": true,
+   "file": "gifs/gift-nap.gif",
+   "width": 672,
+   "height": 378,
+   "bytes": 317194,
+   "sha256": "60c6e43d0557673b0d78e650edc6c2b469f86115cf4eb535100ff07e99ecea88",
+   "frames": 4,
+   "ms": 1020,
+   "loop": true,
+   "added": "2026-12-16",
+   "tags": [
+    "scene",
+    "holiday",
+    "christmas"
    ],
    "on": "any"
   }
