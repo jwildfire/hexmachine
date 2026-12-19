@@ -178,6 +178,7 @@ Tags (`v0.1.0`, `v0.2.0`, and so on) mean the catalog. `v1` in a file name means
 | v0.8.0 | A Christmas and winter pack: 12 scenes, 3 banners, 10 backdrops (one with a drifting sleigh), 8 patterns and 13 background recipes. Scenes, banners and pictures are tagged `holiday`; the recipes are tagged `seasonal`. |
 | v1.0.0 | Version 1. The same files as v0.8.0: no picture and no data file changed. The four data files keep their `-v1` shape, and a change that would break a reader ships as a new `-v2` file beside the old one. |
 | v1.0.1 | A GitHub icon at the right end of every page's header, linking to this repository. No picture and no data file changed. |
+| v1.0.2 | The site's fixed copy of weird mode moves from 0.16.2 to 1.0.0. No picture and no data file changed. |
 
 ## License and credit
 
